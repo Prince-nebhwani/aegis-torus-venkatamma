@@ -11,6 +11,9 @@ from shiftvector import (
     SolarSublimationSimulator,
 )
 from shiftvector.diagrams import (
+    generate_3d_aegis_torus_render,
+    generate_3d_interior_render,
+    generate_3d_shiftvector_render,
     generate_aegis_torus_diagram,
     generate_construction_diagram,
     generate_deck_layout_diagram,
@@ -94,6 +97,9 @@ def main() -> None:
     generate_shiftvector_schematic(out_dir / "shiftvector_schematic.svg")
     generate_deck_layout_diagram(out_dir / "torus_deck_layout.svg")
     generate_construction_diagram(out_dir / "construction_timeline.svg")
+    generate_3d_aegis_torus_render(out_dir / "render_3d_aegis_torus.svg")
+    generate_3d_interior_render(out_dir / "render_3d_interior_neighborhood.svg")
+    generate_3d_shiftvector_render(out_dir / "render_3d_shiftvector_6u.svg")
 
     summary = {
         "spacecraft": {

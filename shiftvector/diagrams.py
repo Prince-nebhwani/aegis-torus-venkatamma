@@ -169,3 +169,137 @@ def generate_construction_diagram(out_path: str | Path) -> Path:
 </svg>"""
     path.write_text(svg, encoding="utf-8")
     return path
+
+
+def generate_3d_aegis_torus_render(out_path: str | Path) -> Path:
+    path = Path(out_path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    svg = """<svg xmlns="http://www.w3.org/2000/svg" width="860" height="460" viewBox="0 0 860 460" style="background:#050814;font-family:system-ui,sans-serif;">
+  <defs>
+    <radialGradient id="torusGrad" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.95"/>
+    </radialGradient>
+    <linearGradient id="wingGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="50%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+  </defs>
+  <text x="430" y="28" fill="#f8fafc" font-size="16" font-weight="700" text-anchor="middle">3D Isometric Exterior Render: Aegis-Torus Free-Space Settlement (R = 900 m)</text>
+
+  <!-- Stars -->
+  <circle cx="90" cy="70" r="1.2" fill="#94a3b8"/><circle cx="770" cy="85" r="1.5" fill="#e2e8f0"/>
+  <circle cx="140" cy="390" r="1.2" fill="#94a3b8"/><circle cx="720" cy="380" r="1.3" fill="#cbd5e1"/>
+
+  <!-- Outer 3D Torus Shadow & Regolith Sleeve -->
+  <ellipse cx="430" cy="245" rx="310" ry="125" fill="none" stroke="#475569" stroke-width="46"/>
+  <ellipse cx="430" cy="238" rx="310" ry="125" fill="none" stroke="#94a3b8" stroke-width="38"/>
+  <ellipse cx="430" cy="238" rx="310" ry="125" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="10,6"/>
+
+  <!-- 6 Radial Elevator Spokes in Perspective -->
+  <line x1="120" y1="238" x2="740" y2="238" stroke="#64748b" stroke-width="6"/>
+  <line x1="275" y1="130" x2="585" y2="346" stroke="#64748b" stroke-width="5"/>
+  <line x1="585" y1="130" x2="275" y2="346" stroke="#64748b" stroke-width="5"/>
+
+  <!-- Non-Rotating Solar Wings -->
+  <polygon points="340,72 520,72 505,112 355,112" fill="url(#wingGrad)" stroke="#38bdf8" stroke-width="1.5"/>
+  <polygon points="355,368 505,368 520,408 340,408" fill="#7f1d1d" stroke="#f87171" stroke-width="1.5"/>
+  <line x1="430" y1="112" x2="430" y2="368" stroke="#cbd5e1" stroke-width="5"/>
+
+  <!-- Central Zero-G Hub Cylinder -->
+  <ellipse cx="430" cy="238" rx="48" ry="26" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
+  <ellipse cx="430" cy="224" rx="48" ry="22" fill="#0f172a" stroke="#facc15" stroke-width="2"/>
+  <text x="430" y="228" fill="#f8fafc" font-size="10.5" font-weight="700" text-anchor="middle">0-g Hub</text>
+
+  <!-- ShiftVector Patrol Craft in Orbit -->
+  <rect x="690" y="95" width="22" height="12" rx="2" fill="#34d399" stroke="#f8fafc" stroke-width="1"/>
+  <text x="701" y="88" fill="#34d399" font-size="9.5" font-weight="600" text-anchor="middle">ShiftVector Patrol</text>
+  <rect x="135" y="102" width="22" height="12" rx="2" fill="#34d399" stroke="#f8fafc" stroke-width="1"/>
+  <text x="146" y="95" fill="#34d399" font-size="9.5" font-weight="600" text-anchor="middle">ShiftVector Patrol</text>
+
+  <!-- Callouts -->
+  <text x="430" y="62" fill="#38bdf8" font-size="10.5" font-weight="600" text-anchor="middle">293,902 m² GaAs Solar Array (120 MW)</text>
+  <text x="430" y="425" fill="#f87171" font-size="10.5" font-weight="600" text-anchor="middle">155,242 m² Thermal Radiators (295 K)</text>
+  <text x="430" y="446" fill="#94a3b8" font-size="10" text-anchor="middle">2.0 m Sintered Regolith Shield (360 g/cm²) • 1.0 rpm Rotating Torus (1.006 g) • 10,000 Residents</text>
+</svg>"""
+    path.write_text(svg, encoding="utf-8")
+    return path
+
+
+def generate_3d_interior_render(out_path: str | Path) -> Path:
+    path = Path(out_path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    svg = """<svg xmlns="http://www.w3.org/2000/svg" width="860" height="400" viewBox="0 0 860 400" style="background:#0b1120;font-family:system-ui,sans-serif;">
+  <defs>
+    <linearGradient id="skyDome" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.95"/>
+    </linearGradient>
+  </defs>
+  <text x="430" y="28" fill="#f8fafc" font-size="16" font-weight="700" text-anchor="middle">3D Perspective Interior Render: Torus Residential &amp; Agricultural Terrace (1.00 g)</text>
+
+  <!-- Curved Torus Sky & Horizon -->
+  <rect x="40" y="48" width="780" height="310" rx="10" fill="url(#skyDome)" stroke="#334155" stroke-width="2"/>
+  <path d="M 40 280 Q 430 220 820 280 L 820 358 L 40 358 Z" fill="#064e3b" stroke="#34d399" stroke-width="2"/>
+  <!-- Water Canal -->
+  <path d="M 350 358 L 410 250 L 450 250 L 510 358 Z" fill="#0369a1" stroke="#38bdf8" stroke-width="1.5"/>
+
+  <!-- Terraced Residential Modules (Left) -->
+  <rect x="95" y="235" width="75" height="55" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <rect x="185" y="220" width="85" height="62" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <rect x="115" y="190" width="60" height="45" fill="#334155" stroke="#94a3b8" stroke-width="1"/>
+  <text x="185" y="315" fill="#e0f2fe" font-size="11" font-weight="600" text-anchor="middle">Terraced Residential Neighborhoods</text>
+
+  <!-- Hydroponic Agro-Tiers (Right) -->
+  <rect x="570" y="215" width="190" height="18" fill="#14532d" stroke="#4ade80" stroke-width="1.5"/>
+  <rect x="580" y="242" width="190" height="18" fill="#14532d" stroke="#4ade80" stroke-width="1.5"/>
+  <rect x="590" y="269" width="190" height="18" fill="#14532d" stroke="#4ade80" stroke-width="1.5"/>
+  <text x="675" y="315" fill="#bbf7d0" font-size="11" font-weight="600" text-anchor="middle">Multi-Tier Hydroponic Crop Bays (250,000 m²)</text>
+
+  <!-- Overhead Circadian LED Strip -->
+  <path d="M 120 82 Q 430 58 740 82" fill="none" stroke="#fef08a" stroke-width="4" stroke-dasharray="14,6"/>
+  <text x="430" y="102" fill="#fef08a" font-size="11" font-weight="600" text-anchor="middle">Circadian Full-Spectrum LED Sky-Strip (Day/Night Cycle)</text>
+
+  <text x="430" y="384" fill="#94a3b8" font-size="10" text-anchor="middle">Central Water Canal &amp; Parklands • 101.3 kPa N2/O2 Atmosphere • Upward-Curving 5.65 km Torus Floor</text>
+</svg>"""
+    path.write_text(svg, encoding="utf-8")
+    return path
+
+
+def generate_3d_shiftvector_render(out_path: str | Path) -> Path:
+    path = Path(out_path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    svg = """<svg xmlns="http://www.w3.org/2000/svg" width="860" height="380" viewBox="0 0 860 380" style="background:#050814;font-family:system-ui,sans-serif;">
+  <text x="430" y="28" fill="#f8fafc" font-size="16" font-weight="700" text-anchor="middle">3D Isometric Cutaway Render: ShiftVector 6U Patrol Spacecraft (10 kg)</text>
+
+  <!-- 6U Isometric Chassis -->
+  <polygon points="180,140 420,90 540,150 300,200" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <polygon points="180,140 300,200 300,295 180,235" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <polygon points="300,200 540,150 540,245 300,295" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+
+  <!-- Electrochromic Window on Top Face -->
+  <polygon points="235,142 365,115 430,147 300,174" fill="#38bdf8" fill-opacity="0.35" stroke="#facc15" stroke-width="2"/>
+  <text x="330" y="102" fill="#facc15" font-size="10.5" font-weight="600" text-anchor="middle">Electrochromic Solar Window (5V Clear / 0V Opaque)</text>
+
+  <!-- Internal Linear Rail + Sliding 2kg Battery -->
+  <line x1="330" y1="245" x2="505" y2="208" stroke="#94a3b8" stroke-width="4"/>
+  <polygon points="415,212 455,204 475,214 435,222" fill="#facc15" stroke="#fef08a" stroke-width="1.5"/>
+  <polygon points="415,212 435,222 435,248 415,238" fill="#ca8a04" stroke="#fef08a" stroke-width="1"/>
+  <text x="445" y="322" fill="#facc15" font-size="10.5" font-weight="600" text-anchor="middle">2 kg Sliding Battery Pack (±10 cm Lead Screw)</text>
+
+  <!-- Deployed 20x Kevlar Origami Bellows -->
+  <polygon points="540,168 655,145 695,185 695,245 655,265 540,235" fill="#38bdf8" fill-opacity="0.20" stroke="#eab308" stroke-width="2.5"/>
+  <line x1="578" y1="160" x2="578" y2="245" stroke="#eab308" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="618" y1="152" x2="618" y2="255" stroke="#eab308" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="645" y="132" fill="#eab308" font-size="10.5" font-weight="600" text-anchor="middle">20x Kevlar Origami Plenum (4.00 L, 151.5 kPa)</text>
+
+  <!-- Fixed 1N Nozzle + Plume -->
+  <polygon points="695,202 732,190 732,240 695,228" fill="#64748b" stroke="#cbd5e1" stroke-width="1.5"/>
+  <polygon points="732,195 815,175 815,255 732,235" fill="#38bdf8" fill-opacity="0.45"/>
+  <text x="765" y="275" fill="#38bdf8" font-size="10.5" font-weight="600" text-anchor="middle">Fixed 1 N Nozzle (900 m/s H2O)</text>
+
+  <text x="430" y="362" fill="#94a3b8" font-size="10" text-anchor="middle">Zero-Pressure Solid/Ice Launch (0.20 L) • 15% Hardware Mass Saved vs. 8-Thruster RCS</text>
+</svg>"""
+    path.write_text(svg, encoding="utf-8")
+    return path
