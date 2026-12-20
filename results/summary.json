@@ -1,0 +1,188 @@
+{
+  "spacecraft": {
+    "total_mass_kg": 10.0,
+    "moving_mass_kg": 2.0,
+    "max_rail_offset_cm": 10.0,
+    "max_com_offset_cm": 2.0000000000000004,
+    "nominal_thrust_n": 1.0
+  },
+  "mm_tvc_90deg_slew": {
+    "slew_duration_s": 5.635,
+    "final_angle_deg": 90.0114,
+    "final_angular_vel_deg_s": 0.0,
+    "propellant_used_g": 6.261
+  },
+  "solar_sublimation_plenum": {
+    "folded_volume_l": 0.2,
+    "deployed_volume_l": 4.0,
+    "peak_temperature_k": 385.06,
+    "peak_pressure_kpa": 151.51,
+    "total_impulse_n_s": 3.07,
+    "propellant_consumed_g": 3.41
+  },
+  "trade_study": [
+    {
+      "name": "8-Thruster Cold-Gas RCS",
+      "attitude_hardware_mass_kg": 1.8,
+      "nozzles_or_actuators": 8,
+      "propellant_per_90deg_slew_g": 14.5,
+      "deep_space_capable": true,
+      "high_thrust_tvc_capable": false
+    },
+    {
+      "name": "3-Axis Reaction Wheels + Magnetorquers",
+      "attitude_hardware_mass_kg": 1.15,
+      "nozzles_or_actuators": 6,
+      "propellant_per_90deg_slew_g": 0.0,
+      "deep_space_capable": false,
+      "high_thrust_tvc_capable": false
+    },
+    {
+      "name": "ShiftVector (MM-TVC + Kevlar Origami)",
+      "attitude_hardware_mass_kg": 0.3,
+      "nozzles_or_actuators": 2,
+      "propellant_per_90deg_slew_g": 10.5,
+      "deep_space_capable": true,
+      "high_thrust_tvc_capable": true
+    }
+  ],
+  "sensitivity_study": {
+    "mm_tvc_sweep": [
+      {
+        "moving_mass_kg": 1.0,
+        "rail_offset_cm": 10.0,
+        "com_offset_cm": 1.0,
+        "torque_n_m": 0.01,
+        "slew_time_s": 7.948,
+        "final_angle_deg": 89.94,
+        "propellant_g": 8.831
+      },
+      {
+        "moving_mass_kg": 1.5,
+        "rail_offset_cm": 10.0,
+        "com_offset_cm": 1.5,
+        "torque_n_m": 0.015,
+        "slew_time_s": 6.498,
+        "final_angle_deg": 89.92,
+        "propellant_g": 7.22
+      },
+      {
+        "moving_mass_kg": 2.0,
+        "rail_offset_cm": 5.0,
+        "com_offset_cm": 1.0,
+        "torque_n_m": 0.01,
+        "slew_time_s": 7.932,
+        "final_angle_deg": 90.07,
+        "propellant_g": 8.813
+      },
+      {
+        "moving_mass_kg": 2.0,
+        "rail_offset_cm": 10.0,
+        "com_offset_cm": 2.0,
+        "torque_n_m": 0.02,
+        "slew_time_s": 5.635,
+        "final_angle_deg": 90.01,
+        "propellant_g": 6.261
+      },
+      {
+        "moving_mass_kg": 2.5,
+        "rail_offset_cm": 10.0,
+        "com_offset_cm": 2.5,
+        "torque_n_m": 0.025,
+        "slew_time_s": 5.046,
+        "final_angle_deg": 89.95,
+        "propellant_g": 5.607
+      },
+      {
+        "moving_mass_kg": 3.0,
+        "rail_offset_cm": 10.0,
+        "com_offset_cm": 3.0,
+        "torque_n_m": 0.03,
+        "slew_time_s": 4.613,
+        "final_angle_deg": 90.09,
+        "propellant_g": 5.125
+      },
+      {
+        "moving_mass_kg": 2.0,
+        "rail_offset_cm": 15.0,
+        "com_offset_cm": 3.0,
+        "torque_n_m": 0.03,
+        "slew_time_s": 4.658,
+        "final_angle_deg": 89.89,
+        "propellant_g": 5.175
+      }
+    ],
+    "plenum_sweep": [
+      {
+        "expansion_ratio": 5,
+        "deployed_volume_l": 1.0,
+        "peak_temp_k": 408.01,
+        "peak_pressure_kpa": 310.49,
+        "total_impulse_n_s": 1.48
+      },
+      {
+        "expansion_ratio": 10,
+        "deployed_volume_l": 2.0,
+        "peak_temp_k": 397.44,
+        "peak_pressure_kpa": 225.74,
+        "total_impulse_n_s": 2.22
+      },
+      {
+        "expansion_ratio": 20,
+        "deployed_volume_l": 4.0,
+        "peak_temp_k": 385.06,
+        "peak_pressure_kpa": 151.51,
+        "total_impulse_n_s": 3.07
+      },
+      {
+        "expansion_ratio": 25,
+        "deployed_volume_l": 5.0,
+        "peak_temp_k": 381.07,
+        "peak_pressure_kpa": 130.76,
+        "total_impulse_n_s": 3.35
+      }
+    ],
+    "propellant_comparison": [
+      {
+        "propellant": "Water (H2O)",
+        "molar_mass_g_mol": 18.02,
+        "exhaust_velocity_m_s": 900.0,
+        "peak_temp_k": 385.06,
+        "peak_pressure_kpa": 151.51,
+        "total_impulse_n_s": 3.07
+      },
+      {
+        "propellant": "Ammonium Carbamate",
+        "molar_mass_g_mol": 26.02,
+        "exhaust_velocity_m_s": 780.0,
+        "peak_temp_k": 363.02,
+        "peak_pressure_kpa": 167.68,
+        "total_impulse_n_s": 4.49
+      },
+      {
+        "propellant": "Camphor (C10H16O)",
+        "molar_mass_g_mol": 152.23,
+        "exhaust_velocity_m_s": 420.0,
+        "peak_temp_k": 428.04,
+        "peak_pressure_kpa": 19.85,
+        "total_impulse_n_s": 0.29
+      },
+      {
+        "propellant": "Iodine (I2)",
+        "molar_mass_g_mol": 253.81,
+        "exhaust_velocity_m_s": 310.0,
+        "peak_temp_k": 411.01,
+        "peak_pressure_kpa": 37.97,
+        "total_impulse_n_s": 2.47
+      }
+    ]
+  },
+  "orbital_avoidance_500km": {
+    "delta_v_m_s": 1.0,
+    "delta_a_km": 1.805,
+    "delta_period_s": 2.233,
+    "miss_distance_4_orbits_km": 68.05,
+    "rcs_mass_saved_kg": 1.5,
+    "rcs_mass_saved_pct": 15.0
+  }
+}

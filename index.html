@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShiftVector — Kevlar Origami Sublimation & MM-TVC Simulator</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #111827;
+      --border: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #34d399;
+      --amber: #facc15;
+      --pink: #f472b6;
+      --purple: #c084fc;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      line-height: 1.5;
+      padding: 24px;
+    }
+    header {
+      max-width: 1280px;
+      margin: 0 auto 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+    }
+    h1 { font-size: 1.55rem; font-weight: 700; letter-spacing: -0.02em; }
+    h1 span { color: var(--accent); }
+    .badge {
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    .grid {
+      max-width: 1280px;
+      margin: 0 auto 22px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .kpi {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 18px;
+    }
+    .kpi-label { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .kpi-val { font-size: 1.65rem; font-weight: 700; margin-top: 4px; }
+    .kpi-sub { color: var(--muted); font-size: 0.82rem; margin-top: 2px; }
+    .main-split {
+      max-width: 1280px;
+      margin: 0 auto 24px;
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 960px) { .main-split { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .card h2 { font-size: 1.04rem; margin-bottom: 14px; color: #e2e8f0; }
+    .control { margin-bottom: 12px; }
+    .control label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .control label strong { color: var(--text); }
+    input[type="range"], select {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    select {
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 0.86rem;
+    }
+    canvas {
+      width: 100%;
+      height: 360px;
+      background: #070b14;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+    .stage-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .pill {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #334155;
+      color: var(--muted);
+      background: #0f172a;
+    }
+    .pill.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.14);
+      font-weight: 600;
+    }
+    .charts {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 20px;
+    }
+    .chart-card img {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+    .btn {
+      background: var(--accent);
+      color: #082f49;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 6px;
+    }
+    .btn:hover { filter: brightness(1.08); }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1><span>ShiftVector</span> — Kevlar Origami Sublimation &amp; MM-TVC</h1>
+      <p style="color: var(--muted); font-size: 0.9rem;">
+        Launch-Folded Solid Propellant • Electrochromic Solar Windows • Kevlar Origami Expansion • Moving-Mass TVC
+      </p>
+    </div>
+    <div class="badge">6U CubeSat (10 kg) • 1,361 W/m² Solar Flux</div>
+  </header>
+
+  <section class="grid">
+    <div class="kpi">
+      <div class="kpi-label">Kevlar Origami Plenum</div>
+      <div class="kpi-val" id="kpi-vol" style="color: var(--purple);">0.20 → 4.00 L</div>
+      <div class="kpi-sub">Peak Pressure: <span id="kpi-press">341.5 kPa</span></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">COM Shift (r_COM)</div>
+      <div class="kpi-val" id="kpi-com" style="color: var(--accent);">2.00 cm</div>
+      <div class="kpi-sub">Torque: <span id="kpi-torque">0.020 N·m</span></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Bang-Bang Slew Time</div>
+      <div class="kpi-val" id="kpi-slew" style="color: var(--pink);">5.61 s</div>
+      <div class="kpi-sub">Target: <span id="kpi-angle">90°</span> (ω → 0)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Debris Miss Distance</div>
+      <div class="kpi-val" id="kpi-miss" style="color: var(--green);">68.05 km</div>
+      <div class="kpi-sub">Δv = <span id="kpi-dv">1.00 m/s</span> over <span id="kpi-orbits">4</span> orbits</div>
+    </div>
+  </section>
+
+  <section class="main-split">
+    <div class="card">
+      <h2>Mission &amp; Hardware Parameters</h2>
+      <div class="control">
+        <label>Sublimating Propellant</label>
+        <select id="in-prop">
+          <option value="water" selected>Water / Ice (H₂O) — 900 m/s (ECLSS-Compatible)</option>
+          <option value="carbamate">Ammonium Carbamate — 780 m/s (Low-Temp 60°C)</option>
+          <option value="iodine">Solid Iodine (I₂) — 310 m/s (Ion-Thruster Baseline)</option>
+          <option value="camphor">Solid Camphor (C₁₀H₁₆O) — 420 m/s (Benchtop)</option>
+        </select>
+      </div>
+      <div class="control">
+        <label>Electrochromic Panel Control</label>
+        <select id="in-ec">
+          <option value="auto" selected>Auto Mission Sequence (0V → 5V → 0V)</option>
+          <option value="on">Force ON (Transparent 85%)</option>
+          <option value="off">Force OFF (Opaque 5%)</option>
+        </select>
+      </div>
+      <div class="control">
+        <label>Kevlar Origami Expansion <strong id="val-exp">20× (4.0 L)</strong></label>
+        <input id="in-exp" type="range" min="4" max="25" step="1" value="20" />
+      </div>
+      <div class="control">
+        <label>Moving Battery Mass <strong id="val-mass">2.0 kg</strong></label>
+        <input id="in-mass" type="range" min="0.5" max="4.0" step="0.1" value="2.0" />
+      </div>
+      <div class="control">
+        <label>Rail Offset (±x) <strong id="val-rail">10.0 cm</strong></label>
+        <input id="in-rail" type="range" min="2" max="15" step="0.5" value="10" />
+      </div>
+      <div class="control">
+        <label>Target Slew Angle <strong id="val-angle">90°</strong></label>
+        <input id="in-angle" type="range" min="15" max="180" step="5" value="90" />
+      </div>
+      <div class="control">
+        <label>Phasing Burn / Lead Orbits <strong id="val-burn">10 s / 4 orb</strong></label>
+        <input id="in-burn" type="range" min="2" max="30" step="1" value="10" />
+        <input id="in-orbits" type="range" min="1" max="10" step="1" value="4" style="margin-top:6px;" />
+      </div>
+      <button class="btn" id="replay-btn">Replay Full 4-Stage Mission</button>
+    </div>
+
+    <div class="card">
+      <h2>Live 4-Stage Physical Architecture Visualizer</h2>
+      <div class="stage-pills">
+        <span class="pill" id="p-1">1. Launch Folded (Solid)</span>
+        <span class="pill" id="p-2">2. Electrochromic ON + Sunlight</span>
+        <span class="pill" id="p-3">3. Kevlar Origami Expands</span>
+        <span class="pill" id="p-4">4. MM-TVC Slew &amp; Burn</span>
+      </div>
+      <canvas id="sim-canvas" width="780" height="360"></canvas>
+      <p style="color: var(--muted); font-size: 0.82rem; margin-top: 8px;">
+        Left: Electrochromic transparency panel (switches clear with 5V electricity to admit 1,361 W/m² sunlight) •
+        Center: Kevlar origami plenum unfolding as solid propellant sublimates •
+        Right: Fixed nozzle + sliding 2 kg battery mass for bang-bang MM-TVC steering.
+      </p>
+    </div>
+  </section>
+
+  <section class="charts">
+    <div class="card chart-card">
+      <h2>Python Simulation: MM-TVC Slew</h2>
+      <img src="results/mm_tvc_slew.svg" alt="MM-TVC Slew Plot" />
+    </div>
+    <div class="card chart-card">
+      <h2>Python Simulation: Solar Sublimation &amp; Kevlar Plenum</h2>
+      <img src="results/solar_sublimation_plenum.svg" alt="Solar Sublimation Plot" />
+    </div>
+    <div class="card chart-card">
+      <h2>Python Simulation: LEO Debris Avoidance</h2>
+      <img src="results/orbital_debris_avoidance.svg" alt="Orbital Avoidance Plot" />
+    </div>
+  </section>
+
+  <script>
+    const M_SAT = 10.0, I_ZZ = 0.10, F_THRUST = 1.0, V_FOLDED_L = 0.20;
+    const MU = 3.986004418e14, R_ORB = 6371000 + 500000;
+    const V0 = Math.sqrt(MU / R_ORB);
+    const T0 = 2 * Math.PI * Math.sqrt(Math.pow(R_ORB, 3) / MU);
+    const PROPELLANTS = {
+      water: { name: "H₂O", molarMass: 0.018015, hSub: 2260000, color: "#38bdf8" },
+      carbamate: { name: "NH₄CO₂NH₂", molarMass: 0.02602, hSub: 2040000, color: "#34d399" },
+      iodine: { name: "I₂", molarMass: 0.25381, hSub: 245900, color: "#c084fc" },
+      camphor: { name: "Camphor", molarMass: 0.15223, hSub: 341000, color: "#fb923c" },
+    };
+
+    const els = {
+      prop: document.getElementById("in-prop"),
+      ec: document.getElementById("in-ec"),
+      exp: document.getElementById("in-exp"),
+      mass: document.getElementById("in-mass"),
+      rail: document.getElementById("in-rail"),
+      angle: document.getElementById("in-angle"),
+      burn: document.getElementById("in-burn"),
+      orbits: document.getElementById("in-orbits"),
+    };
+
+    let anim = { t: 0, running: true };
+
+    function computeParams() {
+      const prop = PROPELLANTS[els.prop.value];
+      const expRatio = parseInt(els.exp.value, 10);
+      const vMaxL = V_FOLDED_L * expRatio;
+      const mSlide = parseFloat(els.mass.value);
+      const xCm = parseFloat(els.rail.value);
+      const targetDeg = parseFloat(els.angle.value);
+      const burnS = parseFloat(els.burn.value);
+      const nOrbits = parseInt(els.orbits.value, 10);
+
+      document.getElementById("val-exp").textContent = `${expRatio}× (${vMaxL.toFixed(1)} L)`;
+      document.getElementById("val-mass").textContent = mSlide.toFixed(1) + " kg";
+      document.getElementById("val-rail").textContent = xCm.toFixed(1) + " cm";
+      document.getElementById("val-angle").textContent = targetDeg.toFixed(0) + "°";
+      document.getElementById("val-burn").textContent = `${burnS.toFixed(0)} s / ${nOrbits} orb`;
+
+      const pAbs = 1361 * 0.04 * 0.85 * 0.90 * 0.72;
+      const mGasKg = (pAbs / prop.hSub) * 900.0;
+      const rSpec = 8.31446 / prop.molarMass;
+      const peakPressKpa = (mGasKg * rSpec * 380.0) / (vMaxL / 1000.0) / 1000.0;
+
+      const rCom = (mSlide / M_SAT) * (xCm / 100.0);
+      const tau = rCom * F_THRUST;
+      const alpha = tau / I_ZZ;
+      const targetRad = (targetDeg * Math.PI) / 180.0;
+      const tSwitch = Math.sqrt(targetRad / alpha);
+      const tSlew = 2.0 * tSwitch;
+
+      const dv = (F_THRUST * burnS) / M_SAT;
+      const aNew = 1.0 / (2.0 / R_ORB - Math.pow(V0 + dv, 2) / MU);
+      const tNew = 2 * Math.PI * Math.sqrt(Math.pow(aNew, 3) / MU);
+      const missKm = (nOrbits * V0 * (tNew - T0)) / 1000.0;
+
+      document.getElementById("kpi-vol").textContent = `${V_FOLDED_L.toFixed(2)} → ${vMaxL.toFixed(2)} L`;
+      document.getElementById("kpi-press").textContent = peakPressKpa.toFixed(1) + " kPa";
+      document.getElementById("kpi-com").textContent = (rCom * 100).toFixed(2) + " cm";
+      document.getElementById("kpi-torque").textContent = tau.toFixed(3) + " N·m";
+      document.getElementById("kpi-slew").textContent = tSlew.toFixed(2) + " s";
+      document.getElementById("kpi-angle").textContent = targetDeg.toFixed(0) + "°";
+      document.getElementById("kpi-miss").textContent = missKm.toFixed(2) + " km";
+      document.getElementById("kpi-dv").textContent = dv.toFixed(2) + " m/s";
+      document.getElementById("kpi-orbits").textContent = nOrbits;
+
+      return { prop, vMaxL, peakPressKpa, alpha, tSwitch, tSlew, targetRad };
+    }
+
+    function setActivePill(stage) {
+      for (let i = 1; i <= 4; i++) {
+        document.getElementById(`p-${i}`).classList.toggle("active", i === stage);
+      }
+    }
+
+    function drawFrame() {
+      const canvas = document.getElementById("sim-canvas");
+      const ctx = canvas.getContext("2d");
+      const p = computeParams();
+
+      const t = anim.t;
+      let stage = 1, ecOn = false, expandFrac = 0, pressFrac = 0;
+      let theta = 0, railDir = 0, firing = false;
+
+      if (t < 1.5) {
+        stage = 1;
+      } else if (t < 4.5) {
+        const f = (t - 1.5) / 3.0;
+        stage = f < 0.45 ? 2 : 3;
+        ecOn = true;
+        expandFrac = Math.min(1, f * 1.4);
+        pressFrac = f;
+      } else {
+        stage = 4;
+        expandFrac = 1;
+        const ts = t - 4.5;
+        if (ts < p.tSwitch) {
+          theta = 0.5 * p.alpha * ts * ts;
+          railDir = 1; firing = true; pressFrac = 1 - 0.35 * (ts / p.tSlew);
+        } else if (ts < p.tSlew) {
+          const dt = ts - p.tSwitch;
+          const wMid = p.alpha * p.tSwitch;
+          theta = 0.5 * p.targetRad + wMid * dt - 0.5 * p.alpha * dt * dt;
+          railDir = -1; firing = true; pressFrac = 1 - 0.35 * (ts / p.tSlew);
+        } else {
+          theta = p.targetRad; railDir = 0; firing = false; pressFrac = 0.65;
+        }
+      }
+
+      if (els.ec.value === "on") ecOn = true;
+      if (els.ec.value === "off") ecOn = false;
+      setActivePill(stage);
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // LEFT PANEL: Sun + Electrochromic Window + Kevlar Origami Bellows
+      ctx.fillStyle = "#0f172a";
+      ctx.strokeStyle = "#334155";
+      ctx.lineWidth = 1.5;
+      ctx.fillRect(20, 44, 340, 290);
+      ctx.strokeRect(20, 44, 340, 290);
+
+      ctx.fillStyle = "#facc15";
+      ctx.beginPath(); ctx.arc(54, 86, 16, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "11px system-ui, sans-serif";
+      ctx.fillText("1,361 W/m²", 28, 114);
+
+      ctx.fillStyle = ecOn ? "rgba(56, 189, 248, 0.22)" : "#1e293b";
+      ctx.strokeStyle = ecOn ? "#38bdf8" : "#64748b";
+      ctx.lineWidth = 3;
+      ctx.fillRect(108, 66, 12, 165);
+      ctx.strokeRect(108, 66, 12, 165);
+      ctx.fillStyle = ecOn ? "#38bdf8" : "#94a3b8";
+      ctx.fillText(ecOn ? "EC: 5V CLEAR (85%)" : "EC: 0V OPAQUE (5%)", 64, 252);
+
+      if (ecOn) {
+        ctx.strokeStyle = "rgba(250, 204, 21, 0.75)";
+        ctx.lineWidth = 2;
+        for (let y = 85; y <= 205; y += 30) {
+          ctx.beginPath(); ctx.moveTo(74, 86); ctx.lineTo(175, y); ctx.stroke();
+        }
+      }
+
+      // Kevlar-Reinforced Origami Bellows
+      const pleatW = 28 + expandFrac * 110;
+      const startX = 148;
+      ctx.fillStyle = `rgba(192, 132, 252, ${0.12 + pressFrac * 0.35})`;
+      ctx.strokeStyle = "#eab308";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(startX, 88);
+      const nPleats = 5;
+      for (let i = 1; i <= nPleats; i++) {
+        const px = startX + (pleatW * i) / nPleats;
+        const py = i % 2 === 1 ? 74 : 96;
+        ctx.lineTo(px, py);
+      }
+      ctx.lineTo(startX + pleatW, 204);
+      for (let i = nPleats; i >= 1; i--) {
+        const px = startX + (pleatW * i) / nPleats;
+        const py = i % 2 === 1 ? 218 : 196;
+        ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      const solidSize = Math.max(8, 22 * (1 - 0.55 * pressFrac));
+      ctx.fillStyle = p.prop.color;
+      ctx.fillRect(startX + 6, 146 - solidSize / 2, 12, solidSize);
+
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = "12px system-ui, sans-serif";
+      const currVol = V_FOLDED_L + expandFrac * (p.vMaxL - V_FOLDED_L);
+      const currP = pressFrac * p.peakPressKpa;
+      ctx.fillText(`Kevlar Origami: ${currVol.toFixed(2)} L | ${currP.toFixed(1)} kPa`, 136, 286);
+      ctx.fillText(`Propellant: ${p.prop.name} (${expandFrac < 0.1 ? "Solid" : "Sublimating Gas"})`, 136, 306);
+
+      // RIGHT PANEL: 6U CubeSat MM-TVC Slew
+      const cx = 580, cy = 192;
+      ctx.fillStyle = "#0f172a";
+      ctx.strokeStyle = "#334155";
+      ctx.lineWidth = 1.5;
+      ctx.fillRect(380, 44, 380, 290);
+      ctx.strokeRect(380, 44, 380, 290);
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(p.targetRad);
+      ctx.strokeStyle = "rgba(52, 211, 153, 0.35)";
+      ctx.setLineDash([6, 6]);
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -110); ctx.stroke();
+      ctx.restore();
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(theta);
+      ctx.fillStyle = "#1e293b";
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 2.5;
+      ctx.fillRect(-38, -56, 76, 112);
+      ctx.strokeRect(-38, -56, 76, 112);
+
+      ctx.strokeStyle = "#64748b";
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(-28, 0); ctx.lineTo(28, 0); ctx.stroke();
+      ctx.fillStyle = "#facc15";
+      ctx.fillRect(railDir * 18 - 8, -12, 16, 24);
+
+      ctx.fillStyle = "#94a3b8";
+      ctx.fillRect(-8, 56, 16, 10);
+      if (firing) {
+        ctx.fillStyle = p.prop.color;
+        ctx.beginPath();
+        ctx.moveTo(-7, 66); ctx.lineTo(7, 66); ctx.lineTo(0, 108);
+        ctx.closePath(); ctx.fill();
+      }
+      ctx.restore();
+
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "13px system-ui, sans-serif";
+      const degNow = (theta * 180 / Math.PI).toFixed(1);
+      ctx.fillText(`Mission Stage ${stage}/4  •  Slew θ = ${degNow}°  •  COM Shift = ${(railDir * 2.0).toFixed(1)} cm`, 22, 26);
+
+      if (anim.running) {
+        anim.t += 0.035;
+        if (anim.t > 4.5 + p.tSlew + 1.2) anim.running = false;
+      }
+      requestAnimationFrame(drawFrame);
+    }
+
+    Object.values(els).forEach(el => el.addEventListener("input", () => {
+      anim = { t: 0, running: true };
+    }));
+    document.getElementById("replay-btn").addEventListener("click", () => {
+      anim = { t: 0, running: true };
+    });
+
+    drawFrame();
+  </script>
+</body>
+</html>

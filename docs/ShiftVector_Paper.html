@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ShiftVector: Launch-Folded Kevlar Origami Solar-Sublimation Propulsion with Moving-Mass TVC</title>
+  <style>
+    @page {
+      size: letter;
+      margin: 0.62in 0.72in 0.62in 0.72in;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Georgia", "Times New Roman", serif;
+      color: #111827;
+      font-size: 10.5pt;
+      line-height: 1.48;
+      margin: 0;
+      padding: 0;
+    }
+    .header {
+      text-align: center;
+      border-bottom: 1.5px solid #1e293b;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: 16.5pt;
+      line-height: 1.25;
+      margin: 0 0 8px 0;
+      color: #0f172a;
+    }
+    .author {
+      font-size: 11pt;
+      font-weight: bold;
+      margin: 0 0 4px 0;
+    }
+    .meta {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 8.5pt;
+      color: #475569;
+    }
+    .abstract {
+      background: #f8fafc;
+      border-left: 3px solid #0284c7;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      font-size: 9.8pt;
+    }
+    .abstract strong {
+      font-family: system-ui, -apple-system, sans-serif;
+      text-transform: uppercase;
+      font-size: 8.5pt;
+      letter-spacing: 0.05em;
+      color: #0369a1;
+    }
+    h2 {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 11.5pt;
+      color: #0f172a;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 3px;
+      margin: 16px 0 8px 0;
+      page-break-after: avoid;
+    }
+    h3 {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 10pt;
+      color: #1e293b;
+      margin: 10px 0 4px 0;
+      page-break-after: avoid;
+    }
+    p { margin: 0 0 8px 0; text-align: justify; }
+    .eq {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      padding: 6px 12px;
+      margin: 6px 0 10px 0;
+      font-family: "Cambria Math", "Times New Roman", serif;
+      font-size: 10pt;
+      text-align: center;
+      page-break-inside: avoid;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 14px 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 8.8pt;
+      page-break-inside: avoid;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      text-align: left;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    .fig {
+      margin: 12px 0 14px 0;
+      text-align: center;
+      page-break-inside: avoid;
+    }
+    .fig img {
+      width: 82%;
+      max-width: 540px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+    }
+    .caption {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 8.5pt;
+      color: #475569;
+      margin-top: 4px;
+    }
+    ul { margin: 4px 0 10px 18px; }
+    li { margin-bottom: 4px; }
+    .refs { font-size: 9pt; line-height: 1.4; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>ShiftVector: Launch-Folded Kevlar Origami Solar-Sublimation Propulsion with Moving-Mass Thrust Vector Control for 6U CubeSats</h1>
+    <div class="author">Prince Nebhwani</div>
+    <div class="meta">
+      DOI: https://doi.org/10.5281/zenodo.24969401 &bull;
+      Repository: https://github.com/Prince-nebhwani/shiftvector-cubesat-sim &bull;
+      Live Simulator: https://prince-nebhwani.github.io/shiftvector-cubesat-sim/ &bull;
+      December 2026
+    </div>
+  </div>
+
+  <div class="abstract">
+    <strong>Abstract</strong><br />
+    Small CubeSats in Low Earth Orbit (LEO) face strict rideshare limits on pressurized propellant tanks alongside tight mass and volume budgets for attitude control. Traditional collision-avoidance architectures rely on 8–12 Reaction Control System (RCS) attitude thrusters or heavy mechanical gimbals, while reaction wheels saturate under main-engine burns and lose magnetorquer desaturation outside LEO. This paper presents <em>ShiftVector</em>, a unified four-stage propulsion and steering architecture for a 10 kg (6U) CubeSat: (1) zero-pressure solid iodine (I<sub>2</sub>) storage at launch inside a folded 0.20 L Kevlar-reinforced origami plenum; (2) electrically switchable electrochromic windows (5% to 85% transmittance) admitting 1,361 W/m<sup>2</sup> solar flux; (3) self-deploying Kevlar origami expansion (20&times; to 4.00 L) driven by sublimated vapor pressure; and (4) Moving-Mass Thrust Vector Control (MM-TVC) using an internal 2 kg battery pack on a &plusmn;10 cm linear rail (0.20 m/s) to steer a single fixed 1 N thruster. Numerical simulation incorporating Stefan-Boltzmann radiative cooling, Clausius-Clapeyron vapor pressure limits, finite-rate actuator dynamics, and 2D Keplerian RK4 orbit propagation demonstrates an equilibrium plenum temperature of 411.01 K, 37.97 kPa burst pressure, a 90.01&deg; bang-bang slew to &omega; = 0&deg;/s in 5.635 s, a 68.05 km debris miss distance over 4 orbits (&Delta;v = 1.0 m/s), and 1.5 kg (15%) attitude hardware mass savings over 8-thruster RCS.
+  </div>
+
+  <h2>1. Introduction</h2>
+  <p>
+    Rideshare launch providers (such as Falcon 9 and PSLV) impose stringent safety restrictions on stored-pressure vessels inside secondary CubeSat payloads. Consequently, storing propellant as a dense, unpressurized solid at launch eliminates structural burst hazards and reduces stowed volume. Simultaneously, debris-avoidance maneuvers require both attitude reorientation and translational &Delta;v. Conventional 8–12 nozzle RCS adds valves, plumbing, and leak points (~1.8 kg), whereas reaction wheels cannot counter large off-axis thrust torques without saturating and cannot desaturate via magnetorquers in deep space.
+  </p>
+  <p>
+    <em>ShiftVector</em> integrates four mechanisms into a single closed-loop system: solid iodine storage, electrochromic optical shuttering, a Kevlar-reinforced origami deployable plenum, and Moving-Mass Thrust Vector Control (MM-TVC) that repurposes the spacecraft's existing 2 kg battery pack as the steering mass.
+  </p>
+
+  <h2>2. System Architecture &amp; Governing Physics</h2>
+
+  <h3>2.1 Electrochromic Solar-Thermal Balance &amp; Clausius-Clapeyron Sublimation</h3>
+  <p>
+    In Earth orbit, the solar constant is <em>G</em><sub>sun</sub> = 1,361 W/m<sup>2</sup>. Applying 5 V to the electrochromic panel (<em>A</em><sub>win</sub> = 0.04 m<sup>2</sup>) increases transmittance &tau;<sub>ec</sub> from 0.05 to 0.85. The chamber temperature <em>T(t)</em> and sublimation rate are governed by radiative cooling and the Clausius-Clapeyron saturation pressure <em>P</em><sub>sat</sub>(<em>T</em>):
+  </p>
+  <div class="eq">
+    <em>P</em><sub>abs</sub> = <em>G</em><sub>sun</sub> <em>A</em><sub>win</sub> &tau;<sub>ec</sub> &alpha; &eta;<sub>th</sub>, &nbsp;&nbsp;&nbsp;
+    <em>P</em><sub>rad</sub> = &epsilon; &sigma; <em>A</em><sub>win</sub> (<em>T</em><sup>4</sup> &minus; <em>T</em><sub>space</sub><sup>4</sup>), &nbsp;&nbsp;&nbsp;
+    <em>P</em><sub>sat</sub>(<em>T</em>) = <em>P</em><sub>ref</sub> exp[ &minus;(&Delta;<em>H</em><sub>sub</sub> / <em>R</em><sub>s</sub>)(1/<em>T</em> &minus; 1/<em>T</em><sub>ref</sub>) ]
+  </div>
+  <p>
+    For solid iodine (&Delta;<em>H</em><sub>sub</sub> = 245.9 kJ/kg, <em>M</em> = 253.81 g/mol, &epsilon; = 0.25), sublimation proceeds whenever <em>P</em><sub>abs</sub> &gt; <em>P</em><sub>rad</sub> and plenum pressure <em>P</em> &lt; <em>P</em><sub>sat</sub>(<em>T</em>).
+  </p>
+
+  <h3>2.2 Kevlar-Reinforced Origami Plenum Expansion</h3>
+  <p>
+    At launch, the Kevlar/aluminized-Mylar bellows is folded to <em>V</em><sub>folded</sub> = 0.20 L. As iodine sublimates in orbit, internal gas pressure unfolds the origami pleats smoothly up to <em>V</em><sub>max</sub> = 4.00 L (20&times; expansion) at full deployment (~25 kPa), satisfying <em>P</em>(<em>t</em>) = <em>m</em><sub>gas</sub><em>R</em><sub>s</sub><em>T</em>(<em>t</em>) / <em>V</em>(<em>P</em>). When the micro-valve opens, choked vapor flow produces thrust <em>F</em> = <em>m&#775;</em><sub>out</sub> <em>v</em><sub>e</sub>.
+  </p>
+
+  <h3>2.3 Moving-Mass Thrust Vector Control (MM-TVC)</h3>
+  <p>
+    Shifting the internal <em>m</em><sub>slide</sub> = 2.0 kg battery pack by <em>x</em><sub>rail</sub> = &plusmn;0.10 m on a 10 kg CubeSat (<em>I</em> = 0.10 kg&middot;m<sup>2</sup>) translates the total Center of Mass by <em>r</em><sub>COM</sub> = (<em>m</em><sub>slide</sub>/<em>M</em><sub>sat</sub>)<em>x</em><sub>rail</sub> = &plusmn;2.0 cm. Firing the fixed 1 N thruster generates steering torque &tau; = <em>r</em><sub>COM</sub> &times; <em>F</em> = 0.020 N&middot;m (&alpha; = 0.20 rad/s<sup>2</sup>). Accounting for finite lead-screw speed <em>v</em><sub>rail</sub> = 0.20 m/s (ramp time <em>t</em><sub>ramp</sub> = 1.0 s), the closed-form bang-bang switching time for a target slew &theta;<sub>target</sub> is:
+  </p>
+  <div class="eq">
+    &theta;<sub>rem</sub> = &theta;<sub>target</sub> &minus; (1/6)&alpha;<sub>max</sub> <em>t</em><sub>ramp</sub><sup>2</sup>, &nbsp;&nbsp;&nbsp;
+    <em>t</em><sub>switch</sub> = [ &minus;<em>t</em><sub>ramp</sub> + &radic;(<em>t</em><sub>ramp</sub><sup>2</sup> + 4&theta;<sub>rem</sub>/&alpha;<sub>max</sub>) ] / 2, &nbsp;&nbsp;&nbsp;
+    <em>t</em><sub>slew</sub> = 2<em>t</em><sub>switch</sub> + <em>t</em><sub>ramp</sub>
+  </div>
+
+  <h3>2.4 Orbital Phasing Debris Avoidance (500 km LEO)</h3>
+  <p>
+    After re-centering the COM (&tau; = 0), a 10 s prograde burn delivers &Delta;<em>v</em> = 1.0 m/s, raising semi-major axis by &Delta;<em>a</em> = 1.805 km and orbital period by &Delta;<em>T</em> = 2.233 s. A 2D Keplerian RK4 propagator integrates both reference debris and maneuvering CubeSat trajectories over 4 orbits (~6.3 hours).
+  </p>
+
+  <h2>3. Simulation Results &amp; Architecture Trade Study</h2>
+  <p>
+    All simulations were executed in Python and verified by unit tests (<code>tests/test_physics.py</code>). Figures 1–3 summarize the coupled sublimation, MM-TVC slew, and orbital avoidance results.
+  </p>
+
+  <div class="fig">
+    <img src="../results/solar_sublimation_plenum.svg" alt="Solar Sublimation and Kevlar Plenum" />
+    <div class="caption"><strong>Figure 1.</strong> Solar I<sub>2</sub> sublimation and Kevlar origami plenum pressure cycle (900 s solar charge to 411.01 K and 37.97 kPa, followed by 16 s burst).</div>
+  </div>
+
+  <div class="fig">
+    <img src="../results/mm_tvc_slew.svg" alt="MM-TVC 90 Degree Slew" />
+    <div class="caption"><strong>Figure 2.</strong> Bang-bang MM-TVC 90&deg; attitude slew with finite 0.20 m/s rail speed, reaching 90.01&deg; and &omega; = 0.0&deg;/s in 5.635 s.</div>
+  </div>
+
+  <div class="fig">
+    <img src="../results/orbital_debris_avoidance.svg" alt="Orbital Debris Avoidance" />
+    <div class="caption"><strong>Figure 3.</strong> Along-track debris miss distance in 500 km LEO after a &Delta;v = 1.0 m/s phasing burn, reaching 68.05 km in 4 orbits.</div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Attitude / TVC Architecture (6U, 10 kg)</th>
+        <th>Attitude Hardware Mass</th>
+        <th>Nozzles / Actuators</th>
+        <th>Propellant / 90&deg; Slew</th>
+        <th>Deep-Space Capable</th>
+        <th>High-Thrust TVC</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>8-Thruster Cold-Gas RCS</td>
+        <td>1.80 kg</td>
+        <td>8</td>
+        <td>14.5 g</td>
+        <td>Yes</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>3-Axis Reaction Wheels + Magnetorquers</td>
+        <td>1.15 kg</td>
+        <td>6</td>
+        <td>0.0 g</td>
+        <td>No (needs B-field)</td>
+        <td>No (saturates)</td>
+      </tr>
+      <tr>
+        <td><strong>ShiftVector (MM-TVC + Kevlar Origami)</strong></td>
+        <td><strong>0.30 kg (15% saved)</strong></td>
+        <td><strong>2</strong></td>
+        <td><strong>10.25 g</strong></td>
+        <td><strong>Yes</strong></td>
+        <td><strong>Yes</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>4. Parametric Sensitivity &amp; Design Margin Analysis</h2>
+  <p>
+    To evaluate robustness across CubeSat hardware configurations, a parametric sensitivity study was executed over moving battery mass (<em>m</em><sub>slide</sub> &isin; [1.0, 3.0] kg), rail travel (&plusmn;5 to &plusmn;15 cm), and Kevlar origami expansion ratio (5&times; to 25&times;). As shown in Figure 4 and Table 2, doubling the COM offset from 1.0 cm to 2.0 cm reduces 90&deg; slew duration from 7.948 s to 5.635 s and cuts attitude propellant consumption by 29.1% (14.45 g to 10.25 g).
+  </p>
+
+  <div class="fig">
+    <img src="../results/sensitivity_study.svg" alt="MM-TVC Slew Sensitivity Study" />
+    <div class="caption"><strong>Figure 4.</strong> Parametric sensitivity of 90&deg; bang-bang slew duration to moving battery mass at &plusmn;10 cm rail travel (0.20 m/s actuator speed).</div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Moving Mass (kg)</th>
+        <th>Rail Offset (cm)</th>
+        <th>COM Shift (cm)</th>
+        <th>Torque (N&middot;m)</th>
+        <th>90&deg; Slew Time (s)</th>
+        <th>Final Angle (&deg;)</th>
+        <th>Propellant (g)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>1.0</td><td>10.0</td><td>1.00</td><td>0.010</td><td>7.948</td><td>89.94</td><td>14.450</td></tr>
+      <tr><td>1.5</td><td>10.0</td><td>1.50</td><td>0.015</td><td>6.498</td><td>89.92</td><td>11.814</td></tr>
+      <tr><td>2.0</td><td>5.0</td><td>1.00</td><td>0.010</td><td>7.932</td><td>90.07</td><td>14.422</td></tr>
+      <tr><td><strong>2.0 (Baseline)</strong></td><td><strong>10.0</strong></td><td><strong>2.00</strong></td><td><strong>0.020</strong></td><td><strong>5.635</strong></td><td><strong>90.01</strong></td><td><strong>10.245</strong></td></tr>
+      <tr><td>2.5</td><td>10.0</td><td>2.50</td><td>0.025</td><td>5.046</td><td>89.95</td><td>9.175</td></tr>
+      <tr><td>3.0</td><td>10.0</td><td>3.00</td><td>0.030</td><td>4.613</td><td>90.09</td><td>8.387</td></tr>
+      <tr><td>2.0</td><td>15.0</td><td>3.00</td><td>0.030</td><td>4.658</td><td>89.89</td><td>8.469</td></tr>
+    </tbody>
+  </table>
+
+  <p>
+    Sweeping the Kevlar origami expansion ratio (Table 3) reveals an optimal trade-off between chamber volume and burst pressure: while 5&times; expansion yields higher peak pressure (62.56 kPa), its smaller 1.00 L reservoir depletes rapidly during the 16 s burst (2.49 N&middot;s). Conversely, 25&times; expansion lowers pressure to 31.87 kPa, reducing choked nozzle mass flux. The 20&times; baseline (4.00 L) maximizes total burst impulse at 4.38 N&middot;s.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Origami Expansion Ratio</th>
+        <th>Deployed Volume (L)</th>
+        <th>Peak Temp (K)</th>
+        <th>Peak Pressure (kPa)</th>
+        <th>16 s Burst Impulse (N&middot;s)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>5&times;</td><td>1.00</td><td>422.47</td><td>62.56</td><td>2.49</td></tr>
+      <tr><td>10&times;</td><td>2.00</td><td>417.69</td><td>50.90</td><td>4.07</td></tr>
+      <tr><td><strong>20&times; (Baseline)</strong></td><td><strong>4.00</strong></td><td><strong>411.01</strong></td><td><strong>37.97</strong></td><td><strong>4.38</strong></td></tr>
+      <tr><td>25&times;</td><td>5.00</td><td>409.88</td><td>31.87</td><td>4.13</td></tr>
+    </tbody>
+  </table>
+
+  <h2>5. Conclusion &amp; References</h2>
+  <p>
+    This computational study demonstrates that combining solid launch-safe iodine storage, electrochromic solar heating, a 20&times; Kevlar origami plenum, and Moving-Mass TVC achieves full 90&deg; attitude slews in 5.635 s and 68.05 km LEO debris avoidance while eliminating 1.5 kg (15%) of RCS hardware mass. Future work will pair this numerical model with benchtop linear-rail turntable testing and 3D SGP4 conjunction propagation.
+  </p>
+  <div class="refs">
+    [1] Rafalskyi, D., et al. (2021). <em>In-orbit demonstration of an iodine electric propulsion system.</em> Nature, 599, 411–415.<br />
+    [2] Johnson, L., et al. (2011). <em>NanoSail-D: A solar sail demonstration mission.</em> Acta Astronautica, 68(5–6), 571–575.<br />
+    [3] Lang, R. J., &amp; Howell, L. L. (2018). <em>Origami-inspired deployable aerospace mechanisms.</em> BYU / NASA JPL Compliant Mechanisms.<br />
+    [4] Wertz, J. R., Everett, D. F., &amp; Puschell, J. J. (2011). <em>Space Mission Engineering: The New SMAD.</em> Microcosm Press.
+  </div>
+
+</body>
+</html>

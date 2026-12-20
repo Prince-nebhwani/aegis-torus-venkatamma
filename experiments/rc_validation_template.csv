@@ -1,0 +1,4 @@
+trial_id,moving_mass_kg,rail_offset_cm,com_offset_cm,thrust_n,predicted_slew_90deg_s,measured_slew_90deg_s,final_omega_deg_s,notes
+1,2.0,10.0,2.00,1.0,5.69,,,,"Baseline RC/turntable trial"
+2,2.0,5.0,1.00,1.0,8.05,,,,"Half-rail offset trial"
+3,1.5,10.0,1.50,1.0,6.57,,,,"Reduced moving mass trial"

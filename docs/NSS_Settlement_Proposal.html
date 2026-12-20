@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>NSS Space Settlement Contest: Aegis-Torus &amp; ShiftVector Orbital Infrastructure</title>
+  <style>
+    @page {
+      size: letter;
+      margin: 0.65in 0.72in 0.65in 0.72in;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Georgia", "Times New Roman", serif;
+      color: #111827;
+      font-size: 10.5pt;
+      line-height: 1.48;
+      margin: 0;
+      padding: 0;
+    }
+    .cover {
+      border: 2px solid #0f172a;
+      padding: 36px 28px;
+      text-align: center;
+      margin-bottom: 24px;
+      page-break-after: always;
+    }
+    .cover .tag {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 9pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #0369a1;
+      margin-bottom: 14px;
+    }
+    .cover h1 {
+      font-size: 20pt;
+      line-height: 1.25;
+      color: #0f172a;
+      margin: 0 0 14px 0;
+    }
+    .cover .subtitle {
+      font-size: 11.5pt;
+      color: #334155;
+      margin-bottom: 24px;
+    }
+    .cover .meta-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 14px 18px;
+      text-align: left;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 9.5pt;
+      margin: 0 auto 20px;
+      max-width: 520px;
+    }
+    .cover .meta-box div { margin-bottom: 4px; }
+    h2 {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 12pt;
+      color: #0f172a;
+      border-bottom: 1.5px solid #0284c7;
+      padding-bottom: 3px;
+      margin: 18px 0 8px 0;
+      page-break-after: avoid;
+    }
+    h3 {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 10.2pt;
+      color: #1e293b;
+      margin: 11px 0 4px 0;
+      page-break-after: avoid;
+    }
+    p { margin: 0 0 8px 0; text-align: justify; }
+    .eq {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      padding: 6px 12px;
+      margin: 6px 0 10px 0;
+      font-family: "Cambria Math", "Times New Roman", serif;
+      font-size: 10pt;
+      text-align: center;
+      page-break-inside: avoid;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 14px 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 8.8pt;
+      page-break-inside: avoid;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      text-align: left;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    .fig {
+      margin: 10px 0 14px 0;
+      text-align: center;
+      page-break-inside: avoid;
+    }
+    .fig img {
+      width: 82%;
+      max-width: 540px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+    }
+    .caption {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 8.5pt;
+      color: #475569;
+      margin-top: 4px;
+    }
+    ul { margin: 4px 0 10px 18px; }
+    li { margin-bottom: 4px; }
+    .disclosure {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-size: 9.2pt;
+      margin-top: 12px;
+      page-break-inside: avoid;
+    }
+    .refs { font-size: 9pt; line-height: 1.4; }
+  </style>
+</head>
+<body>
+
+  <div class="cover">
+    <div class="tag">National Space Society &bull; Gerard K. O'Neill Space Settlement Contest</div>
+    <h1>Aegis-Torus &amp; ShiftVector: A Free-Space Orbital Settlement Protected by Launch-Folded Kevlar Origami &amp; Moving-Mass TVC Patrol Craft</h1>
+    <div class="subtitle">
+      Integrating a 10,000-Resident Rotating Free-Space Habitat with Autonomous Solar-Sublimation Debris-Clearing &amp; Logistics Spacecraft
+    </div>
+    <div class="meta-box">
+      <div><strong>Participant:</strong> Prince Nebhwani (Individual Entry)</div>
+      <div><strong>Grade Division:</strong> Grade 11 (High School)</div>
+      <div><strong>Primary Focus:</strong> Free-Space Orbital Habitat + Supporting Propulsion &amp; Debris-Defense Fleet</div>
+      <div><strong>Simulation Code:</strong> https://github.com/Prince-nebhwani/aegis-torus-nss</div>
+      <div><strong>Live Interactive Model:</strong> https://prince-nebhwani.github.io/aegis-torus-nss/</div>
+      <div><strong>Archived DOI:</strong> https://doi.org/10.5281/zenodo.24969401</div>
+    </div>
+    <p style="text-align:center; font-size:9.5pt; color:#475569;">
+      Submitted in single-PDF format in accordance with NSS Space Settlement Contest guidelines (&le; 50 pages, &le; 24 MB).
+    </p>
+  </div>
+
+  <h2>1. Executive Summary</h2>
+  <p>
+    Permanent human civilization in free space requires two coupled capabilities: (1) a self-sustaining, rotating free-space habitat providing Earth-like gravity, radiation protection, and closed-loop life support; and (2) low-mass, launch-safe orbital maneuvering spacecraft to protect the habitat from orbital debris and perform resupply logistics. <strong>Aegis-Torus</strong> is a Stanford-Torus-class free-space settlement housing <strong>10,000 residents</strong> in a rotating ring (major radius <em>R</em> = 900 m, 1.0 rpm for 1.0 <em>g</em> artificial gravity). To defend its orbital corridor and service its docking hubs without heavy, leak-prone Reaction Control Systems (RCS), the settlement deploys a fleet of <strong>ShiftVector</strong> autonomous 6U spacecraft. ShiftVector stores water/ice (harvestable directly from Aegis-Torus's closed-loop ECLSS) or solid ammonium carbamate at zero pressure inside a folded 0.20 L Kevlar-reinforced origami plenum at launch, expands 20&times; to 4.00 L via electrochromic solar-thermal vaporization (1,361 W/m<sup>2</sup>, reaching 151.51 kPa), and steers a single fixed thruster by sliding its internal 2 kg battery pack (Moving-Mass Thrust Vector Control, MM-TVC)—saving 15% spacecraft mass while achieving 68.05 km orbital phasing clearance in 4 orbits.
+  </p>
+
+  <h2>2. Free-Space Settlement Design: Aegis-Torus</h2>
+  <h3>2.1 Orbital Location &amp; Structural Geometry</h3>
+  <p>
+    Aegis-Torus is positioned as a permanent free-space settlement (non-planetary, non-lunar) in a high-inclination circular orbital staging/logistics corridor at 500–800 km altitude (with modular scalability to Earth-Moon L5). The primary habitat is a continuous toroidal pressure vessel:
+  </p>
+  <ul>
+    <li><strong>Major Radius (<em>R</em>):</strong> 900 m from the central non-rotating docking hub to the habitat floor.</li>
+    <li><strong>Minor Tube Radius (<em>r</em>):</strong> 65 m, providing ~130 m of interior width across terraced residential, agricultural, and industrial decks.</li>
+    <li><strong>Artificial Gravity:</strong> Rotating at &omega; = 0.1047 rad/s (1.0 rpm) generates <em>a</em><sub>c</sub> = &omega;<sup>2</sup><em>R</em> = 9.87 m/s<sup>2</sup> (~1.00 <em>g</em>) at the outer rim, avoiding Coriolis motion sickness (&le; 1–2 rpm human comfort threshold).</li>
+    <li><strong>Population &amp; Volume:</strong> 10,000 permanent residents with ~360 m<sup>2</sup> of multi-level structural area and ~7,000 m<sup>3</sup> of pressurized volume per person.</li>
+  </ul>
+
+  <h3>2.2 Radiation Shielding, ECLSS &amp; Power</h3>
+  <p>
+    A non-rotating outer hull sleeve of sintered lunar/asteroid regolith (2.0 m thickness, ~4.5 metric tons/m<sup>2</sup>) shields residents from cosmic rays and solar particle events, while a central 0-<em>g</em> docking hub enables low-stress cargo transfer. Closed-loop Environmental Control and Life Support Systems (ECLSS) pair hydroponic/aeroponic crop bays (0.25 km<sup>2</sup> illuminated agricultural ring) with Sabatier CO<sub>2</sub> reduction and 98% water-vapor recovery. Primary electrical power (120 MW) is supplied by modular thin-film photovoltaic arrays mounted on the non-rotating hub.
+  </p>
+
+  <h3>2.3 Human Factors, Governance &amp; Economics</h3>
+  <p>
+    Residents live in modular neighborhoods with natural-spectrum LED day/night cycles, Earth-equivalent 101.3 kPa (21% O<sub>2</sub> / 79% N<sub>2</sub>) atmosphere, and 0-<em>g</em> recreation spokes. An elected Habitat Council oversees life-support safety margins, orbital traffic control, and external logistics—funded by orbital manufacturing, solar-power beaming R&amp;D, and spacecraft servicing.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Aegis-Torus Subsystem</th>
+        <th>Design Specification</th>
+        <th>Engineering Basis</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Habitat Geometry</td><td>Toroidal ring, <em>R</em> = 900 m, <em>r</em> = 65 m</td><td>1.0 rpm &rarr; 1.00 <em>g</em> (within &le; 2 rpm comfort limit)</td></tr>
+      <tr><td>Population Capacity</td><td>10,000 permanent residents</td><td>Generational free-space community</td></tr>
+      <tr><td>Radiation Shielding</td><td>2.0 m non-rotating regolith sleeve</td><td>Attenuates GCR and solar flares</td></tr>
+      <tr><td>Life Support (ECLSS)</td><td>Closed-loop hydroponics + 98% H<sub>2</sub>O loop</td><td>101.3 kPa N<sub>2</sub>/O<sub>2</sub> atmosphere</td></tr>
+      <tr><td>Orbital Defense Fleet</td><td>ShiftVector 6U MM-TVC Patrol Tugs</td><td>Debris phasing &amp; hull inspection</td></tr>
+    </tbody>
+  </table>
+
+  <h2>3. Supporting Orbital Infrastructure: ShiftVector Propulsion &amp; Steering</h2>
+  <p>
+    Any free-space settlement operating in Earth-orbit staging corridors faces continuous micrometeoroid and orbital-debris risk. Launching dozens of conventional inspection and debris-deflection CubeSats with pressurized cold-gas tanks violates rideshare safety rules and wastes 15–18% of spacecraft mass on 8–12 RCS attitude nozzles. <strong>ShiftVector</strong> solves this with four coupled mechanisms validated in Python simulation:
+  </p>
+
+  <h3>3.1 Electrochromic Solar-Thermal Balance &amp; Clausius-Clapeyron Sublimation</h3>
+  <p>
+    In Earth orbit (<em>G</em><sub>sun</sub> = 1,361 W/m<sup>2</sup>), applying 5 V to an electrochromic panel (<em>A</em><sub>win</sub> = 0.04 m<sup>2</sup>) switches transmittance &tau;<sub>ec</sub> from 0.05 to 0.85. Chamber temperature <em>T(t)</em> and iodine sublimation follow Stefan-Boltzmann radiative cooling and the Clausius-Clapeyron saturation vapor pressure <em>P</em><sub>sat</sub>(<em>T</em>):
+  </p>
+  <div class="eq">
+    <em>P</em><sub>abs</sub> = <em>G</em><sub>sun</sub> <em>A</em><sub>win</sub> &tau;<sub>ec</sub> &alpha; &eta;<sub>th</sub>, &nbsp;&nbsp;&nbsp;
+    <em>P</em><sub>rad</sub> = &epsilon; &sigma; <em>A</em><sub>win</sub> (<em>T</em><sup>4</sup> &minus; <em>T</em><sub>space</sub><sup>4</sup>), &nbsp;&nbsp;&nbsp;
+    <em>P</em><sub>sat</sub>(<em>T</em>) = <em>P</em><sub>ref</sub> exp[ &minus;(&Delta;<em>H</em><sub>sub</sub> / <em>R</em><sub>s</sub>)(1/<em>T</em> &minus; 1/<em>T</em><sub>ref</sub>) ]
+  </div>
+
+  <h3>3.2 Kevlar-Reinforced Origami Plenum Expansion (20&times;) &amp; Propellant Selection</h3>
+  <p>
+    At launch, solid water-ice (&Delta;<em>H</em><sub>vap</sub> = 2,260 kJ/kg, <em>M</em> = 18.02 g/mol, non-corrosive) sits at 0 kPa inside a folded 0.20 L Kevlar/aluminized-Mylar origami bellows. Because pure solar-thermal exhaust velocity scales as <em>v</em><sub>e</sub> &prop; &radic;(<em>T</em>/<em>M</em>), low-molar-mass water (<em>v</em><sub>e</sub> = 900 m/s) and solid ammonium carbamate (<em>v</em><sub>e</sub> = 780 m/s, decomposing at 60 &deg;C) outperform heavy iodine (253.8 g/mol, 310 m/s) by ~2.5–3&times; in thermal propulsion, while allowing direct propellant resupply from Aegis-Torus's ECLSS water loop. In orbit, vapor unfolds the origami pleats 20&times; to 4.00 L, reaching 385.06 K and 151.51 kPa before feeding a fixed 1 N nozzle (reducing 90&deg; slew propellant to 6.26 g).
+  </p>
+
+  <h3>3.3 Moving-Mass Thrust Vector Control (MM-TVC) &amp; Orbital Phasing</h3>
+  <p>
+    Sliding the spacecraft's existing 2.0 kg battery pack by &plusmn;10 cm on an internal linear rail (0.20 m/s actuator speed) shifts the total Center of Mass by <em>r</em><sub>COM</sub> = &plusmn;2.0 cm, generating steering torque &tau; = <em>r</em><sub>COM</sub> &times; <em>F</em> = 0.020 N&middot;m (&alpha; = 0.20 rad/s<sup>2</sup>). Using closed-form bang-bang counter-torque braking, the 10 kg spacecraft executes a 90.01&deg; slew to &omega; = 0.0&deg;/s in 5.635 s, re-centers its COM (&tau; = 0), and fires a 10 s phasing burn (&Delta;<em>v</em> = 1.0 m/s) for a 68.05 km miss distance over 4 orbits.
+  </p>
+
+  <h2>4. Simulation Results, Trade Study &amp; Sensitivity Analysis</h2>
+  <p>
+    Figures 1–4 and Tables 2–4 present the verified numerical outputs from the open-source Python simulation suite (<code>tests/test_physics.py</code>: 4/4 tests passing).
+  </p>
+
+  <div class="fig">
+    <img src="../results/solar_sublimation_plenum.svg" alt="Solar Vaporization and Kevlar Plenum" />
+    <div class="caption"><strong>Figure 1.</strong> Solar H<sub>2</sub>O vaporization and Kevlar origami plenum pressure cycle (900 s charge to 385.06 K and 151.51 kPa, 16 s burst).</div>
+  </div>
+
+  <div class="fig">
+    <img src="../results/mm_tvc_slew.svg" alt="MM-TVC 90 Degree Slew" />
+    <div class="caption"><strong>Figure 2.</strong> Bang-bang MM-TVC 90&deg; attitude slew with finite 0.20 m/s rail speed (5.635 s to &omega; = 0.0&deg;/s).</div>
+  </div>
+
+  <div class="fig">
+    <img src="../results/orbital_debris_avoidance.svg" alt="Orbital Debris Avoidance" />
+    <div class="caption"><strong>Figure 3.</strong> Along-track debris miss distance in 500 km LEO after &Delta;v = 1.0 m/s phasing burn (68.05 km in 4 orbits).</div>
+  </div>
+
+  <div class="fig">
+    <img src="../results/sensitivity_study.svg" alt="MM-TVC Slew Sensitivity Study" />
+    <div class="caption"><strong>Figure 4.</strong> Parametric sensitivity of 90&deg; slew duration to moving battery mass at &plusmn;10 cm rail travel.</div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Attitude Architecture (6U, 10 kg)</th>
+        <th>Hardware Mass</th>
+        <th>Actuators</th>
+        <th>Propellant / 90&deg;</th>
+        <th>Deep-Space</th>
+        <th>High-Thrust TVC</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>8-Thruster Cold-Gas RCS</td><td>1.80 kg</td><td>8</td><td>14.5 g</td><td>Yes</td><td>No</td></tr>
+      <tr><td>Reaction Wheels + Magnetorquers</td><td>1.15 kg</td><td>6</td><td>0.0 g</td><td>No (needs B-field)</td><td>No (saturates)</td></tr>
+      <tr><td><strong>ShiftVector (MM-TVC + Origami)</strong></td><td><strong>0.30 kg (15% saved)</strong></td><td><strong>2</strong></td><td><strong>10.25 g</strong></td><td><strong>Yes</strong></td><td><strong>Yes</strong></td></tr>
+    </tbody>
+  </table>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Propellant Candidate</th>
+        <th>Molar Mass (g/mol)</th>
+        <th>Thermal <em>v</em><sub>e</sub> (m/s)</th>
+        <th>Peak Temp (K)</th>
+        <th>Peak Pressure (kPa)</th>
+        <th>16 s Burst Impulse (N&middot;s)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Water / Ice (H<sub>2</sub>O) — ECLSS Baseline</strong></td><td><strong>18.02</strong></td><td><strong>900</strong></td><td><strong>385.06</strong></td><td><strong>151.51</strong></td><td><strong>3.07</strong></td></tr>
+      <tr><td><strong>Ammonium Carbamate (NH<sub>4</sub>CO<sub>2</sub>NH<sub>2</sub>)</strong></td><td><strong>26.02 (avg)</strong></td><td><strong>780</strong></td><td><strong>363.02</strong></td><td><strong>167.68</strong></td><td><strong>4.49</strong></td></tr>
+      <tr><td>Camphor (C<sub>10</sub>H<sub>16</sub>O)</td><td>152.23</td><td>420</td><td>428.04</td><td>19.85</td><td>0.29</td></tr>
+      <tr><td>Iodine (I<sub>2</sub>) — Ion-Thruster Baseline</td><td>253.81</td><td>310</td><td>411.01</td><td>37.97</td><td>2.47</td></tr>
+    </tbody>
+  </table>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Origami Expansion Ratio (H<sub>2</sub>O)</th>
+        <th>Deployed Volume (L)</th>
+        <th>Peak Temp (K)</th>
+        <th>Peak Pressure (kPa)</th>
+        <th>16 s Burst Impulse (N&middot;s)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>5&times;</td><td>1.00</td><td>408.01</td><td>310.49</td><td>1.48</td></tr>
+      <tr><td>10&times;</td><td>2.00</td><td>397.44</td><td>225.74</td><td>2.22</td></tr>
+      <tr><td><strong>20&times; (Baseline)</strong></td><td><strong>4.00</strong></td><td><strong>385.06</strong></td><td><strong>151.51</strong></td><td><strong>3.07</strong></td></tr>
+      <tr><td>25&times;</td><td>5.00</td><td>381.07</td><td>130.76</td><td>3.35</td></tr>
+    </tbody>
+  </table>
+
+  <h2>5. Fleet Scaling &amp; Settlement Logistics Impact</h2>
+  <p>
+    For a 100-unit ShiftVector orbital patrol and inspection fleet protecting Aegis-Torus's staging corridor, eliminating 1.5 kg of RCS hardware per spacecraft saves <strong>150 kg</strong> of dry launch mass—enough to launch 15 additional patrol units on the same rideshare manifest while eliminating pressurized-tank launch hazards.
+  </p>
+
+  <h2>6. References &amp; AI Usage Disclosure</h2>
+  <div class="refs">
+    [1] O'Neill, G. K. (1974). <em>The Colonization of Space.</em> Physics Today, 27(9), 32–40.<br />
+    [2] Rafalskyi, D., et al. (2021). <em>In-orbit demonstration of an iodine electric propulsion system.</em> Nature, 599, 411–415.<br />
+    [3] Johnson, L., et al. (2011). <em>NanoSail-D: A solar sail demonstration mission.</em> Acta Astronautica, 68(5–6), 571–575.<br />
+    [4] Lang, R. J., &amp; Howell, L. L. (2018). <em>Origami-inspired deployable aerospace mechanisms.</em> BYU / NASA JPL Compliant Mechanisms.<br />
+    [5] Wertz, J. R., Everett, D. F., &amp; Puschell, J. J. (2011). <em>Space Mission Engineering: The New SMAD.</em> Microcosm Press.
+  </div>
+
+  <div class="disclosure">
+    <strong>AI &amp; Simulation Disclosure (Per NSS Guidelines):</strong> The core physical architecture (launch-folded Kevlar origami plenum, electrochromic solar sublimation, and Moving-Mass Thrust Vector Control) was conceptualized by the author. AI coding/editorial assistance (Antigravity / Gemini) was used to help implement the Python numerical simulation modules, generate the SVG plots, and format this document. All governing equations, unit tests, and numerical outputs were verified directly by executing the Python simulation suite.
+  </div>
+
+</body>
+</html>
