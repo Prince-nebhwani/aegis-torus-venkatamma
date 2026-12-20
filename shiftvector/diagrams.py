@@ -108,3 +108,64 @@ def generate_shiftvector_schematic(out_path: str | Path) -> Path:
 </svg>"""
     path.write_text(svg, encoding="utf-8")
     return path
+
+
+def generate_deck_layout_diagram(out_path: str | Path) -> Path:
+    path = Path(out_path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    svg = """<svg xmlns="http://www.w3.org/2000/svg" width="860" height="400" viewBox="0 0 860 400" style="background:#0b1120;font-family:system-ui,sans-serif;">
+  <text x="430" y="28" fill="#f8fafc" font-size="16" font-weight="700" text-anchor="middle">Aegis-Torus Interior Tube Cross-Section &amp; Multi-Deck Zoning (r = 65 m, 130 m Width)</text>
+
+  <!-- Outer Shield & Hull -->
+  <circle cx="430" cy="215" r="158" fill="none" stroke="#64748b" stroke-width="14"/>
+  <circle cx="430" cy="215" r="144" fill="#0f172a" stroke="#38bdf8" stroke-width="3"/>
+
+  <!-- Deck Floors -->
+  <line x1="296" y1="265" x2="564" y2="265" stroke="#34d399" stroke-width="3"/>
+  <line x1="306" y1="215" x2="554" y2="215" stroke="#38bdf8" stroke-width="2.5"/>
+  <line x1="326" y1="165" x2="534" y2="165" stroke="#facc15" stroke-width="2"/>
+
+  <!-- Labels -->
+  <text x="430" y="138" fill="#facc15" font-size="11.5" font-weight="700" text-anchor="middle">Upper Agro-Tier (0.93 g): Aeroponic Greens &amp; LED Arrays</text>
+  <text x="430" y="192" fill="#38bdf8" font-size="12" font-weight="700" text-anchor="middle">Mid Residential &amp; Civic Deck (0.97 g): Housing, Schools, Medical</text>
+  <text x="430" y="244" fill="#34d399" font-size="12" font-weight="700" text-anchor="middle">Main Habitat Floor (1.00 g): Parks, Main Transit, Hydroponic Staples</text>
+  <text x="430" y="302" fill="#cbd5e1" font-size="11" font-weight="600" text-anchor="middle">Sub-Floor Utility Deck: ECLSS Water Loops, Sabatier, Power Buses</text>
+
+  <!-- Annotations -->
+  <text x="125" y="130" fill="#94a3b8" font-size="10.5" text-anchor="middle">2.0 m Sintered Regolith</text>
+  <text x="125" y="145" fill="#94a3b8" font-size="10" text-anchor="middle">(360 g/cm², Non-Rotating)</text>
+  <line x1="205" y1="138" x2="288" y2="150" stroke="#94a3b8" stroke-width="1.2"/>
+
+  <text x="735" y="130" fill="#38bdf8" font-size="10.5" text-anchor="middle">Al-Li 2195 Pressure Shell</text>
+  <text x="735" y="145" fill="#94a3b8" font-size="10" text-anchor="middle">(t_eff = 5.5 cm, SF = 3.85)</text>
+  <line x1="655" y1="138" x2="572" y2="155" stroke="#38bdf8" stroke-width="1.2"/>
+
+  <text x="430" y="390" fill="#94a3b8" font-size="10" text-anchor="middle">Compartmentalized Pressure Bulkheads every 450 m with Emergency Crew-Return Capsules</text>
+</svg>"""
+    path.write_text(svg, encoding="utf-8")
+    return path
+
+
+def generate_construction_diagram(out_path: str | Path) -> Path:
+    path = Path(out_path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    svg = """<svg xmlns="http://www.w3.org/2000/svg" width="860" height="300" viewBox="0 0 860 300" style="background:#0b1120;font-family:system-ui,sans-serif;">
+  <text x="430" y="28" fill="#f8fafc" font-size="16" font-weight="700" text-anchor="middle">14-Year Phased Assembly &amp; ISRU Deployment Timeline</text>
+
+  <!-- Phase Bars -->
+  <rect x="40" y="68" width="180" height="38" rx="6" fill="#1e3a8a" stroke="#38bdf8" stroke-width="2"/>
+  <text x="130" y="91" fill="#f8fafc" font-size="11" font-weight="700" text-anchor="middle">Phase 1 (Yr 1-3): Hub &amp; Fleet</text>
+
+  <rect x="235" y="118" width="200" height="38" rx="6" fill="#3f3f46" stroke="#facc15" stroke-width="2"/>
+  <text x="335" y="141" fill="#fef08a" font-size="11" font-weight="700" text-anchor="middle">Phase 2 (Yr 4-7): ISRU Shield</text>
+
+  <rect x="450" y="168" width="200" height="38" rx="6" fill="#064e3b" stroke="#34d399" stroke-width="2"/>
+  <text x="550" y="191" fill="#d1fae5" font-size="11" font-weight="700" text-anchor="middle">Phase 3 (Yr 8-11): Hull &amp; Spin</text>
+
+  <rect x="665" y="218" width="160" height="38" rx="6" fill="#581c87" stroke="#c084fc" stroke-width="2"/>
+  <text x="745" y="241" fill="#f3e8ff" font-size="11" font-weight="700" text-anchor="middle">Phase 4 (Yr 12-14): 10k Pop</text>
+
+  <text x="430" y="282" fill="#94a3b8" font-size="10" text-anchor="middle">ShiftVector 6U Patrol Fleet active from Year 1 to protect construction corridor from orbital debris</text>
+</svg>"""
+    path.write_text(svg, encoding="utf-8")
+    return path

@@ -10,7 +10,12 @@ from shiftvector import (
     OrbitalAvoidanceSimulator,
     SolarSublimationSimulator,
 )
-from shiftvector.diagrams import generate_aegis_torus_diagram, generate_shiftvector_schematic
+from shiftvector.diagrams import (
+    generate_aegis_torus_diagram,
+    generate_construction_diagram,
+    generate_deck_layout_diagram,
+    generate_shiftvector_schematic,
+)
 from shiftvector.habitat import compute_habitat_engineering
 from shiftvector.plotting import save_line_plot_svg
 from shiftvector.sensitivity import (
@@ -87,6 +92,8 @@ def main() -> None:
 
     generate_aegis_torus_diagram(out_dir / "aegis_torus_cross_section.svg")
     generate_shiftvector_schematic(out_dir / "shiftvector_schematic.svg")
+    generate_deck_layout_diagram(out_dir / "torus_deck_layout.svg")
+    generate_construction_diagram(out_dir / "construction_timeline.svg")
 
     summary = {
         "spacecraft": {
