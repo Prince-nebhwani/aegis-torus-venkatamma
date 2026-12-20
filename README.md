@@ -2,7 +2,7 @@
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24969401-blue)](https://doi.org/10.5281/zenodo.24969401)
 [![Live Simulator](https://img.shields.io/badge/Live%20Simulator-GitHub%20Pages-brightgreen)](https://prince-nebhwani.github.io/aegis-torus-venkatamma/)
-[![Proposal PDF](https://img.shields.io/badge/NSS%20Proposal-PDF-orange)](docs/ShiftVector_NSS_Space_Settlement_Proposal.pdf)
+[![Proposal PDF](https://img.shields.io/badge/NSS%20Proposal-PDF-orange)](docs/Aegis_Torus_Venkatamma_NSS_Proposal.pdf)
 
 **Aegis-Torus Venkatamma & ShiftVector** is a first-principles Python simulation suite, **dual-canvas interactive browser simulator** (live rotating Aegis-Torus habitat with 6 maglev spokes, regolith shield cutaway, L5/LEO eclipse toggle, and orbiting patrol craft + 4-stage ShiftVector H₂O/ammonium carbamate propulsion loop), and 47-page engineering monograph for a **10,000-resident rotating toroidal free-space settlement at Earth–Moon L5** coupled with a **100-unit fleet of 10 kg (6U) ShiftVector patrol spacecraft** operating in **500 km LEO** and L5 orbital corridors.
 
@@ -57,7 +57,7 @@ aegis-torus-venkatamma/
 ├── docs/
 │   ├── build_proposal.py     # Automated single-source HTML & PDF compiler (44–48 pp, <= 24 MB)
 │   ├── NSS_Settlement_Proposal.html
-│   └── ShiftVector_NSS_Space_Settlement_Proposal.pdf
+│   └── Aegis_Torus_Venkatamma_NSS_Proposal.pdf
 ├── tests/
 │   ├── test_physics.py       # ShiftVector & baseline habitat conservation/control unit tests
 │   └── test_settlement_and_assets.py

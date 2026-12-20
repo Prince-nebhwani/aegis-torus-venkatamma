@@ -16,8 +16,8 @@ DOCS_DIR = ROOT / "docs"
 RESULTS_DIR = ROOT / "results"
 SUMMARY_PATH = RESULTS_DIR / "summary.json"
 HTML_PATH = DOCS_DIR / "NSS_Settlement_Proposal.html"
-PDF_PATH = DOCS_DIR / "ShiftVector_NSS_Space_Settlement_Proposal.pdf"
-DESKTOP_PDF_PATH = Path("/home/prnce/Desktop/NSS_Submission/ShiftVector_NSS_Space_Settlement_Proposal.pdf")
+PDF_PATH = DOCS_DIR / "Aegis_Torus_Venkatamma_NSS_Proposal.pdf"
+DESKTOP_PDF_PATH = Path("/home/prnce/Desktop/NSS_Submission/Aegis_Torus_Venkatamma_NSS_Proposal.pdf")
 CHROME_BIN = Path("/usr/bin/google-chrome")
 
 FORBIDDEN_STRINGS = [
