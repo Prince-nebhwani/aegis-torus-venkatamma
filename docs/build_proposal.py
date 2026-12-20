@@ -1,4 +1,4 @@
-"""Automated single-source builder for the Aegis-Torus & ShiftVector NSS Proposal PDF."""
+"""Automated single-source builder for the Aegis-Torus Venkatamma & ShiftVector NSS Proposal PDF."""
 
 from __future__ import annotations
 
@@ -212,13 +212,13 @@ def build_html(summary: dict, svgs: list[str]) -> str:
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Aegis-Torus &amp; ShiftVector — NSS Space Settlement Contest Proposal</title>
+  <title>Aegis-Torus Venkatamma &amp; ShiftVector — NSS Space Settlement Contest Proposal</title>
   <style>
     @page {{
       size: letter;
       margin: 0.64in 0.70in 0.66in 0.70in;
       @bottom-left {{
-        content: "Aegis-Torus & ShiftVector | NSS Space Settlement Contest (Grade 11 Individual)";
+        content: "Aegis-Torus Venkatamma & ShiftVector | NSS Space Settlement Contest (Grade 11 Individual)";
         font-family: system-ui, -apple-system, sans-serif;
         font-size: 7.4pt;
         color: #64748b;
@@ -461,7 +461,7 @@ def build_html(summary: dict, svgs: list[str]) -> str:
   <div class="cover">
     <div>
       <div class="tag">National Space Society &bull; Gerard K. O'Neill Space Settlement Contest</div>
-      <h1>Aegis-Torus &amp; ShiftVector: A 10,000-Resident Free-Space L5 Settlement Protected by Launch-Folded Kevlar Origami &amp; Moving-Mass TVC Patrol Craft</h1>
+      <h1>Aegis-Torus Venkatamma &amp; ShiftVector: A 10,000-Resident Free-Space L5 Settlement Protected by Launch-Folded Kevlar Origami &amp; Moving-Mass TVC Patrol Craft</h1>
       <div class="subtitle">
         Integrated First-Principles Monograph on Rotating Toroidal Structural Mechanics, Rotational Spin Stability, Deep-Space Thermal Control, Closed-Loop ECLSS &amp; Solid-Waste Recovery, Lunar Mass-Driver ISRU, and Autonomous Orbital Debris Defense
       </div>
@@ -474,8 +474,8 @@ def build_html(summary: dict, svgs: list[str]) -> str:
         <div><strong>Participant:</strong> Prince Nebhwani (Individual Entry)</div>
         <div><strong>Division &amp; Submission Window:</strong> Grade 11 (High School) &bull; Submitted Prior to February 15, 2027</div>
         <div><strong>Settlement Focus:</strong> Free-Space Non-Planetary / Non-Lunar Orbital Habitat at Earth&ndash;Moon L5</div>
-        <div><strong>GitHub Repository:</strong> https://github.com/Prince-nebhwani/aegis-torus-nss</div>
-        <div><strong>Live Interactive Simulation:</strong> https://prince-nebhwani.github.io/aegis-torus-nss/</div>
+        <div><strong>GitHub Repository:</strong> https://github.com/Prince-nebhwani/aegis-torus-venkatamma</div>
+        <div><strong>Live Interactive Simulation:</strong> https://prince-nebhwani.github.io/aegis-torus-venkatamma/</div>
         <div><strong>Archived Software DOI:</strong> https://doi.org/10.5281/zenodo.24969401</div>
       </div>
       <p style="text-align:center; font-size:8.5pt; color:#475569; margin:0;">
@@ -511,7 +511,7 @@ def build_html(summary: dict, svgs: list[str]) -> str:
       <div>
         <h3 style="margin-top:6px;">List of Master Engineering Tables</h3>
         <ol class="toc-list">
-          <li><strong>Table 1:</strong> Master System KPI Baseline (Aegis-Torus &amp; ShiftVector)</li>
+          <li><strong>Table 1:</strong> Master System KPI Baseline (Aegis-Torus Venkatamma &amp; ShiftVector)</li>
           <li><strong>Table 2:</strong> Orbital Location Trade (LEO vs. GEO vs. L5)</li>
           <li><strong>Table 3:</strong> Multi-Settlement L5 Cluster Scaling (1&ndash;4 Habitats)</li>
           <li><strong>Table 4:</strong> Artificial Gravity Gradient Across Habitat Decks</li>
@@ -557,7 +557,7 @@ def build_html(summary: dict, svgs: list[str]) -> str:
   <div class="page-break">
     <h2>Executive Summary &amp; Architectural Thesis</h2>
     <p style="font-size:9.4pt; line-height:1.38;">
-      Humanity's transition to permanent free-space civilization demands a coupled solution: (1) a self-sustaining, rotationally stable orbital habitat delivering Earth-normal 1.0&nbsp;<em>g</em> gravity, deep-space Galactic Cosmic Ray (GCR) shielding, and near-total material closure for 10,000 residents; and (2) a low-mass, non-toxic orbital inspection and debris-deflection spacecraft architecture that operates without heavy pressurized tanks or multi-nozzle Reaction Control Systems (RCS). <strong>Aegis-Torus &amp; ShiftVector</strong> integrates both systems in a single quantitative framework verified by reproducible Python physics models.
+      Humanity's transition to permanent free-space civilization demands a coupled solution: (1) a self-sustaining, rotationally stable orbital habitat delivering Earth-normal 1.0&nbsp;<em>g</em> gravity, deep-space Galactic Cosmic Ray (GCR) shielding, and near-total material closure for 10,000 residents; and (2) a low-mass, non-toxic orbital inspection and debris-deflection spacecraft architecture that operates without heavy pressurized tanks or multi-nozzle Reaction Control Systems (RCS). <strong>Aegis-Torus Venkatamma &amp; ShiftVector</strong> integrates both systems in a single quantitative framework verified by reproducible Python physics models.
     </p>
     <div class="kpi-cards">
       <div class="kpi-card">
@@ -1278,7 +1278,7 @@ def build_html(summary: dict, svgs: list[str]) -> str:
       <p>[10] Lang, R. J., &amp; Howell, L. L. (2018). &ldquo;Origami-Inspired Deployable Aerospace Mechanisms.&rdquo; <em>ASME Journal of Mechanical Design</em> / BYU &amp; NASA JPL.</p>
       <p>[11] Chilton, F., Hibbs, B., Kolm, H., O'Neill, G. K., &amp; Phillips, J. (1977). &ldquo;Electromagnetic Mass Drivers.&rdquo; <em>Progress in Astronautics and Aeronautics</em>, Vol. 57, AIAA.</p>
       <p>[12] Szebehely, V. (1967). <em>Theory of Orbits: The Restricted Problem of Three Bodies</em>. Academic Press (Routh L4/L5 stability criterion).</p>
-      <p>[13] Nebhwani, P. (2026). <em>Aegis-Torus &amp; ShiftVector Physics Simulation Suite and Interactive Web Model</em>. https://doi.org/10.5281/zenodo.24969401</p>
+      <p>[13] Nebhwani, P. (2026). <em>Aegis-Torus Venkatamma &amp; ShiftVector Physics Simulation Suite and Interactive Web Model</em>. https://doi.org/10.5281/zenodo.24969401</p>
     </div>
 
     <h3>10.2 Figure &amp; Image Attribution Credits</h3>
@@ -1412,7 +1412,7 @@ def build_html(summary: dict, svgs: list[str]) -> str:
   <div class="page-break">
     <h2>Appendix D: Repository Architecture &amp; Reproducibility Guide</h2>
     <p>
-      All code, unit tests, SVG assets, interactive web UI, and PDF compilation scripts are version-controlled openly at <code>https://github.com/Prince-nebhwani/aegis-torus-nss</code> with the live simulator hosted at <code>https://prince-nebhwani.github.io/aegis-torus-nss/</code>.
+      All code, unit tests, SVG assets, interactive web UI, and PDF compilation scripts are version-controlled openly at <code>https://github.com/Prince-nebhwani/aegis-torus-venkatamma</code> with the live simulator hosted at <code>https://prince-nebhwani.github.io/aegis-torus-venkatamma/</code>.
     </p>
     <table>
       <thead>
@@ -1433,11 +1433,11 @@ def build_html(summary: dict, svgs: list[str]) -> str:
       </tbody>
     </table>
     <p>
-      An interactive dual-canvas browser simulator hosting both the <strong>live rotating Aegis-Torus habitat</strong> (with 6 radial maglev spokes, regolith shield cutaway, L5/LEO eclipse mode, and orbiting patrol craft) and the <strong>4-stage ShiftVector H<sub>2</sub>O/ammonium carbamate propulsion loop</strong> is deployed publicly at <code>https://prince-nebhwani.github.io/aegis-torus-nss/</code>.
+      An interactive dual-canvas browser simulator hosting both the <strong>live rotating Aegis-Torus habitat</strong> (with 6 radial maglev spokes, regolith shield cutaway, L5/LEO eclipse mode, and orbiting patrol craft) and the <strong>4-stage ShiftVector H<sub>2</sub>O/ammonium carbamate propulsion loop</strong> is deployed publicly at <code>https://prince-nebhwani.github.io/aegis-torus-venkatamma/</code>.
     </p>
     <h3>D.1 Exact Reproduction Commands</h3>
-    <pre>git clone https://github.com/Prince-nebhwani/aegis-torus-nss.git
-cd aegis-torus-nss
+    <pre>git clone https://github.com/Prince-nebhwani/aegis-torus-venkatamma.git
+cd aegis-torus-venkatamma
 pip install -r requirements.txt
 python3 run_simulation.py              # Recomputes results/summary.json &amp; all 17 SVGs
 python3 -m unittest discover -s tests -v  # Verifies 17/17 physics &amp; asset unit tests
@@ -1500,8 +1500,8 @@ def main() -> None:
     if re.search(r"original", cover_block, re.IGNORECASE):
         raise AssertionError("Cover page must NOT contain the word 'original'")
     for required_link in (
-        "https://github.com/Prince-nebhwani/aegis-torus-nss",
-        "https://prince-nebhwani.github.io/aegis-torus-nss/",
+        "https://github.com/Prince-nebhwani/aegis-torus-venkatamma",
+        "https://prince-nebhwani.github.io/aegis-torus-venkatamma/",
         "https://doi.org/10.5281/zenodo.24969401",
     ):
         if required_link not in cover_block:

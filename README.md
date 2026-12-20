@@ -1,10 +1,10 @@
-# Aegis-Torus & ShiftVector — Free-Space Orbital Settlement & Solar-Vaporization Patrol Simulation
+# Aegis-Torus Venkatamma & ShiftVector — Free-Space Orbital Settlement & Solar-Vaporization Patrol Simulation
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24969401-blue)](https://doi.org/10.5281/zenodo.24969401)
-[![Live Simulator](https://img.shields.io/badge/Live%20Simulator-GitHub%20Pages-brightgreen)](https://prince-nebhwani.github.io/aegis-torus-nss/)
+[![Live Simulator](https://img.shields.io/badge/Live%20Simulator-GitHub%20Pages-brightgreen)](https://prince-nebhwani.github.io/aegis-torus-venkatamma/)
 [![Proposal PDF](https://img.shields.io/badge/NSS%20Proposal-PDF-orange)](docs/ShiftVector_NSS_Space_Settlement_Proposal.pdf)
 
-**Aegis-Torus & ShiftVector** is a first-principles Python simulation suite, **dual-canvas interactive browser simulator** (live rotating Aegis-Torus habitat with 6 maglev spokes, regolith shield cutaway, L5/LEO eclipse toggle, and orbiting patrol craft + 4-stage ShiftVector H₂O/ammonium carbamate propulsion loop), and 47-page engineering monograph for a **10,000-resident rotating toroidal free-space settlement at Earth–Moon L5** coupled with a **100-unit fleet of 10 kg (6U) ShiftVector patrol spacecraft** operating in **500 km LEO** and L5 orbital corridors.
+**Aegis-Torus Venkatamma & ShiftVector** is a first-principles Python simulation suite, **dual-canvas interactive browser simulator** (live rotating Aegis-Torus habitat with 6 maglev spokes, regolith shield cutaway, L5/LEO eclipse toggle, and orbiting patrol craft + 4-stage ShiftVector H₂O/ammonium carbamate propulsion loop), and 47-page engineering monograph for a **10,000-resident rotating toroidal free-space settlement at Earth–Moon L5** coupled with a **100-unit fleet of 10 kg (6U) ShiftVector patrol spacecraft** operating in **500 km LEO** and L5 orbital corridors.
 
 > *Baseline Propellant Note:* The standalone `shiftvector-cubesat-sim` repository models solid iodine ($\text{I}_2$) as its baseline propellant, whereas this *Aegis-Torus* settlement architecture swaps to ECLSS-harvested water ($\text{H}_2\text{O}$) and solid ammonium carbamate ($\text{NH}_4\text{CO}_2\text{NH}_2$) for higher thermal exhaust velocity ($900\text{ m/s}$ and $780\text{ m/s}$), non-corrosive valve operation, and closed-loop habitat water resupply.
 
@@ -41,7 +41,7 @@
 ## Project Structure
 
 ```text
-aegis-torus-nss/
+aegis-torus-venkatamma/
 ├── shiftvector/
 │   ├── __init__.py           # Public simulator exports
 │   ├── config.py             # 6U ShiftVector, H2O/NH4CO2NH2 thermal, origami, and LEO parameters
