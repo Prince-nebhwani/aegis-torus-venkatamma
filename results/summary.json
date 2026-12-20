@@ -177,6 +177,29 @@
       }
     ]
   },
+  "aegis_torus_habitat": {
+    "major_radius_m": 900.0,
+    "minor_radius_m": 65.0,
+    "rpm": 1.0,
+    "artificial_gravity_g": 1.006,
+    "atm_hoop_tension_mn_m": 6.586,
+    "hull_thickness_m": 0.055,
+    "combined_hoop_stress_mpa": 130.0,
+    "safety_factor": 3.85,
+    "hull_mass_tons": 342959.0,
+    "bearing_seal_power_mw": 1.8,
+    "shield_thickness_m": 2.0,
+    "shield_areal_density_g_cm2": 360.0,
+    "shield_mass_tons": 8825795.0,
+    "annual_dose_msv": 22.0,
+    "total_power_mw": 120.0,
+    "solar_array_area_m2": 293902.0,
+    "radiator_area_m2": 155242.0,
+    "daily_o2_kg": 8400.0,
+    "daily_h2o_circulation_kg": 300000.0,
+    "crop_area_m2": 250000.0,
+    "shiftvector_daily_h2o_kg": 1.5
+  },
   "orbital_avoidance_500km": {
     "delta_v_m_s": 1.0,
     "delta_a_km": 1.805,

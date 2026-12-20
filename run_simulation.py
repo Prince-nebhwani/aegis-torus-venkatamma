@@ -1,5 +1,6 @@
 """Run the full ShiftVector CubeSat physics simulation and export results/plots."""
 
+from dataclasses import asdict
 import json
 from pathlib import Path
 
@@ -9,6 +10,8 @@ from shiftvector import (
     OrbitalAvoidanceSimulator,
     SolarSublimationSimulator,
 )
+from shiftvector.diagrams import generate_aegis_torus_diagram, generate_shiftvector_schematic
+from shiftvector.habitat import compute_habitat_engineering
 from shiftvector.plotting import save_line_plot_svg
 from shiftvector.sensitivity import (
     get_slew_curve,
@@ -80,6 +83,10 @@ def main() -> None:
     mm_sweep = run_mm_tvc_sweep(cfg)
     plenum_sweep = run_plenum_sweep(cfg)
     prop_cmp = run_propellant_comparison(cfg)
+    hab_summary = compute_habitat_engineering()
+
+    generate_aegis_torus_diagram(out_dir / "aegis_torus_cross_section.svg")
+    generate_shiftvector_schematic(out_dir / "shiftvector_schematic.svg")
 
     summary = {
         "spacecraft": {
@@ -119,6 +126,7 @@ def main() -> None:
             "plenum_sweep": plenum_sweep,
             "propellant_comparison": prop_cmp,
         },
+        "aegis_torus_habitat": asdict(hab_summary),
         "orbital_avoidance_500km": {
             "delta_v_m_s": round(orb_res.delta_v_m_s, 3),
             "delta_a_km": round(orb_res.delta_a_km, 3),

@@ -161,41 +161,48 @@
   </p>
 
   <h2>2. Free-Space Settlement Design: Aegis-Torus</h2>
-  <h3>2.1 Orbital Location &amp; Structural Geometry</h3>
+  <h3>2.1 Structural &amp; Rotating-Habitat Engineering (R = 900 m, 1.0 rpm)</h3>
   <p>
-    Aegis-Torus is positioned as a permanent free-space settlement (non-planetary, non-lunar) in a high-inclination circular orbital staging/logistics corridor at 500–800 km altitude (with modular scalability to Earth-Moon L5). The primary habitat is a continuous toroidal pressure vessel:
+    Aegis-Torus is a permanent free-space toroidal habitat (major radius <em>R</em> = 900 m, minor tube radius <em>r</em> = 65 m) rotating at &omega; = 0.1047 rad/s (1.0 rpm) to generate <em>a</em><sub>c</sub> = &omega;<sup>2</sup><em>R</em> = 1.006 <em>g</em> while staying within the &le; 2 rpm human vestibular comfort threshold. The pressurized hull is constructed from <strong>Al-Li 2195</strong> (&rho; = 2,700 kg/m<sup>3</sup>, &sigma;<sub>y</sub> = 500 MPa) with an equivalent shell-and-rib thickness of <em>t</em><sub>eff</sub> = 0.055 m:
   </p>
+  <div class="eq">
+    <em>N</em><sub>&theta;,atm</sub> = <em>P</em><sub>atm</sub> <em>r</em> = 101.3 kPa &times; 65 m = 6.586 MN/m, &nbsp;&nbsp;&nbsp;
+    &sigma;<sub>combined</sub> = (<em>P</em><sub>atm</sub> + <em>P</em><sub>cent,eq</sub>) <em>r</em> / <em>t</em><sub>eff</sub> = 130.0 MPa &nbsp;(SF = 3.85)
+  </div>
+  <p>
+    Total Al-Li 2195 hull structural mass is <strong>342,959 metric tons</strong>. To decouple the 1.0 rpm rotating habitat from the non-rotating 2.0 m regolith radiation sleeve, the interface is placed at the <strong>central zero-<em>g</em> hub</strong> (<em>R</em><sub>hub</sub> = 25 m, rim speed 2.62 m/s vs. 94.2 m/s at the outer torus) using active electromagnetic <strong>magnetic bearings</strong> and non-contact <strong>ferrofluid/labyrinth vacuum seals</strong> drawing <strong>1.8 MW</strong>.
+  </p>
+
+  <div class="fig">
+    <img src="../results/aegis_torus_cross_section.svg" alt="Aegis-Torus Cross-Section" />
+    <div class="caption"><strong>Figure 1.</strong> Labeled engineering cross-section of Aegis-Torus showing rotating 1.00 g decks, 2.0 m non-rotating regolith shield, magnetic bearings, zero-g hub, and ShiftVector patrol bays.</div>
+  </div>
+
+  <h3>2.2 Radiation Shielding, Power &amp; Thermal Budgets</h3>
   <ul>
-    <li><strong>Major Radius (<em>R</em>):</strong> 900 m from the central non-rotating docking hub to the habitat floor.</li>
-    <li><strong>Minor Tube Radius (<em>r</em>):</strong> 65 m, providing ~130 m of interior width across terraced residential, agricultural, and industrial decks.</li>
-    <li><strong>Artificial Gravity:</strong> Rotating at &omega; = 0.1047 rad/s (1.0 rpm) generates <em>a</em><sub>c</sub> = &omega;<sup>2</sup><em>R</em> = 9.87 m/s<sup>2</sup> (~1.00 <em>g</em>) at the outer rim, avoiding Coriolis motion sickness (&le; 1–2 rpm human comfort threshold).</li>
-    <li><strong>Population &amp; Volume:</strong> 10,000 permanent residents with ~360 m<sup>2</sup> of multi-level structural area and ~7,000 m<sup>3</sup> of pressurized volume per person.</li>
+    <li><strong>Radiation Shielding:</strong> A 2.0 m non-rotating sintered lunar-regolith sleeve (&rho; = 1,800 kg/m<sup>3</sup>) provides an areal density of <strong>360 g/cm<sup>2</sup></strong>, attenuating deep-space GCR and solar particle events from 500–1,000 mSv/yr down to <strong>~22 mSv/yr</strong> at Earth-Moon L5 (and even lower in 500 km LEO via geomagnetic cutoff), well below NASA's 50 mSv/yr occupational limit.</li>
+    <li><strong>Power Sizing (120.0 MW Total):</strong> 30.0 MW residential/industrial (3 kW/person) + 62.5 MW agricultural LED lighting + 25.7 MW ECLSS + 1.8 MW magnetic bearings/seals. Using 30%-efficient triple-junction GaAs arrays at 1,361 W/m<sup>2</sup> requires <strong>293,902 m<sup>2</sup></strong> (~0.294 km<sup>2</sup>).</li>
+    <li><strong>Thermal Rejection (Stefan-Boltzmann):</strong> Rejecting <em>Q</em> = 120.0 MW at <em>T</em><sub>rad</sub> = 295 K (&epsilon; = 0.90, two-sided) via <em>Q</em> = 2&epsilon;&sigma;<em>A</em>(<em>T</em><sub>rad</sub><sup>4</sup> &minus; <em>T</em><sub>space</sub><sup>4</sup>) requires <strong>155,242 m<sup>2</sup></strong> (~0.155 km<sup>2</sup>) of radiator panels.</li>
   </ul>
 
-  <h3>2.2 Radiation Shielding, ECLSS &amp; Power</h3>
+  <h3>2.3 Closed-Loop ECLSS &amp; Agriculture (10,000 Residents)</h3>
   <p>
-    A non-rotating outer hull sleeve of sintered lunar/asteroid regolith (2.0 m thickness, ~4.5 metric tons/m<sup>2</sup>) shields residents from cosmic rays and solar particle events, while a central 0-<em>g</em> docking hub enables low-stress cargo transfer. Closed-loop Environmental Control and Life Support Systems (ECLSS) pair hydroponic/aeroponic crop bays (0.25 km<sup>2</sup> illuminated agricultural ring) with Sabatier CO<sub>2</sub> reduction and 98% water-vapor recovery. Primary electrical power (120 MW) is supplied by modular thin-film photovoltaic arrays mounted on the non-rotating hub.
-  </p>
-
-  <h3>2.3 Human Factors, Governance &amp; Economics</h3>
-  <p>
-    Residents live in modular neighborhoods with natural-spectrum LED day/night cycles, Earth-equivalent 101.3 kPa (21% O<sub>2</sub> / 79% N<sub>2</sub>) atmosphere, and 0-<em>g</em> recreation spokes. An elected Habitat Council oversees life-support safety margins, orbital traffic control, and external logistics—funded by orbital manufacturing, solar-power beaming R&amp;D, and spacecraft servicing.
+    At 10,000 residents, daily metabolic oxygen demand is <strong>8,400 kg/day</strong> (0.84 kg/person/day), balanced by <strong>250,000 m<sup>2</sup></strong> (25 m<sup>2</sup>/person) of intensive hydroponic/aeroponic crops (~2,800 kcal/person/day). Total habitat water circulation is <strong>300,000 kg/day</strong> (30 kg/person/day) with 98.5% closed-loop vapor/greywater recovery and 1.5% ISRU ice makeup. A 0.5% surplus margin (1,500 kg/day) effortlessly supplies the 100-unit <strong>ShiftVector</strong> patrol fleet, which consumes only <strong>1.5 kg/day</strong> across 100 orbital maneuvers.
   </p>
 
   <table>
     <thead>
       <tr>
-        <th>Aegis-Torus Subsystem</th>
-        <th>Design Specification</th>
-        <th>Engineering Basis</th>
+        <th>Master Mass &amp; ISRU Budget</th>
+        <th>Mass (Metric Tons)</th>
+        <th>Source &amp; Cost Rationale</th>
       </tr>
     </thead>
     <tbody>
-      <tr><td>Habitat Geometry</td><td>Toroidal ring, <em>R</em> = 900 m, <em>r</em> = 65 m</td><td>1.0 rpm &rarr; 1.00 <em>g</em> (within &le; 2 rpm comfort limit)</td></tr>
-      <tr><td>Population Capacity</td><td>10,000 permanent residents</td><td>Generational free-space community</td></tr>
-      <tr><td>Radiation Shielding</td><td>2.0 m non-rotating regolith sleeve</td><td>Attenuates GCR and solar flares</td></tr>
-      <tr><td>Life Support (ECLSS)</td><td>Closed-loop hydroponics + 98% H<sub>2</sub>O loop</td><td>101.3 kPa N<sub>2</sub>/O<sub>2</sub> atmosphere</td></tr>
-      <tr><td>Orbital Defense Fleet</td><td>ShiftVector 6U MM-TVC Patrol Tugs</td><td>Debris phasing &amp; hull inspection</td></tr>
+      <tr><td>2.0 m Regolith Radiation Shield (360 g/cm<sup>2</sup>)</td><td>8,825,795 t</td><td><strong>Lunar / Asteroid ISRU</strong> (Earth launch at $1,500/kg = $13.2T — prohibitive)</td></tr>
+      <tr><td>Al-Li 2195 Pressurized Torus Hull (SF = 3.85)</td><td>342,959 t</td><td>Lunar/orbital smelting + Earth precision alloys</td></tr>
+      <tr><td>Interior Decks, ECLSS, Solar &amp; Radiators</td><td>95,000 t</td><td>Hybrid Earth/ISRU assembly</td></tr>
+      <tr><td>100-Unit ShiftVector Patrol Fleet (6U)</td><td>1.0 t (150 kg saved)</td><td>Earth rideshare + ECLSS H<sub>2</sub>O resupply</td></tr>
     </tbody>
   </table>
 
@@ -224,29 +231,34 @@
     Sliding the spacecraft's existing 2.0 kg battery pack by &plusmn;10 cm on an internal linear rail (0.20 m/s actuator speed) shifts the total Center of Mass by <em>r</em><sub>COM</sub> = &plusmn;2.0 cm, generating steering torque &tau; = <em>r</em><sub>COM</sub> &times; <em>F</em> = 0.020 N&middot;m (&alpha; = 0.20 rad/s<sup>2</sup>). Using closed-form bang-bang counter-torque braking, the 10 kg spacecraft executes a 90.01&deg; slew to &omega; = 0.0&deg;/s in 5.635 s, re-centers its COM (&tau; = 0), and fires a 10 s phasing burn (&Delta;<em>v</em> = 1.0 m/s) for a 68.05 km miss distance over 4 orbits.
   </p>
 
+  <div class="fig">
+    <img src="../results/shiftvector_schematic.svg" alt="ShiftVector System Schematic" />
+    <div class="caption"><strong>Figure 2.</strong> ShiftVector 6U schematic: 20&times; Kevlar origami plenum, MM-TVC sliding battery rail, and 68.05 km orbital debris phasing.</div>
+  </div>
+
   <h2>4. Simulation Results, Trade Study &amp; Sensitivity Analysis</h2>
   <p>
-    Figures 1–4 and Tables 2–4 present the verified numerical outputs from the open-source Python simulation suite (<code>tests/test_physics.py</code>: 4/4 tests passing).
+    Figures 3–6 and Tables 2–4 present the verified numerical outputs from the open-source Python simulation suite (<code>tests/test_physics.py</code>: 5/5 tests passing).
   </p>
 
   <div class="fig">
     <img src="../results/solar_sublimation_plenum.svg" alt="Solar Vaporization and Kevlar Plenum" />
-    <div class="caption"><strong>Figure 1.</strong> Solar H<sub>2</sub>O vaporization and Kevlar origami plenum pressure cycle (900 s charge to 385.06 K and 151.51 kPa, 16 s burst).</div>
+    <div class="caption"><strong>Figure 3.</strong> Solar H<sub>2</sub>O vaporization and Kevlar origami plenum pressure cycle (900 s charge to 385.06 K and 151.51 kPa, 16 s burst).</div>
   </div>
 
   <div class="fig">
     <img src="../results/mm_tvc_slew.svg" alt="MM-TVC 90 Degree Slew" />
-    <div class="caption"><strong>Figure 2.</strong> Bang-bang MM-TVC 90&deg; attitude slew with finite 0.20 m/s rail speed (5.635 s to &omega; = 0.0&deg;/s).</div>
+    <div class="caption"><strong>Figure 4.</strong> Bang-bang MM-TVC 90&deg; attitude slew with finite 0.20 m/s rail speed (5.635 s to &omega; = 0.0&deg;/s).</div>
   </div>
 
   <div class="fig">
     <img src="../results/orbital_debris_avoidance.svg" alt="Orbital Debris Avoidance" />
-    <div class="caption"><strong>Figure 3.</strong> Along-track debris miss distance in 500 km LEO after &Delta;v = 1.0 m/s phasing burn (68.05 km in 4 orbits).</div>
+    <div class="caption"><strong>Figure 5.</strong> Along-track debris miss distance in 500 km LEO after &Delta;v = 1.0 m/s phasing burn (68.05 km in 4 orbits).</div>
   </div>
 
   <div class="fig">
     <img src="../results/sensitivity_study.svg" alt="MM-TVC Slew Sensitivity Study" />
-    <div class="caption"><strong>Figure 4.</strong> Parametric sensitivity of 90&deg; slew duration to moving battery mass at &plusmn;10 cm rail travel.</div>
+    <div class="caption"><strong>Figure 6.</strong> Parametric sensitivity of 90&deg; slew duration to moving battery mass at &plusmn;10 cm rail travel.</div>
   </div>
 
   <table>
@@ -304,10 +316,12 @@
     </tbody>
   </table>
 
-  <h2>5. Fleet Scaling &amp; Settlement Logistics Impact</h2>
-  <p>
-    For a 100-unit ShiftVector orbital patrol and inspection fleet protecting Aegis-Torus's staging corridor, eliminating 1.5 kg of RCS hardware per spacecraft saves <strong>150 kg</strong> of dry launch mass—enough to launch 15 additional patrol units on the same rideshare manifest while eliminating pressurized-tank launch hazards.
-  </p>
+  <h2>5. Construction Sequence, Economics &amp; Daily Life</h2>
+  <ul>
+    <li><strong>Step-by-Step Assembly Timeline:</strong> (1) <em>Years 1–3:</em> Deploy central 0-<em>g</em> hub, 120 MW solar/radiator wings, and ShiftVector patrol fleet; (2) <em>Years 4–7:</em> Lunar/asteroid mass-driver delivery and sintering of the 2.0 m non-rotating regolith shield; (3) <em>Years 8–11:</em> Robotic welding of the Al-Li 2195 torus shell inside the shield, magnetic bearing integration, and spin-up to 1.0 rpm; (4) <em>Years 12–14:</em> ECLSS crop seeding and phased arrival of 10,000 residents.</li>
+    <li><strong>Revenue &amp; Economics:</strong> Financed via orbital satellite servicing, microgravity pharmaceutical/fiber-optic manufacturing in the 0-<em>g</em> hub, and solar-power beaming R&amp;D, while ISRU regolith and ECLSS water resupply eliminate recurring Earth-launch mass penalties.</li>
+    <li><strong>Daily Life, Safety &amp; Governance:</strong> Residents enjoy 1.0 <em>g</em> neighborhoods alongside 0-<em>g</em> sports/recreation in the central hub, a 200-bed centrifuge-isolated medical center, compartmentalized bulkhead airlocks with docked crew-return capsules for emergency evacuation, and an elected Habitat Council enforcing ECLSS and orbital-traffic safety margins.</li>
+  </ul>
 
   <h2>6. References &amp; AI Usage Disclosure</h2>
   <div class="refs">

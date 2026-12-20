@@ -9,6 +9,7 @@ from shiftvector import (
     OrbitalAvoidanceSimulator,
     SolarSublimationSimulator,
 )
+from shiftvector.habitat import compute_habitat_engineering
 
 
 class TestShiftVectorPhysics(unittest.TestCase):
@@ -44,6 +45,13 @@ class TestShiftVectorPhysics(unittest.TestCase):
         self.assertGreater(res.final_miss_distance_km, 60.0)
         self.assertLess(res.final_miss_distance_km, 75.0)
         self.assertAlmostEqual(res.rcs_mass_saved_pct, 15.0, places=2)
+
+    def test_aegis_torus_habitat_engineering(self) -> None:
+        hab = compute_habitat_engineering()
+        self.assertAlmostEqual(hab.artificial_gravity_g, 1.006, places=2)
+        self.assertAlmostEqual(hab.shield_areal_density_g_cm2, 360.0, places=1)
+        self.assertGreater(hab.safety_factor, 2.5)
+        self.assertAlmostEqual(hab.total_power_mw, 120.0, places=1)
 
 
 if __name__ == "__main__":
