@@ -1432,6 +1432,9 @@ def build_html(summary: dict, svgs: list[str]) -> str:
         <tr><td><code>index.html</code></td><td>Interactive web simulator matching Python baseline</td><td>GitHub Pages HTTP 200</td></tr>
       </tbody>
     </table>
+    <p>
+      An interactive dual-canvas browser simulator hosting both the <strong>live rotating Aegis-Torus habitat</strong> (with 6 radial maglev spokes, regolith shield cutaway, L5/LEO eclipse mode, and orbiting patrol craft) and the <strong>4-stage ShiftVector H<sub>2</sub>O/ammonium carbamate propulsion loop</strong> is deployed publicly at <code>https://prince-nebhwani.github.io/aegis-torus-nss/</code>.
+    </p>
     <h3>D.1 Exact Reproduction Commands</h3>
     <pre>git clone https://github.com/Prince-nebhwani/aegis-torus-nss.git
 cd aegis-torus-nss

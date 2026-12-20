@@ -409,6 +409,25 @@
           <div class="sub" id="hab-seal">Hub Seal Power: 1.80 MW</div>
         </div>
       </div>
+      <div style="margin-top:16px;">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px;">
+          <strong style="font-size:0.9rem;color:#e2e8f0;">Live Rotating Aegis-Torus &amp; Patrol Fleet Simulation</strong>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <select id="hab-orbit-mode" style="width:auto;padding:4px 8px;font-size:0.8rem;">
+              <option value="L5" selected>Earth–Moon L5 (&gt;99% Sun)</option>
+              <option value="LEO">500 km LEO (Eclipse Cycle)</option>
+            </select>
+            <label style="display:flex;align-items:center;gap:4px;font-size:0.8rem;color:var(--muted);cursor:pointer;">
+              <input type="checkbox" id="hab-cutaway" checked /> Shield Cutaway
+            </label>
+            <button class="btn" id="hab-play-btn" style="width:auto;margin:0;padding:4px 12px;font-size:0.8rem;">Pause</button>
+          </div>
+        </div>
+        <canvas id="aegis-canvas" width="780" height="320" style="width:100%;height:auto;max-height:320px;background:#050814;border:1px solid var(--border);border-radius:8px;display:block;"></canvas>
+        <p style="color:var(--muted);font-size:0.78rem;margin-top:6px;" id="hab-sim-caption">
+          Real-time coupled view driven by the habitat sliders above: rotating Al-Li 2195 torus, 6 radial maglev spokes, non-rotating regolith shield, hub magnetic bearings, solar/radiator wings, and orbiting ShiftVector H₂O patrol craft.
+        </p>
+      </div>
     </div>
   </section>
 
@@ -1043,8 +1062,187 @@
       computeHabitatKPIs();
     });
 
+    // Live Rotating Aegis-Torus & Orbital Patrol Canvas Simulation
+    let aegisAngle = 0;
+    let aegisPhase = 0;
+    let aegisPlaying = true;
+    const habPlayBtn = document.getElementById("hab-play-btn");
+    const habOrbitMode = document.getElementById("hab-orbit-mode");
+    const habCutaway = document.getElementById("hab-cutaway");
+    if (habPlayBtn) {
+      habPlayBtn.addEventListener("click", () => {
+        aegisPlaying = !aegisPlaying;
+        habPlayBtn.textContent = aegisPlaying ? "Pause" : "Play";
+      });
+    }
+
+    function drawAegisFrame() {
+      const c = document.getElementById("aegis-canvas");
+      if (!c) return;
+      const ctx = c.getContext("2d");
+      const W = c.width, H = c.height;
+      const cx = W / 2, cy = H / 2;
+
+      const R = parseFloat(habEls.R.value);
+      const rTube = parseFloat(habEls.r.value);
+      const rpm = parseFloat(habEls.rpm.value);
+      const dShield = parseFloat(habEls.sh.value);
+      const omega = (2 * Math.PI * rpm) / 60;
+      const gArt = (omega * omega * R) / 9.80665;
+      const vRim = omega * R;
+      const inLeo = habOrbitMode && habOrbitMode.value === "LEO";
+      const cutaway = habCutaway ? habCutaway.checked : true;
+
+      const orbitCycle = (aegisPhase * 0.14) % (2 * Math.PI);
+      const inEclipse = inLeo && orbitCycle > Math.PI * 1.26;
+
+      ctx.clearRect(0, 0, W, H);
+
+      // Subtle starfield
+      ctx.fillStyle = "rgba(226, 232, 240, 0.45)";
+      for (let i = 0; i < 28; i++) {
+        ctx.fillRect((i * 197 + 41) % W, (i * 89 + 23) % H, 1.5, 1.5);
+      }
+
+      if (inEclipse) {
+        ctx.fillStyle = "rgba(2, 6, 23, 0.55)";
+        ctx.fillRect(0, 0, W, H);
+      }
+
+      const rMajPx = Math.max(72, Math.min(120, 102 * (R / 900)));
+      const rMinPx = Math.max(10, Math.min(24, 15 * (rTube / 65)));
+      const shieldPx = Math.max(2, Math.min(12, 5 * (dShield / 2.0)));
+
+      // Non-rotating solar wings & thermal radiators
+      ctx.save();
+      ctx.strokeStyle = inEclipse ? "#475569" : "#38bdf8";
+      ctx.fillStyle = inEclipse ? "rgba(30, 41, 59, 0.8)" : "rgba(30, 58, 138, 0.85)";
+      ctx.lineWidth = 1.5;
+      ctx.fillRect(cx - 210, cy - 12, 56, 24);
+      ctx.strokeRect(cx - 210, cy - 12, 56, 24);
+      ctx.fillRect(cx + 154, cy - 12, 56, 24);
+      ctx.strokeRect(cx + 154, cy - 12, 56, 24);
+      ctx.fillStyle = "rgba(127, 29, 29, 0.85)";
+      ctx.strokeStyle = "#f87171";
+      ctx.fillRect(cx - 26, cy - rMajPx - 28, 52, 11);
+      ctx.strokeRect(cx - 26, cy - rMajPx - 28, 52, 11);
+      ctx.fillRect(cx - 26, cy + rMajPx + 17, 52, 11);
+      ctx.strokeRect(cx - 26, cy + rMajPx + 17, 52, 11);
+      ctx.restore();
+
+      // Rotating Al-Li 2195 Torus + 6 Radial Maglev Spokes
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(aegisAngle);
+      for (let i = 0; i < 6; i++) {
+        const ang = (i * Math.PI) / 3;
+        const x2 = Math.cos(ang) * rMajPx;
+        const y2 = Math.sin(ang) * rMajPx;
+        ctx.strokeStyle = "#64748b";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+
+        const carFrac = 0.22 + 0.65 * (0.5 + 0.5 * Math.sin(aegisPhase * 1.1 + i * 1.05));
+        ctx.fillStyle = "#34d399";
+        ctx.beginPath();
+        ctx.arc(x2 * carFrac, y2 * carFrac, 2.8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = rMinPx;
+      ctx.beginPath();
+      ctx.arc(0, 0, rMajPx, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.strokeStyle = "#0f172a";
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([8, 10]);
+      ctx.beginPath();
+      ctx.arc(0, 0, rMajPx, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+
+      // Non-rotating regolith shield sleeve (cutaway or solid)
+      ctx.save();
+      ctx.strokeStyle = cutaway ? "rgba(148, 163, 184, 0.45)" : "rgba(148, 163, 184, 0.9)";
+      ctx.lineWidth = shieldPx;
+      ctx.setLineDash(cutaway ? [18, 8] : []);
+      ctx.beginPath();
+      ctx.arc(cx, cy, rMajPx + rMinPx * 0.5 + shieldPx * 0.5 + 2, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+
+      // Central 0-g hub & magnetic bearing ring
+      ctx.fillStyle = "#0f172a";
+      ctx.strokeStyle = "#facc15";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 18, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fill();
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "bold 8.5px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("0-g", cx, cy + 3);
+
+      // Orbiting ShiftVector 6U patrol craft (3 visible units)
+      for (let k = 0; k < 3; k++) {
+        const pang = aegisPhase * 0.45 + (k * 2 * Math.PI) / 3;
+        const pRad = rMajPx + 42;
+        const px = cx + Math.cos(pang) * pRad;
+        const py = cy + Math.sin(pang) * pRad * 0.88;
+        ctx.save();
+        ctx.translate(px, py);
+        ctx.rotate(pang + Math.PI / 2);
+        ctx.fillStyle = "#34d399";
+        ctx.fillRect(-5, -3, 10, 6);
+        ctx.fillStyle = "rgba(56, 189, 248, 0.7)";
+        ctx.beginPath();
+        ctx.moveTo(-5, 0);
+        ctx.lineTo(-14, -3);
+        ctx.lineTo(-14, 3);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // HUD telemetry overlay
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = "11.5px system-ui, sans-serif";
+      ctx.fillText(`R = ${R.toFixed(0)} m | r = ${rTube.toFixed(0)} m | ${rpm.toFixed(2)} rpm → ${gArt.toFixed(3)} g`, 14, 22);
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "10.5px system-ui, sans-serif";
+      ctx.fillText(`Rim Speed: ${vRim.toFixed(2)} m/s | Regolith Shield: ${dShield.toFixed(1)} m (${(dShield * 180).toFixed(0)} g/cm²)`, 14, 38);
+
+      ctx.textAlign = "right";
+      ctx.fillStyle = inEclipse ? "#fbbf24" : "#34d399";
+      ctx.font = "bold 11px system-ui, sans-serif";
+      ctx.fillText(
+        inLeo
+          ? (inEclipse ? "LEO ECLIPSE (Battery / 285 K)" : "LEO SUNLIT (1,361 W/m²)")
+          : "L5 CONTINUOUS SUN (>99%)",
+        W - 14, 22
+      );
+      ctx.fillStyle = "#38bdf8";
+      ctx.font = "10px system-ui, sans-serif";
+      ctx.fillText("Green = ShiftVector H₂O Patrol Craft + Maglev Cars", W - 14, H - 12);
+
+      if (aegisPlaying) {
+        aegisAngle += omega * 0.14;
+        aegisPhase += 0.035;
+      }
+      requestAnimationFrame(drawAegisFrame);
+    }
+
     refreshPhysics();
     computeHabitatKPIs();
+    drawAegisFrame();
     drawFrame();
   </script>
 </body>
