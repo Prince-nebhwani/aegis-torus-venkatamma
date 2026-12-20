@@ -57,7 +57,7 @@ def main() -> None:
     )
     save_line_plot_svg(
         out_dir / "solar_sublimation_plenum.svg",
-        "Solar Iodine Sublimation & Origami Plenum Burst Cycle",
+        "Solar H2O Vaporization & Origami Plenum Burst Cycle",
         "Time (s)",
         "Plenum Pressure (kPa)",
         [
