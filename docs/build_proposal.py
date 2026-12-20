@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+from html import escape as html_escape
 import json
 import re
 import shutil
@@ -1297,7 +1298,180 @@ def build_html(summary: dict, svgs: list[str]) -> str:
     <p>
       The telemetry ledger below is populated verbatim from <code>results/summary.json</code> during PDF compilation to guarantee single-source consistency across Python, the live GitHub Pages web simulator, <code>README.md</code>, and this contest monograph.
     </p>
-    <pre>{json.dumps(summary, indent=2)}</pre>
+    <pre style="font-size:5.6pt; line-height:1.12;">{json.dumps(summary, indent=2)}</pre>
+  </div>
+
+  <!-- ==================== APPENDIX B: DERIVATIONS ==================== -->
+  <div class="page-break">
+    <h2>Appendix B: Complete First-Principles Mathematical Derivations</h2>
+    <p>
+      This appendix collects the step-by-step analytical derivations behind the numerical models implemented in <code>shiftvector/</code> so technical judges can audit every governing equation directly from first principles.
+    </p>
+
+    <h3>B.1 Toroidal Membrane Shell Stress Equilibrium</h3>
+    <p>
+      Consider a thin-walled toroidal pressure vessel of major radius <em>R</em> = 900&nbsp;m, minor tube radius <em>r</em> = 65&nbsp;m, equivalent shell thickness <em>t</em><sub>eff</sub> = 0.055&nbsp;m, and internal atmospheric pressure <em>P</em><sub>atm</sub> = 101.325&nbsp;kPa. By axial force balance across a meridional cross-section cut at tube latitude angle &psi; (where radial distance from the spin axis is &rho; = <em>R</em> + <em>r</em>&thinsp;sin&psi;), the two principal membrane stresses follow Roark's toroidal shell equations [9]:
+    </p>
+    <div class="eq">
+      &sigma;<sub>&phi;</sub>(&psi;) = (<em>P</em><sub>eff</sub> <em>r</em> / 2<em>t</em><sub>eff</sub>) &middot; [ (2<em>R</em> + <em>r</em>&thinsp;sin&psi;) / (<em>R</em> + <em>r</em>&thinsp;sin&psi;) ], &nbsp;&nbsp;&nbsp;
+      &sigma;<sub>&theta;</sub> = <em>P</em><sub>eff</sub> <em>r</em> / 2<em>t</em><sub>eff</sub>
+    </div>
+    <p>
+      The peak meridional stress occurs along the inner equator (&psi; = &minus;&pi;/2, closest to the spin axis), where the ring curvature concentrates force. Including the equivalent radial floor/deck load <em>P</em><sub>cent,eq</sub> at 1.006&nbsp;<em>g</em> ensures the peak combined stress stays well below the 500&nbsp;MPa yield strength of Al-Li&nbsp;2195.
+    </p>
+
+    <h3>B.2 Rotational Spin Stability Proof (Principal Moments of Inertia)</h3>
+    <p>
+      An isolated rigid body spinning freely in space is passively stable against small nutation disturbances <em>only</em> when rotating about its axis of maximum principal moment of inertia (<em>I<sub>zz</sub></em> &gt; <em>I<sub>xx</sub></em> = <em>I<sub>yy</sub></em>). For a thin torus of mass <em>M</em>, major radius <em>R</em>, and minor radius <em>r</em>:
+    </p>
+    <div class="eq">
+      <em>I<sub>zz</sub></em> = <em>M</em> (<em>R</em><sup>2</sup> + <sup>3</sup>/<sub>2</sub>&thinsp;<em>r</em><sup>2</sup>), &nbsp;&nbsp;&nbsp;
+      <em>I<sub>xx</sub></em> = <em>I<sub>yy</sub></em> = <em>M</em> (<sup>1</sup>/<sub>2</sub>&thinsp;<em>R</em><sup>2</sup> + <sup>5</sup>/<sub>4</sub>&thinsp;<em>r</em><sup>2</sup>)
+    </div>
+    <p>
+      For <em>r</em> / <em>R</em> = 65 / 900 = 0.0722, the pure torus ratio approaches <em>I<sub>zz</sub></em> / <em>I<sub>xx</sub></em> &rarr; 2.00. Even after adding the rotating interior decks, six 900&nbsp;m radial spokes, and central docking hub mass, the computed rotating assembly satisfies <em>I<sub>zz</sub></em> / <em>I<sub>xx</sub></em> = <strong>{summary['aegis_torus_habitat']['rotational_inertia_ratio']}</strong>, comfortably exceeding the Globus et&nbsp;al. <em>Kalpana One</em> stability threshold of 1.20 [3].
+    </p>
+
+    <h3>B.3 Restricted Three-Body L4/L5 Stability (Routh Criterion)</h3>
+    <p>
+      In the circular restricted three-body problem (Earth mass <em>M</em><sub>1</sub>, Moon mass <em>M</em><sub>2</sub>, mass parameter &mu; = <em>M</em><sub>2</sub> / (<em>M</em><sub>1</sub> + <em>M</em><sub>2</sub>)), the triangular Lagrange points L4 and L5 are linearly stable if and only if the roots of the linearized characteristic quartic are purely imaginary [12]:
+    </p>
+    <div class="eq">
+      &lambda;<sup>4</sup> + &lambda;<sup>2</sup> + <sup>27</sup>/<sub>4</sub>&thinsp;&mu;(1 &minus; &mu;) = 0 &nbsp;&rArr;&nbsp;
+      &mu; &lt; &mu;<sub>crit</sub> = (1 &minus; &radic;(23/27)) / 2 &approx; 0.03852
+    </div>
+    <p>
+      The Earth&ndash;Moon system has &mu;<sub>EM</sub> &approx; 0.01215 &lt; 0.03852, providing a 3.17&times; linear stability margin (with minor solar-perturbation halo stationkeeping supplied by low-thrust electric/water-vapor thrusters).
+    </p>
+
+    <h3>B.4 Thermal Balance &amp; Clausius-Clapeyron Vapor Pressure</h3>
+    <p>
+      At Earth&ndash;Moon L5 (&gt;99% continuous solar irradiance <em>G</em><sub>sun</sub> = 1,361&nbsp;W/m<sup>2</sup>), two-sided thermal radiators at temperature <em>T</em><sub>rad</sub> and emissivity &epsilon; = 0.90 reject habitat waste heat <em>Q</em> = 120.0&nbsp;MW to 3&nbsp;K deep space according to <em>Q</em> = 2&epsilon;&sigma;<em>A</em><sub>rad</sub>(<em>T</em><sub>rad</sub><sup>4</sup> &minus; <em>T</em><sub>space</sub><sup>4</sup>). Inside the ShiftVector plenum, electrochromic panel switching (&tau;<sub>ec</sub>: 0.05 &harr; 0.85) governs absorbed solar power while vapor pressure is bounded by the Clausius-Clapeyron curve:
+    </p>
+    <div class="eq">
+      d(ln&nbsp;<em>P</em><sub>sat</sub>) / d<em>T</em> = &Delta;<em>H</em><sub>vap</sub> / (<em>R</em><sub>s</sub> <em>T</em><sup>2</sup>) &nbsp;&rArr;&nbsp;
+      <em>P</em><sub>sat</sub>(<em>T</em>) = <em>P</em><sub>ref</sub> exp[ &minus;(&Delta;<em>H</em><sub>vap</sub> / <em>R</em><sub>s</sub>)(1/<em>T</em> &minus; 1/<em>T</em><sub>ref</sub>) ]
+    </div>
+
+    <h3>B.5 Exact Finite-Rail Bang-Bang MM-TVC Switching Time</h3>
+    <p>
+      With finite lead-screw actuator speed <em>v</em><sub>rail</sub> = 0.20&nbsp;m/s over travel &plusmn;<em>x</em><sub>max</sub> (&plusmn;0.10&nbsp;m), reversing the moving battery pack requires ramp duration <em>t</em><sub>ramp</sub> = 2<em>x</em><sub>max</sub> / <em>v</em><sub>rail</sub> = 1.0&nbsp;s. During the symmetric ramp from +&alpha;<sub>max</sub> to &minus;&alpha;<sub>max</sub>, the net angular velocity change is zero, while integrating the parabolic velocity excess contributes an additional angle &Delta;&theta;<sub>ramp</sub> = (1/6)&alpha;<sub>max</sub><em>t</em><sub>ramp</sub><sup>2</sup>. Equating total swept angle to &theta;<sub>target</sub> yields the exact quadratic switching time:
+    </p>
+    <div class="eq">
+      &theta;<sub>rem</sub> = &theta;<sub>target</sub> &minus; <sup>1</sup>/<sub>6</sub>&thinsp;&alpha;<sub>max</sub> <em>t</em><sub>ramp</sub><sup>2</sup>, &nbsp;&nbsp;&nbsp;
+      <em>t</em><sub>switch</sub> = [ &minus;<em>t</em><sub>ramp</sub> + &radic;(<em>t</em><sub>ramp</sub><sup>2</sup> + 4&theta;<sub>rem</sub> / &alpha;<sub>max</sub>) ] / 2, &nbsp;&nbsp;&nbsp;
+      <em>t</em><sub>slew</sub> = 2<em>t</em><sub>switch</sub> + <em>t</em><sub>ramp</sub>
+    </div>
+    <p>
+      At <em>t</em> = <em>t</em><sub>slew</sub>, angular rate &omega; returns cleanly to 0.0&deg;/s at &theta; = 90.01&deg; (0.01&deg; discrete RK2 residual at <em>dt</em> = 5&nbsp;ms).
+    </p>
+  </div>
+
+  <!-- ==================== APPENDIX C: TEST PROTOCOL ==================== -->
+  <div class="page-break">
+    <h2>Appendix C: Phase-0 Ground Validation Protocol (Unmeasured Plan)</h2>
+    <p>
+      <em>Integrity Statement:</em> No laboratory measurements are claimed or fabricated in this monograph. The protocol below defines the exact terrestrial experiments queued for Phase-0 validation before flight qualification, matching <code>experiments/rc_validation_template.csv</code>.
+    </p>
+    <h3>C.1 Test Rig 1: Low-Friction MM-TVC Air-Bearing Turntable</h3>
+    <ul>
+      <li><strong>Objective:</strong> Empirically verify &tau; = <em>r</em><sub>COM</sub> &times; <em>F</em> and the finite-rail bang-bang switching time formula across three COM offsets (1.0&nbsp;cm, 1.5&nbsp;cm, 2.0&nbsp;cm).</li>
+      <li><strong>Hardware:</strong> 6U mockup frame on a central air-bearing / lazy-Susan pivot, NEMA-17 stepper lead-screw rail (&plusmn;10&nbsp;cm), calibrated ducted-fan thrust source (<em>F</em> measured via load cell), and 6-axis IMU logging &omega;(<em>t</em>) at 200&nbsp;Hz.</li>
+      <li><strong>Pass Criteria:</strong> Measured 90&deg; slew duration within &plusmn;8% of Python prediction after bearing drag subtraction; residual rate |&omega;<sub>final</sub>| &le; 2.0&deg;/s after counter-torque braking.</li>
+    </ul>
+    <h3>C.2 Test Rig 2: Vacuum Solar-Simulator Kevlar Origami Inflation</h3>
+    <ul>
+      <li><strong>Objective:</strong> Validate 0.20&nbsp;L &rarr; 4.00&nbsp;L deployment without seam delamination using H<sub>2</sub>O and NH<sub>4</sub>CO<sub>2</sub>NH<sub>2</sub> under 1-sun (1,361&nbsp;W/m<sup>2</sup>) solar-lamp illumination.</li>
+      <li><strong>Instrumentation:</strong> Absolute pressure transducer (0&ndash;300&nbsp;kPa), K-type thermocouples on chamber skin &amp; propellant bed, and electrochromic transmittance meter (&tau;<sub>ec</sub> at 5&nbsp;V vs. 0&nbsp;V).</li>
+      <li><strong>Pass Criteria:</strong> Full bellows unfold below 30&nbsp;kPa; zero measurable leak rate drop (&lt;0.5&nbsp;kPa/min) over a 15-minute sealed hold.</li>
+    </ul>
+    <h3>C.3 Planned Trial Matrix (Blank Log Template)</h3>
+    <table>
+      <thead>
+        <tr><th>Trial ID</th><th>Moving Mass (kg)</th><th>Rail Offset (cm)</th><th>COM Shift (cm)</th><th>Predicted 90&deg; Slew (s)</th><th>Measured Slew (s)</th><th>Residual &omega; (&deg;/s)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>T-01</td><td>1.0</td><td>10.0</td><td>1.00</td><td>7.948</td><td><em>[Planned]</em></td><td><em>[Planned]</em></td></tr>
+        <tr><td>T-02</td><td>1.5</td><td>10.0</td><td>1.50</td><td>6.498</td><td><em>[Planned]</em></td><td><em>[Planned]</em></td></tr>
+        <tr><td>T-03</td><td>2.0</td><td>5.0</td><td>1.00</td><td>7.932</td><td><em>[Planned]</em></td><td><em>[Planned]</em></td></tr>
+        <tr><td>T-04</td><td>2.0</td><td>10.0</td><td>2.00</td><td>5.635</td><td><em>[Planned]</em></td><td><em>[Planned]</em></td></tr>
+        <tr><td>T-05</td><td>2.5</td><td>10.0</td><td>2.50</td><td>5.046</td><td><em>[Planned]</em></td><td><em>[Planned]</em></td></tr>
+        <tr><td>T-06</td><td>3.0</td><td>10.0</td><td>3.00</td><td>4.613</td><td><em>[Planned]</em></td><td><em>[Planned]</em></td></tr>
+      </tbody>
+    </table>
+    <h3>C.4 Uncertainty Propagation Formula</h3>
+    <p>
+      For experimental angular acceleration &alpha; = <em>m</em><sub>slide</sub> <em>x</em><sub>rail</sub> <em>F</em> / (<em>M</em><sub>sat</sub> <em>I</em>), first-order RMS relative uncertainty is computed from individual sensor tolerances as:
+    </p>
+    <div class="eq">
+      &delta;&alpha;/&alpha; = &radic;[ (&delta;<em>m</em>/<em>m</em>)<sup>2</sup> + (&delta;<em>x</em>/<em>x</em>)<sup>2</sup> + (&delta;<em>F</em>/<em>F</em>)<sup>2</sup> + (&delta;<em>M</em>/<em>M</em>)<sup>2</sup> + (&delta;<em>I</em>/<em>I</em>)<sup>2</sup> ]
+    </div>
+  </div>
+
+  <!-- ==================== APPENDIX D: ARCHITECTURE & REPRODUCIBILITY ==================== -->
+  <div class="page-break">
+    <h2>Appendix D: Repository Architecture &amp; Reproducibility Guide</h2>
+    <p>
+      All code, unit tests, SVG assets, interactive web UI, and PDF compilation scripts are version-controlled openly at <code>https://github.com/Prince-nebhwani/aegis-torus-nss</code> with the live simulator hosted at <code>https://prince-nebhwani.github.io/aegis-torus-nss/</code>.
+    </p>
+    <table>
+      <thead>
+        <tr><th>Repository Path</th><th>Role &amp; Engineering Scope</th><th>Verification Mechanism</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>shiftvector/config.py</code></td><td>6U spacecraft, propellant, thermal, and LEO constants</td><td>Clean H<sub>2</sub>O default; tested</td></tr>
+        <tr><td><code>shiftvector/sublimation.py</code></td><td>Stefan-Boltzmann + Clausius-Clapeyron + 20&times; Kevlar expansion</td><td>4-propellant test</td></tr>
+        <tr><td><code>shiftvector/mm_tvc.py</code></td><td>RK2 bang-bang MM-TVC slew with finite rail speed</td><td>90&deg; + sub-ramp tests</td></tr>
+        <tr><td><code>shiftvector/orbital_avoidance.py</code></td><td>2D Keplerian RK4 orbit propagator (4 orbits, 500&nbsp;km LEO)</td><td>Miss-distance bounds test</td></tr>
+        <tr><td><code>shiftvector/sensitivity.py</code></td><td>Mass/rail sweeps, plenum optimization, propellant comparison</td><td>Verified in <code>summary.json</code></td></tr>
+        <tr><td><code>shiftvector/habitat.py</code></td><td>Toroidal hull stress, <em>I<sub>zz</sub>/I<sub>xx</sub></em> inertia, shielding, power, spokes</td><td>4 habitat unit tests</td></tr>
+        <tr><td><code>shiftvector/settlement_ops.py</code></td><td>5-crop ECLSS, SCWO waste closure, 35-min eclipse, ISRU/Routh</td><td>3 ops unit tests</td></tr>
+        <tr><td><code>shiftvector/diagrams.py</code></td><td>Pure-Python 3D depth-sorted CAD &amp; 2D schematic SVG generator</td><td>XML <code>ElementTree</code> test</td></tr>
+        <tr><td><code>shiftvector/plotting.py</code></td><td>Zero-dependency publication SVG chart renderer</td><td>XML <code>ElementTree</code> test</td></tr>
+        <tr><td><code>docs/build_proposal.py</code></td><td>Single-source HTML/PDF builder enforcing NSS limits</td><td>Page/size/link assertions</td></tr>
+        <tr><td><code>index.html</code></td><td>Interactive web simulator matching Python baseline</td><td>GitHub Pages HTTP 200</td></tr>
+      </tbody>
+    </table>
+    <h3>D.1 Exact Reproduction Commands</h3>
+    <pre>git clone https://github.com/Prince-nebhwani/aegis-torus-nss.git
+cd aegis-torus-nss
+pip install -r requirements.txt
+python3 run_simulation.py              # Recomputes results/summary.json &amp; all 17 SVGs
+python3 -m unittest discover -s tests -v  # Verifies 17/17 physics &amp; asset unit tests
+python3 docs/build_proposal.py         # Compiles PDF, checks limits, syncs output</pre>
+    <h3>D.2 Subsystem Interface Control Document (ICD) &amp; Safety Reserves</h3>
+    <table>
+      <thead>
+        <tr><th>Interface Pair</th><th>Physical Coupling</th><th>Design Load / Flow</th><th>Minimum Safety Reserve</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Al-Li Hull &harr; Regolith Sleeve</td><td>Non-contact magnetic gap</td><td>4.0&nbsp;m radial clearance</td><td>Active damping + 2&times; coil redundancy</td></tr>
+        <tr><td>0-<em>g</em> Hub &harr; Spoke Elevators</td><td>Rotating ferrofluid seal</td><td>2.62&nbsp;m/s slip speed</td><td>Dual-stage labyrinth backup seal</td></tr>
+        <tr><td>Solar Wings &harr; Habitat Bus</td><td>Rotary slip-ring transfer</td><td>120.0&nbsp;MW DC bus</td><td>4 independent quadrant feeders</td></tr>
+        <tr><td>ECLSS &harr; ShiftVector Bays</td><td>Quick-disconnect H<sub>2</sub>O line</td><td>1.5&nbsp;kg/day fleet draw</td><td>1,500&nbsp;kg/day surplus (1,000&times; margin)</td></tr>
+        <tr><td>Habitat &harr; L5 Mass Catcher</td><td>Autonomous docking tug</td><td>~6,050&nbsp;t/day regolith</td><td>No structural load on living decks</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ==================== APPENDIX E: SOURCE CODE ==================== -->
+  <div class="page-break">
+    <h2>Appendix E: Core Physics Source Code Listings</h2>
+    <p>
+      To support full technical auditability, the core simulation modules are reproduced verbatim from the repository at build time.
+    </p>
+    <h3>E.1 <code>shiftvector/habitat.py</code> (Habitat Structural, Inertia, Radiation &amp; Power Model)</h3>
+    <pre style="font-size:5.3pt; line-height:1.10;">{html_escape(Path(__file__).resolve().parent.parent.joinpath("shiftvector/habitat.py").read_text(encoding="utf-8"))}</pre>
+  </div>
+
+  <div>
+    <h3>E.2 <code>shiftvector/sublimation.py</code> (Thermal Balance, Clausius-Clapeyron &amp; Kevlar Plenum)</h3>
+    <pre style="font-size:5.3pt; line-height:1.10;">{html_escape(Path(__file__).resolve().parent.parent.joinpath("shiftvector/sublimation.py").read_text(encoding="utf-8"))}</pre>
+  </div>
+
+  <div>
+    <h3>E.3 <code>shiftvector/mm_tvc.py</code> (Finite-Rail Bang-Bang Moving-Mass TVC)</h3>
+    <pre style="font-size:5.3pt; line-height:1.10;">{html_escape(Path(__file__).resolve().parent.parent.joinpath("shiftvector/mm_tvc.py").read_text(encoding="utf-8"))}</pre>
   </div>
 
 </body>
