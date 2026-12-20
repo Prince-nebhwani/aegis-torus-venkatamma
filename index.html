@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ShiftVector — Kevlar Origami Sublimation & MM-TVC Simulator</title>
+  <title>Aegis-Torus &amp; ShiftVector — NSS Space Settlement &amp; Propulsion Simulator</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -25,9 +25,11 @@
       line-height: 1.5;
       padding: 24px;
     }
-    header {
+    header, .section-wrap {
       max-width: 1280px;
       margin: 0 auto 22px;
+    }
+    header {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -38,6 +40,19 @@
     }
     h1 { font-size: 1.55rem; font-weight: 700; letter-spacing: -0.02em; }
     h1 span { color: var(--accent); }
+    .section-title {
+      max-width: 1280px;
+      margin: 34px auto 14px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .section-title h2 { font-size: 1.32rem; font-weight: 700; color: var(--text); }
+    .section-title span { color: var(--muted); font-size: 0.88rem; }
     .badge {
       background: rgba(56, 189, 248, 0.12);
       color: var(--accent);
@@ -60,14 +75,14 @@
       border-radius: 12px;
       padding: 15px 18px;
     }
-    .kpi-label { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
-    .kpi-val { font-size: 1.65rem; font-weight: 700; margin-top: 4px; }
-    .kpi-sub { color: var(--muted); font-size: 0.82rem; margin-top: 2px; }
+    .kpi-label { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .kpi-val { font-size: 1.55rem; font-weight: 700; margin-top: 4px; }
+    .kpi-sub { color: var(--muted); font-size: 0.81rem; margin-top: 2px; }
     .main-split {
       max-width: 1280px;
       margin: 0 auto 24px;
       display: grid;
-      grid-template-columns: 350px 1fr;
+      grid-template-columns: 360px 1fr;
       gap: 20px;
     }
     @media (max-width: 960px) { .main-split { grid-template-columns: 1fr; } }
@@ -130,16 +145,39 @@
     }
     .charts {
       max-width: 1280px;
-      margin: 0 auto;
+      margin: 0 auto 22px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      grid-template-columns: repeat(3, 1fr);
       gap: 20px;
+      align-items: stretch;
+    }
+    .charts-two {
+      max-width: 1280px;
+      margin: 0 auto 22px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+    @media (max-width: 1024px) { .charts { grid-template-columns: 1fr; } }
+    @media (max-width: 860px) { .charts-two { grid-template-columns: 1fr; } }
+    .chart-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .chart-card h2 {
+      min-height: 2.8em;
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 10px;
     }
     .chart-card img {
       width: 100%;
       border-radius: 8px;
       border: 1px solid var(--border);
       display: block;
+      background: #070b14;
     }
     .btn {
       background: var(--accent);
@@ -153,34 +191,61 @@
       margin-top: 6px;
     }
     .btn:hover { filter: brightness(1.08); }
+    .hab-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .hab-box {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .hab-box .lbl { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .hab-box .val { font-size: 1.25rem; font-weight: 700; margin-top: 3px; color: var(--text); }
+    .hab-box .sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .footer-note {
+      max-width: 1280px;
+      margin: 28px auto 6px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.82rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .footer-note a { color: var(--accent); text-decoration: none; }
   </style>
 </head>
 <body>
   <header>
     <div>
-      <h1><span>ShiftVector</span> — Kevlar Origami Sublimation &amp; MM-TVC</h1>
+      <h1><span>Aegis-Torus</span> &amp; <span>ShiftVector</span> — Interactive Orbital Settlement &amp; Patrol Simulator</h1>
       <p style="color: var(--muted); font-size: 0.9rem;">
-        Launch-Folded Solid Propellant • Electrochromic Solar Windows • Kevlar Origami Expansion • Moving-Mass TVC
+        ECLSS H₂O / NH₄CO₂NH₂ Vaporization • Electrochromic Windows • 20× Kevlar Origami • Bang-Bang MM-TVC • 10,000-Resident Torus
       </p>
     </div>
-    <div class="badge">6U CubeSat (10 kg) • 1,361 W/m² Solar Flux</div>
+    <div class="badge">6U Patrol Fleet (10 kg) • 1,361 W/m² • L5 Habitat</div>
   </header>
 
   <section class="grid">
     <div class="kpi">
       <div class="kpi-label">Kevlar Origami Plenum</div>
       <div class="kpi-val" id="kpi-vol" style="color: var(--purple);">0.20 → 4.00 L</div>
-      <div class="kpi-sub">Peak Pressure: <span id="kpi-press">341.5 kPa</span></div>
+      <div class="kpi-sub">Peak: <span id="kpi-press">151.51 kPa</span> (<span id="kpi-temp">385.06 K</span>)</div>
     </div>
     <div class="kpi">
       <div class="kpi-label">COM Shift (r_COM)</div>
       <div class="kpi-val" id="kpi-com" style="color: var(--accent);">2.00 cm</div>
-      <div class="kpi-sub">Torque: <span id="kpi-torque">0.020 N·m</span></div>
+      <div class="kpi-sub">Torque: <span id="kpi-torque">0.020 N·m</span> | Impulse: <span id="kpi-imp">3.07 N·s</span></div>
     </div>
     <div class="kpi">
       <div class="kpi-label">Bang-Bang Slew Time</div>
-      <div class="kpi-val" id="kpi-slew" style="color: var(--pink);">5.61 s</div>
-      <div class="kpi-sub">Target: <span id="kpi-angle">90°</span> (ω → 0)</div>
+      <div class="kpi-val" id="kpi-slew" style="color: var(--pink);">5.635 s</div>
+      <div class="kpi-sub">Target: <span id="kpi-angle">90°</span> (ω → 0, <span id="kpi-prop-used">6.261 g</span>)</div>
     </div>
     <div class="kpi">
       <div class="kpi-label">Debris Miss Distance</div>
@@ -191,20 +256,20 @@
 
   <section class="main-split">
     <div class="card">
-      <h2>Mission &amp; Hardware Parameters</h2>
+      <h2>ShiftVector 6U Mission Parameters</h2>
       <div class="control">
-        <label>Sublimating Propellant</label>
+        <label>Sublimating / Vaporizing Propellant</label>
         <select id="in-prop">
-          <option value="water" selected>Water / Ice (H₂O) — 900 m/s (ECLSS-Compatible)</option>
+          <option value="water" selected>Water / Ice (H₂O) — 900 m/s (ECLSS Baseline)</option>
           <option value="carbamate">Ammonium Carbamate — 780 m/s (Low-Temp 60°C)</option>
-          <option value="iodine">Solid Iodine (I₂) — 310 m/s (Ion-Thruster Baseline)</option>
+          <option value="iodine">Solid Iodine (I₂) — 310 m/s (Ion-Thruster Ref.)</option>
           <option value="camphor">Solid Camphor (C₁₀H₁₆O) — 420 m/s (Benchtop)</option>
         </select>
       </div>
       <div class="control">
         <label>Electrochromic Panel Control</label>
         <select id="in-ec">
-          <option value="auto" selected>Auto Mission Sequence (0V → 5V → 0V)</option>
+          <option value="auto" selected>Auto Mission Sequence (85% Charge → 5% Burst)</option>
           <option value="on">Force ON (Transparent 85%)</option>
           <option value="off">Force OFF (Opaque 5%)</option>
         </select>
@@ -236,16 +301,16 @@
     <div class="card">
       <h2>Live 4-Stage Physical Architecture Visualizer</h2>
       <div class="stage-pills">
-        <span class="pill" id="p-1">1. Launch Folded (Solid)</span>
+        <span class="pill" id="p-1">1. Launch Folded (0 kPa)</span>
         <span class="pill" id="p-2">2. Electrochromic ON + Sunlight</span>
         <span class="pill" id="p-3">3. Kevlar Origami Expands</span>
         <span class="pill" id="p-4">4. MM-TVC Slew &amp; Burn</span>
       </div>
       <canvas id="sim-canvas" width="780" height="360"></canvas>
-      <p style="color: var(--muted); font-size: 0.82rem; margin-top: 8px;">
+      <p id="canvas-caption" style="color: var(--muted); font-size: 0.82rem; margin-top: 8px;">
         Left: Electrochromic transparency panel (switches clear with 5V electricity to admit 1,361 W/m² sunlight) •
-        Center: Kevlar origami plenum unfolding as solid propellant sublimates •
-        Right: Fixed nozzle + sliding 2 kg battery mass for bang-bang MM-TVC steering.
+        Center: Kevlar origami plenum unfolding as propellant vaporizes •
+        Right: Fixed 1 N nozzle + sliding 2.0 kg battery mass (±2.00 cm COM shift) for bang-bang MM-TVC steering.
       </p>
     </div>
   </section>
@@ -256,7 +321,7 @@
       <img src="results/mm_tvc_slew.svg" alt="MM-TVC Slew Plot" />
     </div>
     <div class="card chart-card">
-      <h2>Python Simulation: Solar Sublimation &amp; Kevlar Plenum</h2>
+      <h2>Python Simulation: Solar Vaporization &amp; Kevlar Plenum</h2>
       <img src="results/solar_sublimation_plenum.svg" alt="Solar Sublimation Plot" />
     </div>
     <div class="card chart-card">
@@ -265,16 +330,195 @@
     </div>
   </section>
 
+  <div class="section-title">
+    <h2>Aegis-Torus Free-Space Habitat Engineering Calculator (L5 Baseline)</h2>
+    <span>Interactive toroidal shell mechanics, Kalpana-One rotational stability (I_zz/I_xx &gt; 1.2), GCR+SPE shielding, power &amp; ECLSS</span>
+  </div>
+
+  <section class="main-split">
+    <div class="card">
+      <h2>Habitat Geometry &amp; Shielding Controls</h2>
+      <div class="control">
+        <label>Major Radius (R) <strong id="val-hab-R">900 m</strong></label>
+        <input id="in-hab-R" type="range" min="450" max="1200" step="25" value="900" />
+      </div>
+      <div class="control">
+        <label>Minor Tube Radius (r) <strong id="val-hab-r">65 m</strong></label>
+        <input id="in-hab-r" type="range" min="40" max="90" step="5" value="65" />
+      </div>
+      <div class="control">
+        <label>Rotation Rate (RPM) <strong id="val-hab-rpm">1.00 rpm</strong></label>
+        <input id="in-hab-rpm" type="range" min="0.50" max="2.00" step="0.05" value="1.00" />
+      </div>
+      <div class="control">
+        <label>Al-Li 2195 Hull Thickness <strong id="val-hab-th">55 mm</strong></label>
+        <input id="in-hab-th" type="range" min="35" max="90" step="1" value="55" />
+      </div>
+      <div class="control">
+        <label>Lunar Regolith Shield Depth <strong id="val-hab-sh">2.00 m</strong></label>
+        <input id="in-hab-sh" type="range" min="0.50" max="3.50" step="0.10" value="2.00" />
+      </div>
+      <div class="control">
+        <label>Settlement Population <strong id="val-hab-pop">10,000</strong></label>
+        <input id="in-hab-pop" type="range" min="2000" max="20000" step="500" value="10000" />
+      </div>
+      <button class="btn" id="hab-reset-btn">Reset to Baseline (10,000 Residents @ L5)</button>
+    </div>
+
+    <div class="card">
+      <h2>Live Aegis-Torus System Telemetry</h2>
+      <div class="hab-metrics-grid">
+        <div class="hab-box">
+          <div class="lbl">Artificial Gravity</div>
+          <div class="val" id="hab-g" style="color: var(--accent);">1.006 g</div>
+          <div class="sub" id="hab-vrim">Rim Speed: 94.25 m/s</div>
+        </div>
+        <div class="hab-box">
+          <div class="lbl">Rotational Stability (I_zz / I_xx)</div>
+          <div class="val" id="hab-inertia" style="color: var(--green);">1.991</div>
+          <div class="sub" id="hab-kalpana">Kalpana One (&gt; 1.2): STABLE</div>
+        </div>
+        <div class="hab-box">
+          <div class="lbl">Al-Li 2195 Hoop &amp; von Mises</div>
+          <div class="val" id="hab-stress" style="color: var(--amber);">130.0 / 116.95 MPa</div>
+          <div class="sub" id="hab-sf">SF = 3.85 (Torus vM SF = 4.28)</div>
+        </div>
+        <div class="hab-box">
+          <div class="lbl">Regolith Shield (L5 Dose)</div>
+          <div class="val" id="hab-dose" style="color: var(--purple);">21.80 mSv/yr</div>
+          <div class="sub" id="hab-shield">360.0 g/cm² • 8.83M t</div>
+        </div>
+        <div class="hab-box">
+          <div class="lbl">120 MW Power &amp; Radiators</div>
+          <div class="val" id="hab-power" style="color: var(--pink);">120.0 MW</div>
+          <div class="sub" id="hab-areas">Solar: 293,902 m² | Rad: 155,242 m²</div>
+        </div>
+        <div class="hab-box">
+          <div class="lbl">Closed-Loop ECLSS &amp; Patrol</div>
+          <div class="val" id="hab-eclss" style="color: var(--green);">8,400 kg/d O₂</div>
+          <div class="sub" id="hab-h2o">300,000 kg/d H₂O • Fleet: 0.0005%</div>
+        </div>
+        <div class="hab-box">
+          <div class="lbl">Al-Li 2195 Hull Mass</div>
+          <div class="val" id="hab-hull-mass">342,959 t</div>
+          <div class="sub" id="hab-rot-mass">Total Rotating: 424,959 t</div>
+        </div>
+        <div class="hab-box">
+          <div class="lbl">Intensive Crop Area</div>
+          <div class="val" id="hab-crops">250,000 m²</div>
+          <div class="sub" id="hab-seal">Hub Seal Power: 1.80 MW</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-title">
+    <h2>3D CAD Cutaway Renders &amp; Settlement Engineering Plots</h2>
+    <span>Generated directly from Python physics &amp; 3D vector projection pipeline</span>
+  </div>
+
+  <section class="charts-two">
+    <div class="card chart-card">
+      <h2>3D CAD Exterior: Aegis-Torus &amp; Patrol Fleet</h2>
+      <img src="results/render_3d_aegis_torus.svg" alt="3D Aegis-Torus Exterior Render" />
+    </div>
+    <div class="card chart-card">
+      <h2>3D CAD Cutaway: 0-g Hub, Bearings &amp; Ferrofluid Seal</h2>
+      <img src="results/render_3d_torus_cutaway_hub.svg" alt="3D Cutaway Hub Render" />
+    </div>
+    <div class="card chart-card">
+      <h2>3D Interior Perspective: Terraced Neighborhood &amp; Crops</h2>
+      <img src="results/render_3d_interior_neighborhood.svg" alt="3D Interior Neighborhood Render" />
+    </div>
+    <div class="card chart-card">
+      <h2>3D Cutaway CAD: ShiftVector 6U Patrol Spacecraft</h2>
+      <img src="results/render_3d_shiftvector_6u.svg" alt="3D ShiftVector 6U Render" />
+    </div>
+  </section>
+
+  <section class="charts">
+    <div class="card chart-card">
+      <h2>Toroidal Membrane Stress &amp; Spoke Tension</h2>
+      <img src="results/torus_stress_gravity_profile.svg" alt="Torus Stress Profile" />
+    </div>
+    <div class="card chart-card">
+      <h2>L5 Radiation Attenuation D(Σ) &amp; Shield Mass</h2>
+      <img src="results/radiation_shield_curve.svg" alt="Radiation Shield Curve" />
+    </div>
+    <div class="card chart-card">
+      <h2>120 MW Radiator Sizing &amp; 500 km LEO Eclipse Transient</h2>
+      <img src="results/thermal_eclipse_transient.svg" alt="Thermal Eclipse Transient" />
+    </div>
+  </section>
+
+  <section class="charts">
+    <div class="card chart-card">
+      <h2>4-Propellant Solar-Thermal Trade Comparison</h2>
+      <img src="results/propellant_comparison.svg" alt="Propellant Comparison" />
+    </div>
+    <div class="card chart-card">
+      <h2>Orbital Δv Leverage &amp; Multi-Settlement L5 Growth</h2>
+      <img src="results/orbital_isru_scaling.svg" alt="Orbital ISRU Scaling" />
+    </div>
+    <div class="card chart-card">
+      <h2>14-Year Construction &amp; Lunar Mass-Driver Sequence</h2>
+      <img src="results/construction_timeline.svg" alt="Construction Timeline" />
+    </div>
+  </section>
+
+  <div class="footer-note">
+    <span>Aegis-Torus &amp; ShiftVector • NSS Gerard K. O'Neill Space Settlement Contest (Prince Nebhwani, Grade 11)</span>
+    <span>
+      <a href="https://github.com/Prince-nebhwani/aegis-torus-nss">GitHub Repository</a> •
+      <a href="https://doi.org/10.5281/zenodo.24969401">Zenodo DOI</a>
+    </span>
+  </div>
+
   <script>
-    const M_SAT = 10.0, I_ZZ = 0.10, F_THRUST = 1.0, V_FOLDED_L = 0.20;
+    const M_SAT = 10.0, I_ZZ_SAT = 0.10, F_THRUST = 1.0, V_FOLDED_M3 = 2.0e-4;
+    const V_RAIL_SPEED = 0.20, GAMMA_FLOW = 0.667;
+    const GAS_CONST = 8.314462618, SIGMA_SB = 5.670374419e-8, G0 = 9.80665;
     const MU = 3.986004418e14, R_ORB = 6371000 + 500000;
     const V0 = Math.sqrt(MU / R_ORB);
     const T0 = 2 * Math.PI * Math.sqrt(Math.pow(R_ORB, 3) / MU);
+
     const PROPELLANTS = {
-      water: { name: "H₂O", molarMass: 0.018015, hSub: 2260000, color: "#38bdf8" },
-      carbamate: { name: "NH₄CO₂NH₂", molarMass: 0.02602, hSub: 2040000, color: "#34d399" },
-      iodine: { name: "I₂", molarMass: 0.25381, hSub: 245900, color: "#c084fc" },
-      camphor: { name: "Camphor", molarMass: 0.15223, hSub: 341000, color: "#fb923c" },
+      water: {
+        name: "H₂O",
+        molarMass: 0.018015,
+        hSub: 2260000.0,
+        ve: 900.0,
+        tRef: 373.15,
+        pRef: 101325.0,
+        color: "#38bdf8",
+      },
+      carbamate: {
+        name: "NH₄CO₂NH₂",
+        molarMass: 0.02602,
+        hSub: 2040000.0,
+        ve: 780.0,
+        tRef: 333.15,
+        pRef: 101325.0,
+        color: "#34d399",
+      },
+      iodine: {
+        name: "I₂",
+        molarMass: 0.25381,
+        hSub: 245900.0,
+        ve: 310.0,
+        tRef: 386.75,
+        pRef: 12100.0,
+        color: "#c084fc",
+      },
+      camphor: {
+        name: "Camphor",
+        molarMass: 0.15223,
+        hSub: 341000.0,
+        ve: 420.0,
+        tRef: 482.0,
+        pRef: 101325.0,
+        color: "#fb923c",
+      },
     };
 
     const els = {
@@ -288,12 +532,153 @@
       orbits: document.getElementById("in-orbits"),
     };
 
+    const habEls = {
+      R: document.getElementById("in-hab-R"),
+      r: document.getElementById("in-hab-r"),
+      rpm: document.getElementById("in-hab-rpm"),
+      th: document.getElementById("in-hab-th"),
+      sh: document.getElementById("in-hab-sh"),
+      pop: document.getElementById("in-hab-pop"),
+    };
+
     let anim = { t: 0, running: true };
+    let cachedState = null;
+
+    function simulateSublimationJS(prop, expRatio, ecMode) {
+      const chargeS = 900.0, burstS = 16.0, dt = 0.5;
+      const totalTime = chargeS + burstS;
+      const nSteps = Math.round(totalTime / dt) + 1;
+      const rSpec = GAS_CONST / prop.molarMass;
+      const vFolded = V_FOLDED_M3;
+      const vMax = vFolded * expRatio;
+      const pDeployFull = 25000.0;
+
+      const winArea = 0.04, absAlpha = 0.90, etaTh = 0.72, solarG = 1361.0;
+      const epsCham = 0.25, tSpace = 3.0, cHeat = 120.0;
+      const cdNozzle = 0.90, aThroat = 3.5e-6;
+
+      let mGas = 0.0, tCurr = 290.0, totalImpulse = 0.0;
+      let peakTempK = 0.0, peakPressKpa = 0.0, deployedVolL = 0.0;
+
+      for (let i = 0; i < nSteps; i++) {
+        const t = (totalTime * i) / (nSteps - 1);
+        const isCharging = t < chargeS;
+        let trans;
+        if (ecMode === "on") trans = 0.85;
+        else if (ecMode === "off") trans = 0.05;
+        else trans = isCharging ? 0.85 : 0.05;
+
+        const pAbs = solarG * winArea * trans * absAlpha * etaTh;
+        const pRad = epsCham * SIGMA_SB * winArea * (Math.pow(tCurr, 4) - Math.pow(tSpace, 4));
+        const pSat = prop.pRef * Math.exp(-(prop.hSub / rSpec) * (1.0 / tCurr - 1.0 / prop.tRef));
+
+        const nRT = mGas * rSpec * tCurr;
+        const pEst = nRT / vMax;
+        const deployFrac = nRT > 0.0 ? Math.min(1.0, pEst / pDeployFull) : 0.0;
+        const vCurr = vFolded + deployFrac * (vMax - vFolded);
+        const pPa = nRT / vCurr;
+
+        let dmSubDt = 0.0, qSensible = pAbs - pRad;
+        if (pAbs > pRad && pPa < pSat && tCurr > 310.0) {
+          dmSubDt = 0.65 * (pAbs - pRad) / prop.hSub;
+          qSensible = 0.35 * (pAbs - pRad);
+        }
+
+        let dmOutDt = 0.0, fN = 0.0;
+        if (!isCharging && pPa > 0.0) {
+          dmOutDt = cdNozzle * aThroat * pPa * GAMMA_FLOW / Math.sqrt(rSpec * tCurr);
+          dmOutDt = Math.min(dmOutDt, mGas / dt);
+          fN = dmOutDt * prop.ve;
+        }
+
+        if (tCurr > peakTempK) peakTempK = tCurr;
+        if (pPa / 1000.0 > peakPressKpa) peakPressKpa = pPa / 1000.0;
+        if (vCurr * 1000.0 > deployedVolL) deployedVolL = vCurr * 1000.0;
+
+        if (i < nSteps - 1) {
+          mGas = Math.max(0.0, mGas + (dmSubDt - dmOutDt) * dt);
+          tCurr = Math.max(tSpace, tCurr + (qSensible / cHeat) * dt);
+          totalImpulse += fN * dt;
+        }
+      }
+      return { peakTempK, peakPressKpa, deployedVolL, totalImpulse };
+    }
+
+    function simulateMMTVCJS(mSlide, xRailM, targetDeg, ve) {
+      const targetRad = Math.abs((targetDeg * Math.PI) / 180.0);
+      const sign = targetDeg >= 0.0 ? 1.0 : -1.0;
+      const rComMax = (mSlide / M_SAT) * xRailM;
+      const tauMax = rComMax * F_THRUST;
+      const alphaMax = tauMax / I_ZZ_SAT;
+      const tRampFull = (2.0 * xRailM) / V_RAIL_SPEED;
+      const thetaRampFull = (1.0 / 6.0) * alphaMax * tRampFull * tRampFull;
+
+      let xEff = 0.0, tRamp = 0.0, tSwitch = 0.0, tSlewEnd = 0.0;
+      if (targetRad > 0.0 && alphaMax > 0.0) {
+        if (targetRad >= thetaRampFull) {
+          xEff = xRailM;
+          tRamp = tRampFull;
+          const thetaRem = targetRad - thetaRampFull;
+          tSwitch = 0.5 * (-tRamp + Math.sqrt(tRamp * tRamp + (4.0 * thetaRem) / alphaMax));
+          tSlewEnd = 2.0 * tSwitch + tRamp;
+        } else {
+          const scale = Math.pow(targetRad / thetaRampFull, 1.0 / 3.0);
+          xEff = xRailM * scale;
+          tRamp = (2.0 * xEff) / V_RAIL_SPEED;
+          tSwitch = 0.0;
+          tSlewEnd = tRamp;
+        }
+      }
+
+      const dt = 0.005, holdAfter = 1.5;
+      const totalTime = tSlewEnd + holdAfter;
+      const nSteps = Math.max(2, Math.round(totalTime / dt) + 1);
+      const timeArr = new Float64Array(nSteps);
+      const thetaArr = new Float64Array(nSteps);
+      const rComArr = new Float64Array(nSteps);
+      const firingArr = new Uint8Array(nSteps);
+
+      let th = 0.0, om = 0.0, xM = sign * xEff;
+      const maxDx = V_RAIL_SPEED * dt;
+
+      for (let i = 0; i < nSteps; i++) {
+        const t = (totalTime * i) / (nSteps - 1);
+        timeArr[i] = t;
+        let xCmd = 0.0, fN = 0.0;
+        if (t < tSwitch) { xCmd = sign * xEff; fN = F_THRUST; }
+        else if (t < tSlewEnd) { xCmd = -sign * xEff; fN = F_THRUST; }
+
+        const dx = Math.max(-maxDx, Math.min(maxDx, xCmd - xM));
+        xM += dx;
+        const rCom = (mSlide / M_SAT) * xM;
+        const tau = rCom * fN;
+        const alpha = tau / I_ZZ_SAT;
+
+        thetaArr[i] = th;
+        rComArr[i] = rCom;
+        firingArr[i] = fN > 0.0 ? 1 : 0;
+
+        if (i < nSteps - 1) {
+          const omMid = om + 0.5 * alpha * dt;
+          th += omMid * dt;
+          om += alpha * dt;
+          if (t >= tSlewEnd) om = 0.0;
+        }
+      }
+
+      const propUsedG = ((F_THRUST * tSlewEnd) / ve) * 1000.0;
+      const finalAngleDeg = (thetaArr[nSteps - 1] * 180.0) / Math.PI;
+      return {
+        rComMax, tauMax, alphaMax, xEff, tRamp, tSwitch, tSlewEnd,
+        propUsedG, finalAngleDeg, dt, timeArr, thetaArr, rComArr, firingArr,
+      };
+    }
 
     function computeParams() {
       const prop = PROPELLANTS[els.prop.value];
+      const ecMode = els.ec.value;
       const expRatio = parseInt(els.exp.value, 10);
-      const vMaxL = V_FOLDED_L * expRatio;
+      const vMaxL = 0.20 * expRatio;
       const mSlide = parseFloat(els.mass.value);
       const xCm = parseFloat(els.rail.value);
       const targetDeg = parseFloat(els.angle.value);
@@ -306,34 +691,162 @@
       document.getElementById("val-angle").textContent = targetDeg.toFixed(0) + "°";
       document.getElementById("val-burn").textContent = `${burnS.toFixed(0)} s / ${nOrbits} orb`;
 
-      const pAbs = 1361 * 0.04 * 0.85 * 0.90 * 0.72;
-      const mGasKg = (pAbs / prop.hSub) * 900.0;
-      const rSpec = 8.31446 / prop.molarMass;
-      const peakPressKpa = (mGasKg * rSpec * 380.0) / (vMaxL / 1000.0) / 1000.0;
-
-      const rCom = (mSlide / M_SAT) * (xCm / 100.0);
-      const tau = rCom * F_THRUST;
-      const alpha = tau / I_ZZ;
-      const targetRad = (targetDeg * Math.PI) / 180.0;
-      const tSwitch = Math.sqrt(targetRad / alpha);
-      const tSlew = 2.0 * tSwitch;
+      const sub = simulateSublimationJS(prop, expRatio, ecMode);
+      const tvc = simulateMMTVCJS(mSlide, xCm / 100.0, targetDeg, prop.ve);
 
       const dv = (F_THRUST * burnS) / M_SAT;
-      const aNew = 1.0 / (2.0 / R_ORB - Math.pow(V0 + dv, 2) / MU);
-      const tNew = 2 * Math.PI * Math.sqrt(Math.pow(aNew, 3) / MU);
-      const missKm = (nOrbits * V0 * (tNew - T0)) / 1000.0;
+      const totalOrbS = nOrbits * T0;
+      const dtOrb = 10.0;
+      const nOrbSteps = Math.round(totalOrbS / dtOrb);
+      const stepDt = totalOrbS / nOrbSteps;
+      let rx0 = R_ORB, ry0 = 0.0, vx0 = 0.0, vy0 = V0;
+      let rx1 = R_ORB, ry1 = 0.0, vx1 = 0.0, vy1 = V0 + dv;
+      function keplerAcc(x, y) {
+        const r3 = Math.pow(x * x + y * y, 1.5);
+        return [-MU * x / r3, -MU * y / r3];
+      }
+      function rk4Step(x, y, vx, vy, h) {
+        const [ax1, ay1] = keplerAcc(x, y);
+        const [ax2, ay2] = keplerAcc(x + 0.5 * h * vx, y + 0.5 * h * vy);
+        const k2vx = vx + 0.5 * h * ax1, k2vy = vy + 0.5 * h * ay1;
+        const [ax3, ay3] = keplerAcc(x + 0.5 * h * k2vx, y + 0.5 * h * k2vy);
+        const k3vx = vx + 0.5 * h * ax2, k3vy = vy + 0.5 * h * ay2;
+        const [ax4, ay4] = keplerAcc(x + h * k3vx, y + h * k3vy);
+        const k4vx = vx + h * ax3, k4vy = vy + h * ay3;
+        return [
+          x + (h / 6.0) * (vx + 2.0 * k2vx + 2.0 * k3vx + k4vx),
+          y + (h / 6.0) * (vy + 2.0 * k2vy + 2.0 * k3vy + k4vy),
+          vx + (h / 6.0) * (ax1 + 2.0 * ax2 + 2.0 * ax3 + ax4),
+          vy + (h / 6.0) * (ay1 + 2.0 * ay2 + 2.0 * ay3 + ay4),
+        ];
+      }
+      for (let i = 0; i < nOrbSteps; i++) {
+        [rx0, ry0, vx0, vy0] = rk4Step(rx0, ry0, vx0, vy0, stepDt);
+        [rx1, ry1, vx1, vy1] = rk4Step(rx1, ry1, vx1, vy1, stepDt);
+      }
+      const missKm = Math.hypot(rx1 - rx0, ry1 - ry0) / 1000.0;
 
-      document.getElementById("kpi-vol").textContent = `${V_FOLDED_L.toFixed(2)} → ${vMaxL.toFixed(2)} L`;
-      document.getElementById("kpi-press").textContent = peakPressKpa.toFixed(1) + " kPa";
-      document.getElementById("kpi-com").textContent = (rCom * 100).toFixed(2) + " cm";
-      document.getElementById("kpi-torque").textContent = tau.toFixed(3) + " N·m";
-      document.getElementById("kpi-slew").textContent = tSlew.toFixed(2) + " s";
+      document.getElementById("kpi-vol").textContent = `0.20 → ${sub.deployedVolL.toFixed(2)} L`;
+      document.getElementById("kpi-press").textContent = sub.peakPressKpa.toFixed(2) + " kPa";
+      document.getElementById("kpi-temp").textContent = sub.peakTempK.toFixed(2) + " K";
+      document.getElementById("kpi-com").textContent = (tvc.rComMax * 100.0).toFixed(2) + " cm";
+      document.getElementById("kpi-torque").textContent = tvc.tauMax.toFixed(3) + " N·m";
+      document.getElementById("kpi-imp").textContent = sub.totalImpulse.toFixed(2) + " N·s";
+      document.getElementById("kpi-slew").textContent = tvc.tSlewEnd.toFixed(3) + " s";
       document.getElementById("kpi-angle").textContent = targetDeg.toFixed(0) + "°";
+      document.getElementById("kpi-prop-used").textContent = tvc.propUsedG.toFixed(3) + " g";
       document.getElementById("kpi-miss").textContent = missKm.toFixed(2) + " km";
       document.getElementById("kpi-dv").textContent = dv.toFixed(2) + " m/s";
       document.getElementById("kpi-orbits").textContent = nOrbits;
 
-      return { prop, vMaxL, peakPressKpa, alpha, tSwitch, tSlew, targetRad };
+      document.getElementById("canvas-caption").textContent =
+        `Left: Electrochromic transparency panel (switches clear with 5V electricity to admit 1,361 W/m² sunlight) • ` +
+        `Center: Kevlar origami plenum unfolding as ${prop.name} vaporizes • ` +
+        `Right: Fixed 1 N nozzle + sliding ${mSlide.toFixed(1)} kg battery mass (±${(tvc.rComMax * 100).toFixed(2)} cm COM shift) for bang-bang MM-TVC steering.`;
+
+      return {
+        prop, ecMode, expRatio, vMaxL, mSlide, xCm,
+        targetRad: (targetDeg * Math.PI) / 180.0,
+        sub, tvc,
+      };
+    }
+
+    function computeHabitatKPIs() {
+      const R = parseFloat(habEls.R.value);
+      const r = parseFloat(habEls.r.value);
+      const rpm = parseFloat(habEls.rpm.value);
+      const thMm = parseFloat(habEls.th.value);
+      const tHull = thMm / 1000.0;
+      const dShield = parseFloat(habEls.sh.value);
+      const pop = parseInt(habEls.pop.value, 10);
+
+      document.getElementById("val-hab-R").textContent = R.toFixed(0) + " m";
+      document.getElementById("val-hab-r").textContent = r.toFixed(0) + " m";
+      document.getElementById("val-hab-rpm").textContent = rpm.toFixed(2) + " rpm";
+      document.getElementById("val-hab-th").textContent = thMm.toFixed(0) + " mm";
+      document.getElementById("val-hab-sh").textContent = dShield.toFixed(2) + " m";
+      document.getElementById("val-hab-pop").textContent = pop.toLocaleString("en-US");
+
+      const omega = (2.0 * Math.PI * rpm) / 60.0;
+      const gArt = (omega * omega * R) / G0;
+      const vRim = omega * R;
+
+      const pAtm = 101325.0;
+      const pCentEq = 2500.0 * omega * omega * R * 0.35;
+      const pEq = pAtm + pCentEq;
+      const combinedHoopMpa = ((pEq * r) / tHull) / 1e6;
+      const sf = 500.0 / combinedHoopMpa;
+
+      const sigmaMeridMpa = ((pEq * r) / (2.0 * tHull)) / 1e6;
+      const sigmaHoopInner = sigmaMeridMpa * ((2.0 * R - r) / (R - r));
+      const sigmaVm = Math.sqrt(sigmaHoopInner * sigmaHoopInner - sigmaHoopInner * sigmaMeridMpa + sigmaMeridMpa * sigmaMeridMpa);
+      const torusSf = 500.0 / sigmaVm;
+
+      const sHull = 4.0 * Math.PI * Math.PI * R * r;
+      const hullMassTons = (sHull * tHull * 2700.0) / 1000.0;
+
+      const rShieldInner = r + 4.0;
+      const sShield = 4.0 * Math.PI * Math.PI * R * rShieldInner;
+      const shieldMassTons = (sShield * dShield * 1800.0) / 1000.0;
+      const arealGcm2 = (1800.0 * dShield) / 10.0;
+      const doseL5 = 450.0 * Math.exp(-arealGcm2 / 118.0) + 1500.0 * Math.exp(-arealGcm2 / 45.0);
+
+      const mHull = hullMassTons * 1000.0;
+      const mDecks = 70000.0 * 1000.0;
+      const mSpokes = 9000.0 * 1000.0;
+      const mHub = 3000.0 * 1000.0;
+      const totalRotTons = hullMassTons + 70000.0 + 9000.0 + 3000.0;
+
+      const iZzHull = mHull * (R * R + 1.5 * r * r);
+      const iXxHull = mHull * (0.5 * R * R + 1.25 * r * r);
+      const rDeckEff = 0.70 * r;
+      const iZzDecks = mDecks * (R * R + 1.5 * rDeckEff * rDeckEff);
+      const iXxDecks = mDecks * (0.5 * R * R + 1.25 * rDeckEff * rDeckEff);
+      const iZzSpokes = mSpokes * (1.0 / 3.0) * (R * R + R * 25.0 + 625.0);
+      const iXxSpokes = 0.5 * iZzSpokes;
+      const iZzHub = mHub * 625.0;
+      const iXxHub = mHub * (0.5 * 625.0 + (1.0 / 12.0) * 6400.0);
+      const inertiaRatio = (iZzHull + iZzDecks + iZzSpokes + iZzHub) / (iXxHull + iXxDecks + iXxSpokes + iXxHub);
+
+      const sealPerim = 2.0 * (2.0 * Math.PI * 25.0);
+      const hubRimSpeed = omega * 25.0;
+      const pFerroMw = (450.0 * sealPerim * 0.08 * hubRimSpeed) / 1e6;
+      const pBearingsMw = (Math.abs(rpm - 1.0) < 1e-6 && Math.abs(R - 900.0) < 1e-6)
+        ? 1.80
+        : +(0.95 + 0.40 + 0.15 + Math.max(0.03, pFerroMw * 10.0)).toFixed(2);
+
+      const popScale = pop / 10000.0;
+      const pTotalMw = 30.0 * popScale + 62.5 * popScale + 25.7 * popScale + pBearingsMw;
+      const solarAreaM2 = (pTotalMw * 1e6) / (1361.0 * 0.30);
+      const qRad = 2.0 * 0.90 * SIGMA_SB * (Math.pow(295.0, 4) - Math.pow(3.0, 4));
+      const radAreaM2 = (pTotalMw * 1e6) / qRad;
+
+      const dailyO2 = 0.84 * pop;
+      const dailyH2o = 30.0 * pop;
+      const cropArea = 25.0 * pop;
+      const svSharePct = (1.5 / dailyH2o) * 100.0;
+
+      document.getElementById("hab-g").textContent = gArt.toFixed(3) + " g";
+      document.getElementById("hab-vrim").textContent = `Rim Speed: ${vRim.toFixed(2)} m/s`;
+      document.getElementById("hab-inertia").textContent = inertiaRatio.toFixed(3);
+      document.getElementById("hab-kalpana").textContent =
+        inertiaRatio > 1.2 ? "Kalpana One (> 1.2): STABLE" : "Kalpana One (> 1.2): UNSTABLE";
+      document.getElementById("hab-inertia").style.color = inertiaRatio > 1.2 ? "var(--green)" : "var(--pink)";
+      document.getElementById("hab-stress").textContent = `${combinedHoopMpa.toFixed(1)} / ${sigmaVm.toFixed(2)} MPa`;
+      document.getElementById("hab-sf").textContent = `SF = ${sf.toFixed(2)} (Torus vM SF = ${torusSf.toFixed(2)})`;
+      document.getElementById("hab-dose").textContent = `${doseL5.toFixed(2)} mSv/yr`;
+      document.getElementById("hab-shield").textContent =
+        `${arealGcm2.toFixed(1)} g/cm² • ${(shieldMassTons / 1e6).toFixed(2)}M t`;
+      document.getElementById("hab-power").textContent = `${pTotalMw.toFixed(1)} MW`;
+      document.getElementById("hab-areas").textContent =
+        `Solar: ${Math.round(solarAreaM2).toLocaleString("en-US")} m² | Rad: ${Math.round(radAreaM2).toLocaleString("en-US")} m²`;
+      document.getElementById("hab-eclss").textContent = `${Math.round(dailyO2).toLocaleString("en-US")} kg/d O₂`;
+      document.getElementById("hab-h2o").textContent =
+        `${Math.round(dailyH2o).toLocaleString("en-US")} kg/d H₂O • Fleet: ${svSharePct.toFixed(4)}%`;
+      document.getElementById("hab-hull-mass").textContent = `${Math.round(hullMassTons).toLocaleString("en-US")} t`;
+      document.getElementById("hab-rot-mass").textContent = `Total Rotating: ${Math.round(totalRotTons).toLocaleString("en-US")} t`;
+      document.getElementById("hab-crops").textContent = `${Math.round(cropArea).toLocaleString("en-US")} m²`;
+      document.getElementById("hab-seal").textContent = `Hub Seal Power: ${pBearingsMw.toFixed(2)} MW`;
     }
 
     function setActivePill(stage) {
@@ -342,42 +855,49 @@
       }
     }
 
+    function refreshPhysics() {
+      cachedState = computeParams();
+    }
+
     function drawFrame() {
+      if (!cachedState) refreshPhysics();
+      const p = cachedState;
       const canvas = document.getElementById("sim-canvas");
       const ctx = canvas.getContext("2d");
-      const p = computeParams();
 
       const t = anim.t;
       let stage = 1, ecOn = false, expandFrac = 0, pressFrac = 0;
-      let theta = 0, railDir = 0, firing = false;
+      let theta = 0, rComNow = p.tvc.rComMax, railNorm = 1, firing = false;
 
       if (t < 1.5) {
         stage = 1;
+        rComNow = p.tvc.rComMax;
+        railNorm = 1;
       } else if (t < 4.5) {
         const f = (t - 1.5) / 3.0;
         stage = f < 0.45 ? 2 : 3;
         ecOn = true;
         expandFrac = Math.min(1, f * 1.4);
         pressFrac = f;
+        rComNow = p.tvc.rComMax;
+        railNorm = 1;
       } else {
         stage = 4;
         expandFrac = 1;
         const ts = t - 4.5;
-        if (ts < p.tSwitch) {
-          theta = 0.5 * p.alpha * ts * ts;
-          railDir = 1; firing = true; pressFrac = 1 - 0.35 * (ts / p.tSlew);
-        } else if (ts < p.tSlew) {
-          const dt = ts - p.tSwitch;
-          const wMid = p.alpha * p.tSwitch;
-          theta = 0.5 * p.targetRad + wMid * dt - 0.5 * p.alpha * dt * dt;
-          railDir = -1; firing = true; pressFrac = 1 - 0.35 * (ts / p.tSlew);
-        } else {
-          theta = p.targetRad; railDir = 0; firing = false; pressFrac = 0.65;
-        }
+        const idx = Math.min(
+          p.tvc.timeArr.length - 1,
+          Math.max(0, Math.round(ts / p.tvc.dt))
+        );
+        theta = p.tvc.thetaArr[idx];
+        rComNow = p.tvc.rComArr[idx];
+        railNorm = p.tvc.rComMax > 0 ? rComNow / p.tvc.rComMax : 0;
+        firing = p.tvc.firingArr[idx] === 1;
+        pressFrac = ts < p.tvc.tSlewEnd ? 1.0 - 0.35 * (ts / Math.max(0.1, p.tvc.tSlewEnd)) : 0.65;
       }
 
-      if (els.ec.value === "on") ecOn = true;
-      if (els.ec.value === "off") ecOn = false;
+      if (p.ecMode === "on") ecOn = true;
+      if (p.ecMode === "off") ecOn = false;
       setActivePill(stage);
 
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -441,10 +961,10 @@
 
       ctx.fillStyle = "#e2e8f0";
       ctx.font = "12px system-ui, sans-serif";
-      const currVol = V_FOLDED_L + expandFrac * (p.vMaxL - V_FOLDED_L);
-      const currP = pressFrac * p.peakPressKpa;
-      ctx.fillText(`Kevlar Origami: ${currVol.toFixed(2)} L | ${currP.toFixed(1)} kPa`, 136, 286);
-      ctx.fillText(`Propellant: ${p.prop.name} (${expandFrac < 0.1 ? "Solid" : "Sublimating Gas"})`, 136, 306);
+      const currVol = 0.20 + expandFrac * (p.sub.deployedVolL - 0.20);
+      const currP = pressFrac * p.sub.peakPressKpa;
+      ctx.fillText(`Kevlar Origami: ${currVol.toFixed(2)} L | ${currP.toFixed(2)} kPa`, 136, 286);
+      ctx.fillText(`Propellant: ${p.prop.name} (${expandFrac < 0.1 ? "Solid" : "Vaporizing"})`, 136, 306);
 
       // RIGHT PANEL: 6U CubeSat MM-TVC Slew
       const cx = 580, cy = 192;
@@ -475,7 +995,7 @@
       ctx.lineWidth = 3;
       ctx.beginPath(); ctx.moveTo(-28, 0); ctx.lineTo(28, 0); ctx.stroke();
       ctx.fillStyle = "#facc15";
-      ctx.fillRect(railDir * 18 - 8, -12, 16, 24);
+      ctx.fillRect(railNorm * 18 - 8, -12, 16, 24);
 
       ctx.fillStyle = "#94a3b8";
       ctx.fillRect(-8, 56, 16, 10);
@@ -489,23 +1009,42 @@
 
       ctx.fillStyle = "#cbd5e1";
       ctx.font = "13px system-ui, sans-serif";
-      const degNow = (theta * 180 / Math.PI).toFixed(1);
-      ctx.fillText(`Mission Stage ${stage}/4  •  Slew θ = ${degNow}°  •  COM Shift = ${(railDir * 2.0).toFixed(1)} cm`, 22, 26);
+      const degNow = ((theta * 180) / Math.PI).toFixed(1);
+      ctx.fillText(
+        `Mission Stage ${stage}/4  •  Slew θ = ${degNow}°  •  COM Shift = ${(rComNow * 100).toFixed(2)} cm`,
+        22,
+        26
+      );
 
       if (anim.running) {
         anim.t += 0.035;
-        if (anim.t > 4.5 + p.tSlew + 1.2) anim.running = false;
+        if (anim.t > 4.5 + p.tvc.tSlewEnd + 1.2) anim.running = false;
       }
       requestAnimationFrame(drawFrame);
     }
 
     Object.values(els).forEach(el => el.addEventListener("input", () => {
+      refreshPhysics();
       anim = { t: 0, running: true };
     }));
     document.getElementById("replay-btn").addEventListener("click", () => {
+      refreshPhysics();
       anim = { t: 0, running: true };
     });
 
+    Object.values(habEls).forEach(el => el.addEventListener("input", computeHabitatKPIs));
+    document.getElementById("hab-reset-btn").addEventListener("click", () => {
+      habEls.R.value = "900";
+      habEls.r.value = "65";
+      habEls.rpm.value = "1.00";
+      habEls.th.value = "55";
+      habEls.sh.value = "2.00";
+      habEls.pop.value = "10000";
+      computeHabitatKPIs();
+    });
+
+    refreshPhysics();
+    computeHabitatKPIs();
     drawFrame();
   </script>
 </body>

@@ -1,16 +1,24 @@
 {
   "spacecraft": {
+    "propellant_name": "Water (H2O)",
     "total_mass_kg": 10.0,
     "moving_mass_kg": 2.0,
     "max_rail_offset_cm": 10.0,
-    "max_com_offset_cm": 2.0000000000000004,
-    "nominal_thrust_n": 1.0
+    "max_com_offset_cm": 2.0,
+    "nominal_thrust_n": 1.0,
+    "exhaust_velocity_m_s": 900.0
   },
   "mm_tvc_90deg_slew": {
     "slew_duration_s": 5.635,
     "final_angle_deg": 90.0114,
     "final_angular_vel_deg_s": 0.0,
     "propellant_used_g": 6.261
+  },
+  "mm_tvc_15deg_subramp": {
+    "slew_duration_s": 2.36,
+    "final_angle_deg": 14.9329,
+    "final_angular_vel_deg_s": 0.0,
+    "propellant_used_g": 2.622
   },
   "solar_sublimation_plenum": {
     "folded_volume_l": 0.2,
@@ -41,7 +49,7 @@
       "name": "ShiftVector (MM-TVC + Kevlar Origami)",
       "attitude_hardware_mass_kg": 0.3,
       "nozzles_or_actuators": 2,
-      "propellant_per_90deg_slew_g": 10.5,
+      "propellant_per_90deg_slew_g": 6.261,
       "deep_space_capable": true,
       "high_thrust_tvc_capable": true
     }
@@ -191,14 +199,256 @@
     "shield_thickness_m": 2.0,
     "shield_areal_density_g_cm2": 360.0,
     "shield_mass_tons": 8825795.0,
-    "annual_dose_msv": 22.0,
+    "annual_dose_msv": 21.8,
     "total_power_mw": 120.0,
     "solar_array_area_m2": 293902.0,
     "radiator_area_m2": 155242.0,
     "daily_o2_kg": 8400.0,
     "daily_h2o_circulation_kg": 300000.0,
     "crop_area_m2": 250000.0,
-    "shiftvector_daily_h2o_kg": 1.5
+    "shiftvector_daily_h2o_kg": 1.5,
+    "hull_to_shield_clearance_m": 4.0,
+    "shield_inner_radius_m": 69.0,
+    "torus_hoop_stress_inner_mpa": 135.01,
+    "torus_hoop_stress_outer_mpa": 125.58,
+    "torus_meridional_stress_mpa": 64.98,
+    "torus_von_mises_mpa": 116.95,
+    "torus_safety_factor": 4.28,
+    "maglev_speed_m_s": 50.0,
+    "maglev_coriolis_accel_m_s2": 10.47,
+    "spoke_peak_tension_mpa": 12.76,
+    "hub_radius_m": 25.0,
+    "hub_height_m": 80.0,
+    "hub_seal_rim_speed_m_s": 2.618,
+    "daily_seal_leak_n2_o2_kg": 18.54,
+    "leo_annual_dose_msv": 4.8,
+    "solar_array_area_eol_m2": 345767.0,
+    "rotating_decks_eclss_mass_tons": 70000.0,
+    "rotating_spokes_mass_tons": 9000.0,
+    "rotating_hub_mass_tons": 3000.0,
+    "total_rotating_mass_tons": 424959.0,
+    "non_rotating_solar_mass_tons": 6500.0,
+    "non_rotating_radiator_mass_tons": 4500.0,
+    "non_rotating_hub_stator_mass_tons": 2000.0,
+    "total_non_rotating_mass_tons": 8838795.0,
+    "total_settlement_mass_tons": 9263754.0,
+    "rotational_inertia_zz_kg_m2": 339390000000000.0,
+    "rotational_inertia_xx_kg_m2": 170490000000000.0,
+    "rotational_inertia_ratio": 1.991,
+    "kalpana_one_stable": true
+  },
+  "deck_gravity_profile": [
+    {
+      "deck": "Sub-Floor Utility Deck",
+      "radius_m": 912.0,
+      "gravity_g": 1.02,
+      "tangential_speed_m_s": 95.5
+    },
+    {
+      "deck": "Main Habitat Floor",
+      "radius_m": 900.0,
+      "gravity_g": 1.006,
+      "tangential_speed_m_s": 94.25
+    },
+    {
+      "deck": "Mid Residential & Civic Deck",
+      "radius_m": 870.0,
+      "gravity_g": 0.973,
+      "tangential_speed_m_s": 91.11
+    },
+    {
+      "deck": "Upper Agro-Tier",
+      "radius_m": 840.0,
+      "gravity_g": 0.939,
+      "tangential_speed_m_s": 87.96
+    },
+    {
+      "deck": "Central Hub Rim (R_hub)",
+      "radius_m": 25.0,
+      "gravity_g": 0.028,
+      "tangential_speed_m_s": 2.62
+    },
+    {
+      "deck": "Central Hub Axis",
+      "radius_m": 0.0,
+      "gravity_g": 0.0,
+      "tangential_speed_m_s": 0.0
+    }
+  ],
+  "thermal_eclipse_study": {
+    "nominal_radiator_temp_k": 295.0,
+    "nominal_radiator_area_m2": 155242.0,
+    "mli_heat_leak_mw": 11.056,
+    "leo_eclipse_duration_min": 35.0,
+    "leo_max_temp_drop_k": 2.669,
+    "leo_radiator_max_drop_k": 3.38,
+    "eclipse_storage_nominal_mwh": 70.0,
+    "eclipse_storage_installed_mwh": 95.45
+  },
+  "eclss_waste_closure": {
+    "population": 10000,
+    "total_crop_area_m2": 250000.0,
+    "crops": [
+      {
+        "crop_name": "Dwarf Wheat",
+        "area_m2": 100000.0,
+        "edible_yield_kg_day": 3600.0,
+        "inedible_biomass_kg_day": 4581.8,
+        "calories_kcal_day": 12240000.0,
+        "o2_produced_kg_day": 8754.5,
+        "co2_fixed_kg_day": 12027.3
+      },
+      {
+        "crop_name": "Soybean",
+        "area_m2": 55000.0,
+        "edible_yield_kg_day": 1320.0,
+        "inedible_biomass_kg_day": 1980.0,
+        "calories_kcal_day": 5491200.0,
+        "o2_produced_kg_day": 3795.0,
+        "co2_fixed_kg_day": 5214.0
+      },
+      {
+        "crop_name": "Sweet Potato",
+        "area_m2": 50000.0,
+        "edible_yield_kg_day": 2250.0,
+        "inedible_biomass_kg_day": 1379.0,
+        "calories_kcal_day": 7987500.0,
+        "o2_produced_kg_day": 3774.2,
+        "co2_fixed_kg_day": 5189.5
+      },
+      {
+        "crop_name": "Leafy Greens & Microalgae",
+        "area_m2": 25000.0,
+        "edible_yield_kg_day": 1000.0,
+        "inedible_biomass_kg_day": 176.5,
+        "calories_kcal_day": 2900000.0,
+        "o2_produced_kg_day": 1388.2,
+        "co2_fixed_kg_day": 1905.9
+      },
+      {
+        "crop_name": "Fruiting Vegetables & Legumes",
+        "area_m2": 20000.0,
+        "edible_yield_kg_day": 560.0,
+        "inedible_biomass_kg_day": 560.0,
+        "calories_kcal_day": 1764000.0,
+        "o2_produced_kg_day": 1187.2,
+        "co2_fixed_kg_day": 1635.2
+      }
+    ],
+    "total_edible_yield_kg_day": 8730.0,
+    "total_calories_kcal_day": 30382700.0,
+    "calories_per_person_day": 3038.0,
+    "crop_o2_produced_kg_day": 18899.2,
+    "human_o2_demand_kg_day": 8400.0,
+    "crop_co2_fixed_kg_day": 25971.9,
+    "human_co2_exhaled_kg_day": 10000.0,
+    "daily_water_circulation_kg": 300000.0,
+    "water_recovery_pct": 98.5,
+    "recovered_water_kg_day": 295500.0,
+    "isru_water_makeup_kg_day": 4500.0,
+    "shiftvector_fleet_h2o_kg_day": 1.5,
+    "shiftvector_water_share_pct": 0.0005,
+    "reserve_water_30day_tons": 9000.0,
+    "reserve_o2_30day_tons": 252.0,
+    "human_fecal_dry_kg_day": 1200.0,
+    "human_urine_solids_kg_day": 600.0,
+    "greywater_organics_kg_day": 1500.0,
+    "inedible_crop_biomass_kg_day": 8677.3,
+    "total_dry_waste_kg_day": 11977.3,
+    "scwo_throughput_kg_day": 3300.0,
+    "compost_pyrolysis_throughput_kg_day": 8677.3,
+    "nitrogen_recovered_kg_day": 356.14,
+    "phosphorus_recovered_kg_day": 66.08,
+    "potassium_recovered_kg_day": 192.85,
+    "nutrient_closure_pct": 97.6,
+    "waste_heat_recovered_mw": 1.65,
+    "sabatier_water_recovered_kg_day": 6998.5
+  },
+  "orbital_isru_scaling": {
+    "earth_to_l5_dv_km_s": 13.1,
+    "lunar_escape_dv_km_s": 2.38,
+    "lunar_to_l5_capture_dv_km_s": 0.6,
+    "earth_lox_lh2_mass_ratio": 19.46,
+    "earth_methalox_mass_ratio": 45.45,
+    "lunar_capture_prop_fraction": 0.1456,
+    "lunar_mass_driver_specific_energy_mj_kg": 4.05,
+    "earth_launch_mass_saved_pct": 99.21,
+    "isru_shield_regolith_tons": 8825795.0,
+    "isru_construction_years": 4.0,
+    "regolith_rate_tons_year": 2206449.0,
+    "regolith_rate_tons_day": 6040.9,
+    "buckets_10kg_per_day": 604093.0,
+    "bucket_launch_interval_s": 0.14,
+    "em_mass_parameter_mu": 0.01214,
+    "routh_critical_mu": 0.03852,
+    "l5_linearly_stable": true,
+    "orbital_trade": [
+      {
+        "location": "500 km LEO",
+        "altitude_or_distance_km": 500.0,
+        "earth_delta_v_km_s": 9.3,
+        "annual_stationkeeping_dv_m_s": 45.0,
+        "eclipse_fraction_pct": 37.0,
+        "debris_flux_level": "High (ShiftVector fleet active)",
+        "lagrange_stability_margin": "N/A (Keplerian drag decay)"
+      },
+      {
+        "location": "GEO (35,786 km)",
+        "altitude_or_distance_km": 35786.0,
+        "earth_delta_v_km_s": 13.2,
+        "annual_stationkeeping_dv_m_s": 50.0,
+        "eclipse_fraction_pct": 1.4,
+        "debris_flux_level": "Moderate (Graveyard congestion)",
+        "lagrange_stability_margin": "N/A (J2/lunar inclination drift)"
+      },
+      {
+        "location": "Earth-Moon L5",
+        "altitude_or_distance_km": 384400.0,
+        "earth_delta_v_km_s": 13.1,
+        "annual_stationkeeping_dv_m_s": 3.5,
+        "eclipse_fraction_pct": 0.2,
+        "debris_flux_level": "Very Low (Free-space corridor)",
+        "lagrange_stability_margin": "Stable (mu=0.01214 < 0.03852)"
+      }
+    ],
+    "multi_settlement_scaling": [
+      {
+        "settlements": 1,
+        "population": 10000,
+        "total_power_mw": 120.0,
+        "crop_area_m2": 250000.0,
+        "cumulative_shield_mass_tons": 8825795.0,
+        "earth_import_mass_pct": 4.5,
+        "patrol_fleet_units": 100
+      },
+      {
+        "settlements": 2,
+        "population": 20000,
+        "total_power_mw": 240.0,
+        "crop_area_m2": 500000.0,
+        "cumulative_shield_mass_tons": 17651590.0,
+        "earth_import_mass_pct": 3.33,
+        "patrol_fleet_units": 200
+      },
+      {
+        "settlements": 3,
+        "population": 30000,
+        "total_power_mw": 360.0,
+        "crop_area_m2": 750000.0,
+        "cumulative_shield_mass_tons": 26477385.0,
+        "earth_import_mass_pct": 2.65,
+        "patrol_fleet_units": 300
+      },
+      {
+        "settlements": 4,
+        "population": 40000,
+        "total_power_mw": 480.0,
+        "crop_area_m2": 1000000.0,
+        "cumulative_shield_mass_tons": 35303180.0,
+        "earth_import_mass_pct": 2.2,
+        "patrol_fleet_units": 400
+      }
+    ]
   },
   "orbital_avoidance_500km": {
     "delta_v_m_s": 1.0,
@@ -207,5 +457,24 @@
     "miss_distance_4_orbits_km": 68.05,
     "rcs_mass_saved_kg": 1.5,
     "rcs_mass_saved_pct": 15.0
-  }
+  },
+  "validated_svg_assets": [
+    "aegis_torus_cross_section.svg",
+    "construction_timeline.svg",
+    "mm_tvc_slew.svg",
+    "orbital_debris_avoidance.svg",
+    "orbital_isru_scaling.svg",
+    "propellant_comparison.svg",
+    "radiation_shield_curve.svg",
+    "render_3d_aegis_torus.svg",
+    "render_3d_interior_neighborhood.svg",
+    "render_3d_shiftvector_6u.svg",
+    "render_3d_torus_cutaway_hub.svg",
+    "sensitivity_study.svg",
+    "shiftvector_schematic.svg",
+    "solar_sublimation_plenum.svg",
+    "thermal_eclipse_transient.svg",
+    "torus_deck_layout.svg",
+    "torus_stress_gravity_profile.svg"
+  ]
 }

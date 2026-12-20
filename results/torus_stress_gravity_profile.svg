@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="420" viewBox="0 0 920 420" style="background:#0f172a;font-family:system-ui,sans-serif;">
+<text x="460.0" y="28" fill="#f8fafc" font-size="16" font-weight="700" text-anchor="middle">Al-Li 2195 Toroidal Membrane Stress vs. Thickness &amp; Radial Spoke Tension Profile</text>
+<text x="251.5" y="66.0" fill="#e2e8f0" font-size="13" font-weight="600" text-anchor="middle">Shell Stress vs. Effective Thickness (t_eff)</text>
+<line x1="74.0" y1="76.0" x2="74.0" y2="354.0" stroke="#1e293b" stroke-width="1"/>
+<text x="74.0" y="372.0" fill="#94a3b8" font-size="10.5" text-anchor="middle">35</text>
+<line x1="74.0" y1="76.0" x2="429.0" y2="76.0" stroke="#1e293b" stroke-width="1"/>
+<text x="66.0" y="80.0" fill="#94a3b8" font-size="10.5" text-anchor="end">243.7</text>
+<line x1="145.0" y1="76.0" x2="145.0" y2="354.0" stroke="#1e293b" stroke-width="1"/>
+<text x="145.0" y="372.0" fill="#94a3b8" font-size="10.5" text-anchor="middle">46</text>
+<line x1="74.0" y1="131.6" x2="429.0" y2="131.6" stroke="#1e293b" stroke-width="1"/>
+<text x="66.0" y="135.6" fill="#94a3b8" font-size="10.5" text-anchor="end">199.6</text>
+<line x1="216.0" y1="76.0" x2="216.0" y2="354.0" stroke="#1e293b" stroke-width="1"/>
+<text x="216.0" y="372.0" fill="#94a3b8" font-size="10.5" text-anchor="middle">57</text>
+<line x1="74.0" y1="187.2" x2="429.0" y2="187.2" stroke="#1e293b" stroke-width="1"/>
+<text x="66.0" y="191.2" fill="#94a3b8" font-size="10.5" text-anchor="end">155.5</text>
+<line x1="287.0" y1="76.0" x2="287.0" y2="354.0" stroke="#1e293b" stroke-width="1"/>
+<text x="287.0" y="372.0" fill="#94a3b8" font-size="10.5" text-anchor="middle">68</text>
+<line x1="74.0" y1="242.8" x2="429.0" y2="242.8" stroke="#1e293b" stroke-width="1"/>
+<text x="66.0" y="246.8" fill="#94a3b8" font-size="10.5" text-anchor="end">111.4</text>
+<line x1="358.0" y1="76.0" x2="358.0" y2="354.0" stroke="#1e293b" stroke-width="1"/>
+<text x="358.0" y="372.0" fill="#94a3b8" font-size="10.5" text-anchor="middle">79</text>
+<line x1="74.0" y1="298.4" x2="429.0" y2="298.4" stroke="#1e293b" stroke-width="1"/>
+<text x="66.0" y="302.4" fill="#94a3b8" font-size="10.5" text-anchor="end">67.3</text>
+<line x1="429.0" y1="76.0" x2="429.0" y2="354.0" stroke="#1e293b" stroke-width="1"/>
+<text x="429.0" y="372.0" fill="#94a3b8" font-size="10.5" text-anchor="middle">90</text>
+<line x1="74.0" y1="354.0" x2="429.0" y2="354.0" stroke="#1e293b" stroke-width="1"/>
+<text x="66.0" y="358.0" fill="#94a3b8" font-size="10.5" text-anchor="end">23.3</text>
+<rect x="74.0" y="76.0" width="355.0" height="278.0" fill="none" stroke="#475569" stroke-width="1.5"/>
+<line x1="203.1" y1="76.0" x2="203.1" y2="354.0" stroke="#facc15" stroke-width="1.5" stroke-dasharray="5,4"/>
+<text x="208.1" y="346.0" fill="#facc15" font-size="9.5" font-weight="600" text-anchor="start">Baseline 55 mm</text>
+<polyline fill="none" stroke="#38bdf8" stroke-width="2.4" points="74.00,125.79 90.14,142.96 106.27,157.98 122.41,171.24 138.55,183.02 154.68,193.56 170.82,203.05 186.95,211.64 203.09,219.44 219.23,226.57 235.36,233.10 251.50,239.11 267.64,244.66 283.77,249.79 299.91,254.56 316.05,259.00 332.18,263.15 348.32,267.02 364.45,270.66 380.59,274.07 396.73,277.29 412.86,280.31 429.00,283.18"/>
+<line x1="84.0" y1="88.0" x2="102.0" y2="88.0" stroke="#38bdf8" stroke-width="2.8"/>
+<text x="107.0" y="92.0" fill="#e2e8f0" font-size="10.5">Combined Hoop σ_comb</text>
+<polyline fill="none" stroke="#f472b6" stroke-width="2.4" points="74.00,151.56 90.14,167.01 106.27,180.53 122.41,192.46 138.55,203.06 154.68,212.55 170.82,221.09 186.95,228.82 203.09,235.84 219.23,242.25 235.36,248.13 251.50,253.54 267.64,258.53 283.77,263.15 299.91,267.45 316.05,271.44 332.18,275.17 348.32,278.66 364.45,281.93 380.59,285.00 396.73,287.90 412.86,290.62 429.00,293.20"/>
+<line x1="254.4" y1="88.0" x2="272.4" y2="88.0" stroke="#f472b6" stroke-width="2.8"/>
+<text x="277.4" y="92.0" fill="#e2e8f0" font-size="10.5">Inner Equator von Mises σ_vM</text>
+<polyline fill="none" stroke="#34d399" stroke-width="2.4" points="74.00,254.56 90.14,263.15 106.27,270.66 122.41,277.29 138.55,283.18 154.68,288.45 170.82,293.19 186.95,297.48 203.09,301.39 219.23,304.95 235.36,308.22 251.50,311.22 267.64,313.99 283.77,316.56 299.91,318.95 316.05,321.17 332.18,323.24 348.32,325.18 364.45,326.99 380.59,328.70 396.73,330.31 412.86,331.82 429.00,333.25"/>
+<line x1="84.0" y1="104.0" x2="102.0" y2="104.0" stroke="#34d399" stroke-width="2.8"/>
+<text x="107.0" y="108.0" fill="#e2e8f0" font-size="10.5">Meridional σ_θ</text>
+<text x="251.5" y="392.0" fill="#cbd5e1" font-size="11.5" text-anchor="middle">Effective Hull Thickness t_eff (mm)</text>
+<text x="22.0" y="215.0" fill="#cbd5e1" font-size="11.5" text-anchor="middle" transform="rotate(-90 22.0 215.0)">Stress (MPa)</text>
+<text x="707.5" y="66.0" fill="#e2e8f0" font-size="13" font-weight="600" text-anchor="middle">Maglev Radial Spoke Tension (25 m → 900 m)</text>
+<line x1="530.0" y1="76.0" x2="530.0" y2="354.0" stroke="#1e293b" stroke-width="1"/>
+<text x="530.0" y="372.0" fill="#94a3b8" font-size="10.5" text-anchor="middle">25</text>
+<line x1="530.0" y1="76.0" x2="885.0" y2="76.0" stroke="#1e293b" stroke-width="1"/>
+<text x="522.0" y="80.0" fill="#94a3b8" font-size="10.5" text-anchor="end">15.64</text>
+<line x1="601.0" y1="76.0" x2="601.0" y2="354.0" stroke="#1e293b" stroke-width="1"/>
+<text x="601.0" y="372.0" fill="#94a3b8" font-size="10.5" text-anchor="middle">200</text>
+<line x1="530.0" y1="131.6" x2="885.0" y2="131.6" stroke="#1e293b" stroke-width="1"/>
+<text x="522.0" y="135.6" fill="#94a3b8" font-size="10.5" text-anchor="end">12.42</text>
+<line x1="672.0" y1="76.0" x2="672.0" y2="354.0" stroke="#1e293b" stroke-width="1"/>
+<text x="672.0" y="372.0" fill="#94a3b8" font-size="10.5" text-anchor="middle">375</text>
+<line x1="530.0" y1="187.2" x2="885.0" y2="187.2" stroke="#1e293b" stroke-width="1"/>
+<text x="522.0" y="191.2" fill="#94a3b8" font-size="10.5" text-anchor="end">9.21</text>
+<line x1="743.0" y1="76.0" x2="743.0" y2="354.0" stroke="#1e293b" stroke-width="1"/>
+<text x="743.0" y="372.0" fill="#94a3b8" font-size="10.5" text-anchor="middle">550</text>
+<line x1="530.0" y1="242.8" x2="885.0" y2="242.8" stroke="#1e293b" stroke-width="1"/>
+<text x="522.0" y="246.8" fill="#94a3b8" font-size="10.5" text-anchor="end">6.00</text>
+<line x1="814.0" y1="76.0" x2="814.0" y2="354.0" stroke="#1e293b" stroke-width="1"/>
+<text x="814.0" y="372.0" fill="#94a3b8" font-size="10.5" text-anchor="middle">725</text>
+<line x1="530.0" y1="298.4" x2="885.0" y2="298.4" stroke="#1e293b" stroke-width="1"/>
+<text x="522.0" y="302.4" fill="#94a3b8" font-size="10.5" text-anchor="end">2.79</text>
+<line x1="885.0" y1="76.0" x2="885.0" y2="354.0" stroke="#1e293b" stroke-width="1"/>
+<text x="885.0" y="372.0" fill="#94a3b8" font-size="10.5" text-anchor="middle">900</text>
+<line x1="530.0" y1="354.0" x2="885.0" y2="354.0" stroke="#1e293b" stroke-width="1"/>
+<text x="522.0" y="358.0" fill="#94a3b8" font-size="10.5" text-anchor="end">-0.42</text>
+<rect x="530.0" y="76.0" width="355.0" height="278.0" fill="none" stroke="#475569" stroke-width="1.5"/>
+<line x1="530.0" y1="76.0" x2="530.0" y2="354.0" stroke="#34d399" stroke-width="1.5" stroke-dasharray="5,4"/>
+<text x="535.0" y="346.0" fill="#34d399" font-size="9.5" font-weight="600" text-anchor="start">Hub Root σ=12.8 MPa</text>
+<polyline fill="none" stroke="#a78bfa" stroke-width="2.4" points="530.00,125.79 540.14,126.27 550.29,127.07 560.43,128.19 570.57,129.64 580.71,131.40 590.86,133.48 601.00,135.88 611.14,138.61 621.29,141.65 631.43,145.02 641.57,148.70 651.71,152.71 661.86,157.03 672.00,161.68 682.14,166.64 692.29,171.93 702.43,177.54 712.57,183.46 722.71,189.71 732.86,196.28 743.00,203.17 753.14,210.38 763.29,217.91 773.43,225.76 783.57,233.93 793.71,242.42 803.86,251.23 814.00,260.36 824.14,269.81 834.29,279.59 844.43,289.68 854.57,300.09 864.71,310.83 874.86,321.88 885.00,333.25"/>
+<line x1="540.0" y1="88.0" x2="558.0" y2="88.0" stroke="#a78bfa" stroke-width="2.8"/>
+<text x="563.0" y="92.0" fill="#e2e8f0" font-size="10.5">Centrifugal + Cab Tension</text>
+<text x="707.5" y="392.0" fill="#cbd5e1" font-size="11.5" text-anchor="middle">Radial Coordinate r (m)</text>
+<text x="478.0" y="215.0" fill="#cbd5e1" font-size="11.5" text-anchor="middle" transform="rotate(-90 478.0 215.0)">Tensile Stress σ_spoke (MPa)</text>
+</svg>

@@ -1,4 +1,4 @@
-"""Solar-thermal iodine sublimation and origami plenum pressurization model."""
+"""Solar-thermal H2O / ammonium carbamate vaporization and origami plenum pressurization model."""
 
 from dataclasses import dataclass
 import numpy as np
@@ -29,7 +29,7 @@ class SublimationResult:
 
 
 class SolarSublimationSimulator:
-    """Models electrochromic solar heating, solid-to-gas sublimation, and burst release."""
+    """Models electrochromic solar heating, solid/ice vaporization, and burst release."""
 
     def __init__(self, config: CubeSatConfig | None = None) -> None:
         self.cfg = config or CubeSatConfig()
@@ -43,7 +43,7 @@ class SolarSublimationSimulator:
         """Simulate solar charging into the origami plenum followed by a burst burn.
 
         During charging, the electrochromic window is switched clear (high transmittance)
-        and the micro-valve is closed, accumulating sublimated I2 vapor in the
+        and the micro-valve is closed, accumulating H2O / ammonium carbamate vapor in the
         deployed origami plenum. During the burst phase, the window switches opaque
         and the valve opens to deliver thrust.
         """
@@ -62,7 +62,7 @@ class SolarSublimationSimulator:
         m_gas = 0.0
         t_curr = self.cfg.initial_temp_k
         total_impulse = 0.0
-        r_specific = GAS_CONSTANT_J_MOL_K / self.cfg.iodine_molar_mass_kg_mol
+        r_specific = GAS_CONSTANT_J_MOL_K / self.cfg.propellant_molar_mass_kg_mol
         v_folded = self.cfg.plenum_folded_volume_m3
         v_max = self.cfg.plenum_deployed_volume_m3
         p_deploy_full_pa = 25_000.0
@@ -95,7 +95,7 @@ class SolarSublimationSimulator:
 
             # Clausius-Clapeyron saturation vapor pressure limit
             p_sat_pa = p_ref_pa * np.exp(
-                -(self.cfg.iodine_sublimation_enthalpy_j_kg / r_specific)
+                -(self.cfg.propellant_sublimation_enthalpy_j_kg / r_specific)
                 * (1.0 / t_curr - 1.0 / t_ref_k)
             )
 
@@ -105,16 +105,16 @@ class SolarSublimationSimulator:
             v_curr = v_folded + deploy_frac * (v_max - v_folded)
             p_pa = n_rt / v_curr
 
-            # Net heat drives temperature first; excess above 310 K sublimates up to P_sat(T)
+            # Net heat drives temperature first; excess above 310 K vaporizes up to P_sat(T)
             if p_abs > p_rad and p_pa < p_sat_pa and t_curr > 310.0:
-                dm_sub_dt = 0.65 * (p_abs - p_rad) / self.cfg.iodine_sublimation_enthalpy_j_kg
+                dm_sub_dt = 0.65 * (p_abs - p_rad) / self.cfg.propellant_sublimation_enthalpy_j_kg
                 q_sensible = 0.35 * (p_abs - p_rad)
             else:
                 dm_sub_dt = 0.0
                 q_sensible = p_abs - p_rad
 
             if not is_charging and p_pa > 0.0:
-                gamma_factor = 0.667
+                gamma_factor = self.cfg.gamma_flow_factor
                 dm_out_dt = (
                     self.cfg.nozzle_discharge_coeff
                     * self.cfg.nozzle_throat_area_m2

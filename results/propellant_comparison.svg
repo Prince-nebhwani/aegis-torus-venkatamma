@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="420" viewBox="0 0 880 420" style="background:#0f172a;font-family:system-ui,sans-serif;">
+<text x="440.0" y="28" fill="#f8fafc" font-size="16" font-weight="700" text-anchor="middle">ShiftVector 4-Propellant Performance Comparison (900 s Charge + 16 s Burst)</text>
+<text x="157.3" y="64.0" fill="#e2e8f0" font-size="12.5" font-weight="600" text-anchor="middle">Peak Pressure (kPa)</text>
+<rect x="30.0" y="76.0" width="254.7" height="285.0" fill="#0b1120" stroke="#334155" stroke-width="1.2"/>
+<rect x="44.0" y="161.1" width="35.7" height="199.9" rx="3" fill="#facc15" fill-opacity="0.88" stroke="#f8fafc" stroke-opacity="0.25"/>
+<text x="61.8" y="155.1" fill="#f8fafc" font-size="10.5" font-weight="600" text-anchor="middle">151.5</text>
+<text x="61.8" y="379.0" fill="#cbd5e1" font-size="9.2" text-anchor="middle">Water</text>
+<rect x="107.7" y="139.8" width="35.7" height="221.2" rx="3" fill="#facc15" fill-opacity="0.88" stroke="#f8fafc" stroke-opacity="0.25"/>
+<text x="125.5" y="133.8" fill="#f8fafc" font-size="10.5" font-weight="600" text-anchor="middle">167.7</text>
+<text x="125.5" y="379.0" fill="#cbd5e1" font-size="9.2" text-anchor="middle">NH4CO2NH2</text>
+<rect x="171.3" y="334.8" width="35.7" height="26.2" rx="3" fill="#facc15" fill-opacity="0.88" stroke="#f8fafc" stroke-opacity="0.25"/>
+<text x="189.2" y="328.8" fill="#f8fafc" font-size="10.5" font-weight="600" text-anchor="middle">19.9</text>
+<text x="189.2" y="379.0" fill="#cbd5e1" font-size="9.2" text-anchor="middle">Camphor</text>
+<rect x="235.0" y="310.9" width="35.7" height="50.1" rx="3" fill="#facc15" fill-opacity="0.88" stroke="#f8fafc" stroke-opacity="0.25"/>
+<text x="252.8" y="304.9" fill="#f8fafc" font-size="10.5" font-weight="600" text-anchor="middle">38.0</text>
+<text x="252.8" y="379.0" fill="#cbd5e1" font-size="9.2" text-anchor="middle">Iodine</text>
+<text x="440.0" y="64.0" fill="#e2e8f0" font-size="12.5" font-weight="600" text-anchor="middle">Exhaust Velocity ve (m/s)</text>
+<rect x="312.7" y="76.0" width="254.7" height="285.0" fill="#0b1120" stroke="#334155" stroke-width="1.2"/>
+<rect x="326.7" y="139.8" width="35.7" height="221.2" rx="3" fill="#38bdf8" fill-opacity="0.88" stroke="#f8fafc" stroke-opacity="0.25"/>
+<text x="344.5" y="133.8" fill="#f8fafc" font-size="10.5" font-weight="600" text-anchor="middle">900</text>
+<text x="344.5" y="379.0" fill="#cbd5e1" font-size="9.2" text-anchor="middle">Water</text>
+<rect x="390.3" y="169.3" width="35.7" height="191.7" rx="3" fill="#38bdf8" fill-opacity="0.88" stroke="#f8fafc" stroke-opacity="0.25"/>
+<text x="408.2" y="163.3" fill="#f8fafc" font-size="10.5" font-weight="600" text-anchor="middle">780</text>
+<text x="408.2" y="379.0" fill="#cbd5e1" font-size="9.2" text-anchor="middle">NH4CO2NH2</text>
+<rect x="454.0" y="257.8" width="35.7" height="103.2" rx="3" fill="#38bdf8" fill-opacity="0.88" stroke="#f8fafc" stroke-opacity="0.25"/>
+<text x="471.8" y="251.8" fill="#f8fafc" font-size="10.5" font-weight="600" text-anchor="middle">420</text>
+<text x="471.8" y="379.0" fill="#cbd5e1" font-size="9.2" text-anchor="middle">Camphor</text>
+<rect x="517.7" y="284.8" width="35.7" height="76.2" rx="3" fill="#38bdf8" fill-opacity="0.88" stroke="#f8fafc" stroke-opacity="0.25"/>
+<text x="535.5" y="278.8" fill="#f8fafc" font-size="10.5" font-weight="600" text-anchor="middle">310</text>
+<text x="535.5" y="379.0" fill="#cbd5e1" font-size="9.2" text-anchor="middle">Iodine</text>
+<text x="722.7" y="64.0" fill="#e2e8f0" font-size="12.5" font-weight="600" text-anchor="middle">Burst Impulse (N·s)</text>
+<rect x="595.3" y="76.0" width="254.7" height="285.0" fill="#0b1120" stroke="#334155" stroke-width="1.2"/>
+<rect x="609.3" y="209.8" width="35.7" height="151.2" rx="3" fill="#34d399" fill-opacity="0.88" stroke="#f8fafc" stroke-opacity="0.25"/>
+<text x="627.2" y="203.8" fill="#f8fafc" font-size="10.5" font-weight="600" text-anchor="middle">3.07</text>
+<text x="627.2" y="379.0" fill="#cbd5e1" font-size="9.2" text-anchor="middle">Water</text>
+<rect x="673.0" y="139.8" width="35.7" height="221.2" rx="3" fill="#34d399" fill-opacity="0.88" stroke="#f8fafc" stroke-opacity="0.25"/>
+<text x="690.8" y="133.8" fill="#f8fafc" font-size="10.5" font-weight="600" text-anchor="middle">4.49</text>
+<text x="690.8" y="379.0" fill="#cbd5e1" font-size="9.2" text-anchor="middle">NH4CO2NH2</text>
+<rect x="736.7" y="346.7" width="35.7" height="14.3" rx="3" fill="#34d399" fill-opacity="0.88" stroke="#f8fafc" stroke-opacity="0.25"/>
+<text x="754.5" y="340.7" fill="#f8fafc" font-size="10.5" font-weight="600" text-anchor="middle">0.29</text>
+<text x="754.5" y="379.0" fill="#cbd5e1" font-size="9.2" text-anchor="middle">Camphor</text>
+<rect x="800.3" y="239.3" width="35.7" height="121.7" rx="3" fill="#34d399" fill-opacity="0.88" stroke="#f8fafc" stroke-opacity="0.25"/>
+<text x="818.2" y="233.3" fill="#f8fafc" font-size="10.5" font-weight="600" text-anchor="middle">2.47</text>
+<text x="818.2" y="379.0" fill="#cbd5e1" font-size="9.2" text-anchor="middle">Iodine</text>
+</svg>

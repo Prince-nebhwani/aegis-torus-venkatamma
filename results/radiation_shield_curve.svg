@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="420" viewBox="0 0 920 420" style="background:#0f172a;font-family:system-ui,sans-serif;">
+<text x="460.0" y="28" fill="#f8fafc" font-size="16" font-weight="700" text-anchor="middle">Aegis-Torus Radiation Attenuation D(Σ) &amp; Lunar Regolith Shield Mass Scaling</text>
+<text x="251.5" y="66.0" fill="#e2e8f0" font-size="13" font-weight="600" text-anchor="middle">L5 Annual Dose vs. Regolith Thickness</text>
+<line x1="74.0" y1="76.0" x2="74.0" y2="354.0" stroke="#1e293b" stroke-width="1"/>
+<text x="74.0" y="372.0" fill="#94a3b8" font-size="10.5" text-anchor="middle">0.50</text>
+<line x1="74.0" y1="76.0" x2="429.0" y2="76.0" stroke="#1e293b" stroke-width="1"/>
+<text x="66.0" y="80.0" fill="#94a3b8" font-size="10.5" text-anchor="end">511.5</text>
+<line x1="145.0" y1="76.0" x2="145.0" y2="354.0" stroke="#1e293b" stroke-width="1"/>
+<text x="145.0" y="372.0" fill="#94a3b8" font-size="10.5" text-anchor="middle">1.10</text>
+<line x1="74.0" y1="131.6" x2="429.0" y2="131.6" stroke="#1e293b" stroke-width="1"/>
+<text x="66.0" y="135.6" fill="#94a3b8" font-size="10.5" text-anchor="end">401.4</text>
+<line x1="216.0" y1="76.0" x2="216.0" y2="354.0" stroke="#1e293b" stroke-width="1"/>
+<text x="216.0" y="372.0" fill="#94a3b8" font-size="10.5" text-anchor="middle">1.70</text>
+<line x1="74.0" y1="187.2" x2="429.0" y2="187.2" stroke="#1e293b" stroke-width="1"/>
+<text x="66.0" y="191.2" fill="#94a3b8" font-size="10.5" text-anchor="end">291.3</text>
+<line x1="287.0" y1="76.0" x2="287.0" y2="354.0" stroke="#1e293b" stroke-width="1"/>
+<text x="287.0" y="372.0" fill="#94a3b8" font-size="10.5" text-anchor="middle">2.30</text>
+<line x1="74.0" y1="242.8" x2="429.0" y2="242.8" stroke="#1e293b" stroke-width="1"/>
+<text x="66.0" y="246.8" fill="#94a3b8" font-size="10.5" text-anchor="end">181.2</text>
+<line x1="358.0" y1="76.0" x2="358.0" y2="354.0" stroke="#1e293b" stroke-width="1"/>
+<text x="358.0" y="372.0" fill="#94a3b8" font-size="10.5" text-anchor="middle">2.90</text>
+<line x1="74.0" y1="298.4" x2="429.0" y2="298.4" stroke="#1e293b" stroke-width="1"/>
+<text x="66.0" y="302.4" fill="#94a3b8" font-size="10.5" text-anchor="end">71.2</text>
+<line x1="429.0" y1="76.0" x2="429.0" y2="354.0" stroke="#1e293b" stroke-width="1"/>
+<text x="429.0" y="372.0" fill="#94a3b8" font-size="10.5" text-anchor="middle">3.50</text>
+<line x1="74.0" y1="354.0" x2="429.0" y2="354.0" stroke="#1e293b" stroke-width="1"/>
+<text x="66.0" y="358.0" fill="#94a3b8" font-size="10.5" text-anchor="end">-38.9</text>
+<rect x="74.0" y="76.0" width="355.0" height="278.0" fill="none" stroke="#475569" stroke-width="1.5"/>
+<line x1="251.5" y1="76.0" x2="251.5" y2="354.0" stroke="#34d399" stroke-width="1.5" stroke-dasharray="5,4"/>
+<text x="256.5" y="346.0" fill="#34d399" font-size="9.5" font-weight="600" text-anchor="start">Baseline d = 2.0 m</text>
+<line x1="74.0" y1="309.1" x2="429.0" y2="309.1" stroke="#f87171" stroke-width="1.6" stroke-dasharray="6,4"/>
+<text x="423.0" y="304.1" fill="#f87171" font-size="10" font-weight="600" text-anchor="end">NASA Limit (50 mSv/yr)</text>
+<polyline fill="none" stroke="#38bdf8" stroke-width="2.4" points="74.00,125.79 85.83,174.60 97.67,210.13 109.50,236.38 121.33,256.05 133.17,271.02 145.00,282.59 156.83,291.67 168.67,298.88 180.50,304.68 192.33,309.41 204.17,313.29 216.00,316.50 227.83,319.19 239.67,321.44 251.50,323.34 263.33,324.94 275.17,326.30 287.00,327.46 298.83,328.45 310.67,329.29 322.50,330.02 334.33,330.63 346.17,331.16 358.00,331.61 369.83,332.00 381.67,332.33 393.50,332.62 405.33,332.86 417.17,333.07 429.00,333.25"/>
+<line x1="84.0" y1="88.0" x2="102.0" y2="88.0" stroke="#38bdf8" stroke-width="2.8"/>
+<text x="107.0" y="92.0" fill="#e2e8f0" font-size="10.5">L5 GCR + SPE Dose (mSv/yr)</text>
+<text x="251.5" y="392.0" fill="#cbd5e1" font-size="11.5" text-anchor="middle">Regolith Shield Thickness d (m)</text>
+<text x="22.0" y="215.0" fill="#cbd5e1" font-size="11.5" text-anchor="middle" transform="rotate(-90 22.0 215.0)">Annual Effective Dose (mSv/yr)</text>
+<text x="707.5" y="66.0" fill="#e2e8f0" font-size="13" font-weight="600" text-anchor="middle">ISRU Shield Mass vs. Thickness (r_in = 69 m)</text>
+<line x1="530.0" y1="76.0" x2="530.0" y2="354.0" stroke="#1e293b" stroke-width="1"/>
+<text x="530.0" y="372.0" fill="#94a3b8" font-size="10.5" text-anchor="middle">0.50</text>
+<line x1="530.0" y1="76.0" x2="885.0" y2="76.0" stroke="#1e293b" stroke-width="1"/>
+<text x="522.0" y="80.0" fill="#94a3b8" font-size="10.5" text-anchor="end">18.62</text>
+<line x1="601.0" y1="76.0" x2="601.0" y2="354.0" stroke="#1e293b" stroke-width="1"/>
+<text x="601.0" y="372.0" fill="#94a3b8" font-size="10.5" text-anchor="middle">1.10</text>
+<line x1="530.0" y1="131.6" x2="885.0" y2="131.6" stroke="#1e293b" stroke-width="1"/>
+<text x="522.0" y="135.6" fill="#94a3b8" font-size="10.5" text-anchor="end">15.07</text>
+<line x1="672.0" y1="76.0" x2="672.0" y2="354.0" stroke="#1e293b" stroke-width="1"/>
+<text x="672.0" y="372.0" fill="#94a3b8" font-size="10.5" text-anchor="middle">1.70</text>
+<line x1="530.0" y1="187.2" x2="885.0" y2="187.2" stroke="#1e293b" stroke-width="1"/>
+<text x="522.0" y="191.2" fill="#94a3b8" font-size="10.5" text-anchor="end">11.53</text>
+<line x1="743.0" y1="76.0" x2="743.0" y2="354.0" stroke="#1e293b" stroke-width="1"/>
+<text x="743.0" y="372.0" fill="#94a3b8" font-size="10.5" text-anchor="middle">2.30</text>
+<line x1="530.0" y1="242.8" x2="885.0" y2="242.8" stroke="#1e293b" stroke-width="1"/>
+<text x="522.0" y="246.8" fill="#94a3b8" font-size="10.5" text-anchor="end">7.98</text>
+<line x1="814.0" y1="76.0" x2="814.0" y2="354.0" stroke="#1e293b" stroke-width="1"/>
+<text x="814.0" y="372.0" fill="#94a3b8" font-size="10.5" text-anchor="middle">2.90</text>
+<line x1="530.0" y1="298.4" x2="885.0" y2="298.4" stroke="#1e293b" stroke-width="1"/>
+<text x="522.0" y="302.4" fill="#94a3b8" font-size="10.5" text-anchor="end">4.43</text>
+<line x1="885.0" y1="76.0" x2="885.0" y2="354.0" stroke="#1e293b" stroke-width="1"/>
+<text x="885.0" y="372.0" fill="#94a3b8" font-size="10.5" text-anchor="middle">3.50</text>
+<line x1="530.0" y1="354.0" x2="885.0" y2="354.0" stroke="#1e293b" stroke-width="1"/>
+<text x="522.0" y="358.0" fill="#94a3b8" font-size="10.5" text-anchor="end">0.88</text>
+<rect x="530.0" y="76.0" width="355.0" height="278.0" fill="none" stroke="#475569" stroke-width="1.5"/>
+<line x1="707.5" y1="76.0" x2="707.5" y2="354.0" stroke="#34d399" stroke-width="1.5" stroke-dasharray="5,4"/>
+<text x="712.5" y="346.0" fill="#34d399" font-size="9.5" font-weight="600" text-anchor="start">2.0 m = 8.83M t</text>
+<polyline fill="none" stroke="#facc15" stroke-width="2.4" points="530.00,333.25 541.83,326.34 553.67,319.42 565.50,312.51 577.33,305.59 589.17,298.68 601.00,291.76 612.83,284.85 624.67,277.93 636.50,271.01 648.33,264.10 660.17,257.18 672.00,250.27 683.83,243.35 695.67,236.44 707.50,229.52 719.33,222.61 731.17,215.69 743.00,208.78 754.83,201.86 766.67,194.95 778.50,188.03 790.33,181.11 802.17,174.20 814.00,167.28 825.83,160.37 837.67,153.45 849.50,146.54 861.33,139.62 873.17,132.71 885.00,125.79"/>
+<line x1="540.0" y1="88.0" x2="558.0" y2="88.0" stroke="#facc15" stroke-width="2.8"/>
+<text x="563.0" y="92.0" fill="#e2e8f0" font-size="10.5">Regolith Mass (M t)</text>
+<text x="707.5" y="392.0" fill="#cbd5e1" font-size="11.5" text-anchor="middle">Regolith Shield Thickness d (m)</text>
+<text x="478.0" y="215.0" fill="#cbd5e1" font-size="11.5" text-anchor="middle" transform="rotate(-90 478.0 215.0)">Shield Mass (Million Metric Tons)</text>
+</svg>

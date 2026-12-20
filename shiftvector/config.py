@@ -26,12 +26,12 @@ class CubeSatConfig:
     absorptivity: float = 0.90
     thermal_efficiency: float = 0.72
     propellant_name: str = "Water (H2O)"
-    iodine_molar_mass_kg_mol: float = 0.018015  # H2O molar mass
-    iodine_sublimation_enthalpy_j_kg: float = 2_260_000.0  # H2O latent heat
+    propellant_molar_mass_kg_mol: float = 0.018015  # H2O molar mass
+    propellant_sublimation_enthalpy_j_kg: float = 2_260_000.0  # H2O latent heat
     vapor_ref_temp_k: float = 373.15  # 100 C boiling point
     vapor_ref_pressure_pa: float = 101_325.0  # 1 atm at 373.15 K
     gamma_flow_factor: float = 0.667
-    plenum_folded_volume_m3: float = 2.0e-4  # 0.2 L at launch (solid I2)
+    plenum_folded_volume_m3: float = 2.0e-4  # 0.2 L at launch (solid H2O ice / NH4CO2NH2)
     plenum_deployed_volume_m3: float = 4.0e-3  # 4.0 L deployed origami bellows
     plenum_temperature_k: float = 380.0  # Nominal reference temperature
     initial_temp_k: float = 290.0  # Initial orbital soak temperature

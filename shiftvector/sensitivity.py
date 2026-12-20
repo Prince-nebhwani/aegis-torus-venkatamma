@@ -72,8 +72,8 @@ def run_propellant_comparison(base_cfg: CubeSatConfig | None = None) -> list[dic
         cfg = replace(
             cfg0,
             propellant_name=name,
-            iodine_molar_mass_kg_mol=mm,
-            iodine_sublimation_enthalpy_j_kg=dh,
+            propellant_molar_mass_kg_mol=mm,
+            propellant_sublimation_enthalpy_j_kg=dh,
             exhaust_velocity_m_s=ve,
             vapor_ref_temp_k=tref,
             vapor_ref_pressure_pa=pref,

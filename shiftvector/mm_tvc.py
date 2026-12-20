@@ -37,24 +37,48 @@ class MMTVCSimulator:
     ) -> MMTVCResult:
         """Simulate a bang-bang MM-TVC rotation followed by COM re-centering.
 
-        1. Slide moving mass to +max_rail_offset_m -> positive torque (+tau)
-        2. At the midpoint angle (theta_target / 2), flip mass to -max_rail_offset_m -> counter-torque (-tau)
+        1. Slide moving mass to +x_eff -> positive torque (+tau)
+        2. Flip mass to -x_eff -> counter-torque (-tau)
         3. When angular velocity returns to 0 at theta_target, re-center COM (r_com = 0)
+
+        For sub-ramp small-angle slews where target_rad < (1/6) * alpha_max * t_ramp^2,
+        the rail stroke is scaled to x_eff = x_rail * (theta_target / theta_ramp_full)^(1/3)
+        so the triangular ramp executes cleanly in t_ramp_eff = 2 * x_eff / v_rail
+        with zero overshoot and zero residual angular rate.
         """
-        target_rad = np.deg2rad(target_angle_deg)
+        target_rad = abs(np.deg2rad(target_angle_deg))
+        sign = 1.0 if target_angle_deg >= 0.0 else -1.0
+
         r_com_max = self.cfg.max_com_offset_m
         tau_max = r_com_max * self.cfg.nominal_thrust_n
         alpha_max = tau_max / self.cfg.moment_of_inertia_kg_m2
 
-        # Closed-form switching time accounting for finite rail traversal t_ramp
-        # Includes (1/6)*alpha_max*t_ramp^2 angle gained during the triangular torque ramp
-        t_ramp = (2.0 * self.cfg.max_rail_offset_m) / self.cfg.rail_speed_m_s
-        theta_rem = max(0.0, target_rad - (1.0 / 6.0) * alpha_max * (t_ramp**2))
-        t_switch = 0.5 * (-t_ramp + np.sqrt(t_ramp**2 + 4.0 * theta_rem / alpha_max))
-        t_slew_end = 2.0 * t_switch + t_ramp
-        total_time = t_slew_end + hold_after_s
+        t_ramp_full = (2.0 * self.cfg.max_rail_offset_m) / self.cfg.rail_speed_m_s
+        theta_ramp_full = (1.0 / 6.0) * alpha_max * (t_ramp_full**2)
 
-        n_steps = int(round(total_time / dt_s)) + 1
+        if target_rad <= 0.0 or alpha_max <= 0.0:
+            x_eff = 0.0
+            t_ramp = 0.0
+            t_switch = 0.0
+            t_slew_end = 0.0
+        elif target_rad >= theta_ramp_full:
+            # Baseline full-stroke bang-bang switching law with finite rail traversal
+            x_eff = self.cfg.max_rail_offset_m
+            t_ramp = t_ramp_full
+            theta_rem = target_rad - theta_ramp_full
+            t_switch = 0.5 * (-t_ramp + np.sqrt(t_ramp**2 + 4.0 * theta_rem / alpha_max))
+            t_slew_end = 2.0 * t_switch + t_ramp
+        else:
+            # Sub-ramp small-angle regime: scale stroke x_eff so triangular torque ramp
+            # from +x_eff to -x_eff delivers exact target_rad with zero residual rate.
+            scale = (target_rad / theta_ramp_full) ** (1.0 / 3.0)
+            x_eff = self.cfg.max_rail_offset_m * scale
+            t_ramp = (2.0 * x_eff) / self.cfg.rail_speed_m_s
+            t_switch = 0.0
+            t_slew_end = t_ramp
+
+        total_time = t_slew_end + hold_after_s
+        n_steps = max(2, int(round(total_time / dt_s)) + 1)
         time_s = np.linspace(0.0, total_time, n_steps)
 
         theta = np.zeros(n_steps)
@@ -66,14 +90,14 @@ class MMTVCSimulator:
 
         th = 0.0
         om = 0.0
-        x_m = self.cfg.max_rail_offset_m  # Start pre-positioned at +rail limit
+        x_m = sign * x_eff  # Start pre-positioned at +x_eff limit
 
         for i, t in enumerate(time_s):
             if t < t_switch:
-                x_cmd = self.cfg.max_rail_offset_m
+                x_cmd = sign * x_eff
                 f_n = self.cfg.nominal_thrust_n
             elif t < t_slew_end:
-                x_cmd = -self.cfg.max_rail_offset_m
+                x_cmd = -sign * x_eff
                 f_n = self.cfg.nominal_thrust_n
             else:
                 x_cmd = 0.0
